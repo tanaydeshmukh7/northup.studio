@@ -61,24 +61,22 @@ assert(heroSrc.includes('onOpenAudit'), 'Get an Audit button triggers audit flow
 
 // 6. Vertical Spacing & Proportions
 console.log('\n--- 6. VERTICAL SPACING & PROPORTIONS ---')
-assert(heroSrc.includes('h-[50px] xs:h-[54px]') || heroSrc.includes('h-[54px] sm:h-[84px]'), 'Top spacer calibrated to mobile navbar height')
-assert(heroSrc.includes('mt-2.5 xs:mt-3.5 sm:mt-5'), 'Controlled tight vertical gap connects compass to CTA group (no mt-auto gap)')
-assert(heroSrc.includes('flex-1 flex flex-col items-center lg:items-start justify-center'), 'Unified vertical centering balances text and compass on mobile')
-assert(heroSrc.includes('justify-start lg:justify-between'), 'Card avoids space-between on mobile to eliminate artificial vertical void')
+assert(heroSrc.includes('h-[48px] xs:h-[52px]') || heroSrc.includes('h-[50px] xs:h-[54px]'), 'Top spacer calibrated to mobile navbar height')
+assert(heroSrc.includes('justify-evenly lg:justify-center'), 'Uses justify-evenly on mobile to eliminate excessive space below compass')
 assert(heroSrc.includes('mb-2 xs:mb-2.5 sm:mb-3.5 lg:mb-4'), 'Refined vertical rhythm between headline and description')
 
 // 7. Compass Visual & 3D Stage
 console.log('\n--- 7. COMPASS VISUAL & 3D STAGE ---')
 assert(heroSrc.includes('<CompassCanvas />'), 'Preserves 3D CompassCanvas component')
-assert(heroSrc.includes('max-w-[360px] xs:max-w-[410px] sm:max-w-[460px]'), 'Compass scaled appropriately and centered on mobile')
+assert(heroSrc.includes('max-w-[340px] xs:max-w-[380px] sm:max-w-[440px]'), 'Compass scaled appropriately and centered on mobile')
 assert(heroSrc.includes('lg:absolute lg:right-0 lg:bottom-0'), 'Desktop compass positioning strictly locked to bottom-right')
 assert(heroSrc.includes('xl:left-[562px]') && heroSrc.includes('xl:w-[834px]') && heroSrc.includes('xl:h-[685px]'), 'Desktop Figma Group 10 compass dimensions fully preserved')
 
 // 8. Desktop Hero Lock & Non-Regression
 console.log('\n--- 8. DESKTOP HERO LOCK & INTEGRITY ---')
 assert(heroSrc.includes('lg:min-h-0 lg:h-[730px] xl:h-[753px]'), 'Desktop hero container locked to 753px height (ZERO vertical scroll)')
-assert(heroSrc.includes('min-h-[100svh] min-h-[100dvh] lg:min-h-0'), 'Mobile hero locked to complete initial viewport (100svh/100dvh)')
-assert(heroSrc.includes('min-h-[calc(100svh-16px)] min-h-[calc(100dvh-16px)] lg:min-h-0'), 'Inner hero card fills mobile viewport with 8px margins')
+assert(heroSrc.includes('min-h-[100svh] lg:min-h-0'), 'Mobile hero locked to complete initial viewport (100svh)')
+assert(heroSrc.includes('min-h-[calc(100svh-16px)] lg:min-h-0'), 'Inner hero card fills mobile viewport with 8px margins')
 
 // 9. Viewport Matrix Conformance
 console.log('\n--- 9. TARGET VIEWPORT MATRIX CONFORMANCE ---')

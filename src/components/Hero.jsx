@@ -7,13 +7,14 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
   const shouldReduceMotion = useReducedMotion()
 
   return (
-    <section id="hero" className="w-full flex justify-center items-start px-2 sm:px-4 xl:px-0 pt-2 xl:pt-0 pb-4 sm:pb-6 xl:pb-0 select-none min-h-[100svh] min-h-[100dvh] lg:min-h-0">
+    <section id="hero" className="w-full flex justify-center items-start px-2 sm:px-4 xl:px-0 pt-2 xl:pt-0 pb-3 sm:pb-6 xl:pb-0 select-none min-h-[100svh] lg:min-h-0">
       
       {/* 
-        Hero Frame Container matching Figma Group 10 [1405x753, cornerRadius: 20]
-        Strictly locked to 753px on desktop at 1405x753 viewport - ZERO vertical scroll
+        Hero Frame Container:
+        - Mobile (<lg): Fits the actual mobile browser viewport using 100svh (accounting for browser address bars and toolbars).
+        - Desktop (lg+): Strictly locked to Figma Group 10 [1405x753, cornerRadius: 20] - ZERO vertical scroll.
       */}
-      <div className="relative w-full max-w-[1405px] min-h-[calc(100svh-16px)] min-h-[calc(100dvh-16px)] lg:min-h-0 lg:h-[730px] xl:h-[753px] rounded-[20px] sm:rounded-[24px] overflow-hidden border border-white/15 shadow-[0_16px_50px_rgba(0,0,0,0.85)] flex flex-col justify-start lg:justify-between">
+      <div className="relative w-full max-w-[1405px] min-h-[calc(100svh-16px)] lg:min-h-0 lg:h-[730px] xl:h-[753px] rounded-[20px] sm:rounded-[24px] overflow-hidden border border-white/15 shadow-[0_16px_50px_rgba(0,0,0,0.85)] flex flex-col justify-between">
         
         {/* Background Layer: Dramatic Cinematic Crimson-to-Golden Gradient */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -41,14 +42,15 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
         </div>
 
         {/* 1. Top Spacer matching fixed viewport navbar height & padding */}
-        <div className="relative z-10 w-full h-[50px] xs:h-[54px] sm:h-[72px] lg:h-[84px] pointer-events-none select-none flex-shrink-0" aria-hidden="true" />
+        <div className="relative z-10 w-full h-[48px] xs:h-[52px] sm:h-[68px] lg:h-[84px] pointer-events-none select-none flex-shrink-0" aria-hidden="true" />
 
         {/* 
           2. Unified Hero Content Area:
-          - Mobile (<lg): Holds Group A (Text & CTAs) and Group B (Compass) as connected visual elements centered in the available viewport.
-          - Desktop (lg+): Standard desktop layout with left-aligned text column and right-anchored compass.
+          - Mobile (<lg): Uses justify-evenly to balance vertical breathing room above Group A, between CTAs & Compass, and below the Compass.
+            Eliminates excessive space below the compass and keeps the hero tightly composed within the visible mobile viewport.
+          - Desktop (lg+): Left-aligned text column with right-anchored 3D compass.
         */}
-        <div className="relative z-20 w-full px-4 sm:px-8 lg:px-14 flex-1 flex flex-col items-center lg:items-start justify-center lg:my-auto">
+        <div className="relative z-20 w-full px-4 sm:px-8 lg:px-14 flex-1 flex flex-col items-center lg:items-start justify-evenly lg:justify-center py-1 sm:py-2 lg:py-0 lg:my-auto">
           
           {/* GROUP A: Text & CTA Composition (Centered on mobile, Left-column on desktop) */}
           <div className="w-full max-w-[540px] lg:w-[48%] xl:w-[45%] flex flex-col items-center lg:items-start text-center lg:text-left z-20 flex-shrink-0 mx-auto lg:mx-0">
@@ -118,17 +120,17 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
 
           {/* 
             GROUP B: Single Brand 3D Compass
-            - Mobile (<lg): In-flow directly below Group A with tight, controlled spacing (mt-2.5 xs:mt-3.5 sm:mt-5).
-              Eliminates the excessive empty gap and visually unifies text, CTAs, and compass.
+            - Mobile (<lg): Positioned directly beneath the CTA group. Proportions preserved (aspect-[1024/776]).
+              Balanced breathing room above and below via justify-evenly. No excessive empty space below.
             - Desktop (lg+): Anchored to bottom right of hero container (bottom: 0), strictly locked to Figma Group 10.
           */}
           <div 
             className="pointer-events-none select-none z-10
-              relative w-full max-w-[360px] xs:max-w-[410px] sm:max-w-[460px] aspect-[1024/776] mx-auto mt-2.5 xs:mt-3.5 sm:mt-5
+              relative w-full max-w-[340px] xs:max-w-[380px] sm:max-w-[440px] aspect-[1024/776] mx-auto
               lg:mt-0 lg:mb-0 lg:w-[58%] lg:h-[685px] lg:aspect-auto lg:max-w-none
               lg:absolute lg:right-0 lg:bottom-0
               xl:left-[562px] xl:right-auto xl:bottom-0 xl:w-[834px] xl:h-[685px]
-              flex items-center lg:items-end justify-center overflow-hidden flex-shrink-0"
+              flex items-center justify-center overflow-hidden flex-shrink-0"
           >
             <CompassCanvas />
           </div>
