@@ -287,7 +287,13 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
               </div>
               <div>
                 <span className="text-white/40 block text-[10px] tracking-wider uppercase">DISCIPLINE</span>
-                <span className="text-[#F2F2EC] font-bold text-[13px]">WEBSITE DESIGN &amp; DEVELOPMENT</span>
+                <a
+                  href="/services/web-design-development"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/services/web-design-development'); }}
+                  className="text-[#F2F2EC] hover:text-[#C6FF00] font-bold text-[13px] underline decoration-white/30 hover:decoration-[#C6FF00] transition-colors block"
+                >
+                  WEBSITE DESIGN &amp; DEVELOPMENT
+                </a>
               </div>
               <div>
                 <span className="text-white/40 block text-[10px] tracking-wider uppercase">STUDIO</span>

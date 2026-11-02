@@ -143,6 +143,10 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
 
   const faqs = [
     {
+      q: 'How does the remote branding process work for clients across India?',
+      a: 'Headquartered in Pune, Northup Studio partners remotely with brands across India—from Mumbai, Bengaluru, and Delhi NCR to Hyderabad, Chennai, and tier-1/2 metros. We conduct discovery interviews, visual territory explorations, and real-world mockup reviews via collaborative digital workspaces and scheduled video sessions. Every vector asset, color specification, and brand guideline is delivered in full production-ready formats with complete commercial copyright assignment.'
+    },
+    {
       q: 'What is included in a complete Northup Studio brand identity engagement?',
       a: 'A full engagement delivers: Primary wordmark and logotype, secondary marks and responsive lockups, monograms and favicons, complete typographic pairing hierarchy, digital and print color systems with WCAG contrast specs, brand application mockups, social media avatar and banner kit, and a comprehensive 40+ page Master Brand Guidelines PDF.'
     },
@@ -209,18 +213,17 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
           {/* Kicker Tag */}
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest mb-6">
             <Sparkles className="w-3.5 h-3.5 text-[#FF8A3D]" />
-            <span>[ CORE SERVICE SPECIFICATION 02 ]</span>
+            <span>[ BRAND IDENTITY DESIGN AGENCY INDIA ]</span>
           </div>
 
           {/* Single Main H1 */}
           <h1 className="font-anton text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight text-white leading-[0.98] max-w-5xl mb-6">
-            STRATEGIC BRAND IDENTITY &amp; DIGITAL VISUAL SYSTEMS
+            STRATEGIC BRAND IDENTITY DESIGN &amp; VISUAL SYSTEMS IN INDIA
           </h1>
 
           {/* Lead Paragraph */}
           <p className="text-base sm:text-xl text-[#A6A09A] max-w-3xl leading-relaxed font-sans mb-8">
-            Northup Studio creates enduring visual identities for brands that refuse to blend into category convention. 
-            From foundational strategic positioning and typographic hierarchies to bespoke logotypes and comprehensive brand manuals, we forge visual authority that commands prestige.
+            Northup Studio is an independent brand identity design agency crafting visual authority for ambitious businesses and founders across India and worldwide. From strategic brand positioning and typographic systems to bespoke logotypes and comprehensive brand manuals, we engineer distinctive identities that command premium market value.
           </p>
 
           {/* Action Button Row */}
@@ -396,7 +399,31 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
                 </div>
               </div>
             ))}
-          </div>
+          
+          {/* Nationwide Strategic Branding Across India Banner */}
+          <div className="mt-8 p-6 sm:p-8 rounded-2xl bg-[#151515] border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <span className="font-mono text-[11px] font-bold text-[#FF8A3D] uppercase tracking-widest block mb-1">
+                REMOTE BRANDING ACROSS INDIA
+              </span>
+              <h3 className="font-anton text-xl sm:text-2xl uppercase tracking-wide text-white mb-2">
+                STRATEGIC BRAND IDENTITY PARTNER FOR INDIAN FOUNDERS
+              </h3>
+              <p className="font-sans text-xs sm:text-sm text-[#A6A09A] leading-relaxed">
+                We collaborate remotely with emerging startups and established enterprises in Mumbai, Bengaluru, Delhi NCR, Pune, Hyderabad, and tier-1/2 innovation hubs. Every identity engagement delivers exhaustive vector suites, WCAG color systems, and a 40+ page Master Brand Book with full copyright transfer.
+              </p>
+            </div>
+            <div className="flex-shrink-0">
+              <button
+                type="button"
+                onClick={() => onOpenContact('Brand Identity Inquiry - Remote Engagement')}
+                className="px-6 py-3 rounded-xl bg-[#FF4D0A] hover:bg-[#ff6426] text-white font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-md active:scale-95 inline-flex items-center gap-2 cursor-pointer"
+              >
+                <span>COMMISSION BRANDING</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div></div>
 
         </div>
       </section>

@@ -49,22 +49,23 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
           {/* Left Column (Desktop) / Top Group (Mobile): Text & CTA Group */}
           <div className="w-full lg:w-[48%] xl:w-[45%] max-w-[540px] flex flex-col items-start text-left z-20 flex-shrink-0">
             
-            {/* Eyebrow: {WE ARE NORTH UP} */}
+            {/* Eyebrow: {WE ARE NORTH UP // CREATIVE DESIGN & DEVELOPMENT STUDIO INDIA} */}
             <div className="text-white/95 font-mono text-[14px] sm:text-[18px] lg:text-[20px] font-normal tracking-wide mb-2 sm:mb-2.5">
-              {'{WE ARE NORTH UP}'}
+              {'{WE ARE NORTH UP // CREATIVE DESIGN & DEVELOPMENT STUDIO INDIA}'}
             </div>
 
             {/* Headline: ORCHESTRATING BRAND GROWTH */}
             <h1 className="font-jaro text-[38px] sm:text-[54px] md:text-[62px] lg:text-[66px] xl:text-[68px] leading-[0.92] text-white tracking-wider uppercase mb-3.5 sm:mb-4 select-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
               <span className="block whitespace-nowrap">ORCHESTRATING</span>
               <span className="block whitespace-nowrap">BRAND GROWTH</span>
+              <span className="sr-only"> — Web Design Agency &amp; Brand Identity Studio in India</span>
             </h1>
 
             {/* Supporting Copy */}
-            <p className="font-mono text-[13px] sm:text-[14px] lg:text-[15px] font-bold text-white/90 max-w-[460px] leading-relaxed mb-5 sm:mb-6">
-              We build bold brands, digital experiences, and{' '}
+            <p className="font-mono text-[13px] sm:text-[14px] lg:text-[15px] font-bold text-white/90 max-w-[480px] leading-relaxed mb-5 sm:mb-6">
+              We build bold brands, high-performance websites, and{' '}
               <br className="hidden sm:inline" />
-              creative solutions that move businesses forward.
+              digital experiences for ambitious businesses across India and worldwide.
             </p>
 
             {/* 

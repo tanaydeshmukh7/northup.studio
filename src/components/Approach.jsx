@@ -243,8 +243,8 @@ export default function Approach({ onOpenContact, onNavigate }) {
           <h2 className="font-sans font-bold text-[30px] sm:text-[42px] lg:text-[50px] text-white tracking-tight leading-tight mb-2.5">
             Creative Digital Studio
           </h2>
-          <p className="font-mono text-white/80 text-[13px] sm:text-[14px] lg:text-[15px] max-w-[760px] leading-relaxed">
-            We build bold digital experiences, distinctive brand identities, and intelligent digital solutions that help ambitious businesses stand out, connect with their audience, and grow.
+          <p className="font-mono text-white/80 text-[13px] sm:text-[14px] lg:text-[15px] max-w-[780px] leading-relaxed">
+            We build bold digital experiences, distinctive brand identities, and custom web applications for ambitious businesses across India and worldwide. Based in Pune, we operate nationwide with clients in Mumbai, Bengaluru, Delhi NCR, Hyderabad, and beyond.
           </p>
         </motion.div>
 
@@ -613,7 +613,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
               <div className="w-10 h-0.5 bg-[#FF4D0A] my-3 rounded-full" />
 
               <p className="font-mono text-[12px] sm:text-[13px] text-white/75 leading-relaxed mb-5">
-                We take the time to understand your business, audience, and goals before shaping a digital experience around them.
+                We take the time to understand your business, audience, and goals before shaping a digital experience around them. Collaborating seamlessly with founders and teams across India through structured remote sprints.
               </p>
             </div>
 
@@ -731,8 +731,8 @@ export default function Approach({ onOpenContact, onNavigate }) {
                 IMPOSSIBLE TO IGNORE
               </span>
             </h3>
-            <p className="font-mono text-[12px] sm:text-[14px] lg:text-[15px] text-white/75 font-normal leading-relaxed max-w-[720px] mx-auto">
-              We build distinctive brands, immersive websites, and digital experiences for businesses ready to stand out.
+            <p className="font-mono text-[12px] sm:text-[14px] lg:text-[15px] text-white/75 font-normal leading-relaxed max-w-[760px] mx-auto">
+              An independent creative studio engineering distinctive brand identities, high-performance websites, and digital products for founders and ambitious brands across India and global markets.
             </p>
           </div>
 
@@ -768,7 +768,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
                     >
                       <img 
                         src={tool.icon} 
-                        alt={tool.name} 
+                        alt={`${tool.name} design and development tool`} 
                         loading="lazy"
                         decoding="async"
                         className="w-full h-full object-contain filter group-hover:brightness-110 transition-all"
@@ -787,7 +787,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
                     >
                       <img 
                         src={tool.icon} 
-                        alt={tool.name} 
+                        alt={`${tool.name} design and development tool`} 
                         loading="lazy"
                         decoding="async"
                         className="w-full h-full object-contain filter group-hover:brightness-110 transition-all"

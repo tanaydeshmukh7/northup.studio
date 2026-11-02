@@ -183,7 +183,21 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
             className="inline-flex items-center gap-2 font-mono text-[#0F3D2E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-4 px-3.5 py-1 rounded-full bg-[#0F3D2E]/5 border border-[#0F3D2E]/15"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>BRAND IDENTITY / WEBSITE DESIGN &amp; DEVELOPMENT</span>
+            <a 
+              href="/services/brand-identity-design"
+              onClick={(e) => { e.preventDefault(); onNavigate('/services/brand-identity-design'); }}
+              className="hover:underline"
+            >
+              BRAND IDENTITY
+            </a>
+            <span>/</span>
+            <a 
+              href="/services/web-design-development"
+              onClick={(e) => { e.preventDefault(); onNavigate('/services/web-design-development'); }}
+              className="hover:underline"
+            >
+              WEBSITE DESIGN &amp; DEVELOPMENT
+            </a>
           </motion.div>
 
           <motion.h1 

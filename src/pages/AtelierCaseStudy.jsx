@@ -203,7 +203,14 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
             className="inline-flex items-center gap-2 font-mono text-[#9B5D3E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-4 px-3.5 py-1.5 rounded-full bg-[#9B5D3E]/10 border border-[#9B5D3E]/20"
           >
             <Building2 className="w-3.5 h-3.5 text-[#9B5D3E]" />
-            <span>WEBSITE DESIGN &amp; DEVELOPMENT · ARCHITECTURAL RESIDENCES</span>
+            <a
+              href="/services/web-design-development"
+              onClick={(e) => { e.preventDefault(); onNavigate('/services/web-design-development'); }}
+              className="hover:underline"
+            >
+              WEBSITE DESIGN &amp; DEVELOPMENT
+            </a>
+            <span>· ARCHITECTURAL RESIDENCES</span>
           </motion.div>
 
           <motion.h1 

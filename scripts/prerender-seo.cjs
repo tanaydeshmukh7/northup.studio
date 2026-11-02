@@ -6,9 +6,9 @@ const BASE_PRODUCTION_URL = 'https://northupstudio.vercel.app';
 const SEO_PAGES = {
   '/work/atelier-estates': {
     canonical: `${BASE_PRODUCTION_URL}/work/atelier-estates`,
-    title: 'Atelier Estates — Luxury Architectural Digital Experience | Northup Studio',
+    title: 'Atelier Estates — Luxury Architectural Web Experience | Northup Studio',
     description:
-      'Explore the Atelier Estates case study by Northup Studio. Editorial web design, private architectural advisory digital experience, and responsive craftsmanship.',
+      'Atelier Estates case study by Northup Studio. Editorial web design, private architectural advisory digital flagship, and high-conversion client intake.',
     ogImage: `${BASE_PRODUCTION_URL}/assets/atelier.jpg`,
     ogType: 'article',
     ogImageAlt: 'Atelier Estates Digital Experience by Northup Studio',
@@ -18,9 +18,9 @@ const SEO_PAGES = {
   },
   '/work/arulis-dental-clinic': {
     canonical: `${BASE_PRODUCTION_URL}/work/arulis-dental-clinic`,
-    title: 'Aurelis Dental Clinic — Brand Identity & Web Platform | Northup Studio',
+    title: 'Aurelis Dental Clinic — Aesthetic Practice Brand & Web Platform | Northup Studio',
     description:
-      'Aurelis case study by Northup Studio. Transforming high-end clinical aesthetic medicine into a warm, modern digital patient portal and brand identity.',
+      'Aurelis case study by Northup Studio. Brand identity, patient intake UI/UX, and editorial digital platform for high-end aesthetic dental healthcare in India and worldwide.',
     ogImage: `${BASE_PRODUCTION_URL}/assets/aurelis.jpg`,
     ogType: 'article',
     ogImageAlt: 'Aurelis Dental Clinic Brand Platform by Northup Studio',
@@ -32,7 +32,7 @@ const SEO_PAGES = {
     canonical: `${BASE_PRODUCTION_URL}/work/maison-de-sucre`,
     title: 'Maison de Sucre — Artisan Cake Studio Web Platform | Northup Studio',
     description:
-      'Maison de Sucre case study by Northup Studio. Parisian editorial aesthetics, artisanal cake showcase, and high-conversion ordering platform design.',
+      'Maison de Sucre case study by Northup Studio. Parisian editorial aesthetics, artisanal cake showcase, and high-conversion direct-ordering platform design.',
     ogImage: `${BASE_PRODUCTION_URL}/assets/cake-studio.jpg`,
     ogType: 'article',
     ogImageAlt: 'Maison de Sucre Artisan Cake Studio by Northup Studio',
@@ -42,9 +42,9 @@ const SEO_PAGES = {
   },
   '/work/aurex-performance-club': {
     canonical: `${BASE_PRODUCTION_URL}/work/aurex-performance-club`,
-    title: 'AUREX Performance Club — Kinetic Fitness Digital Experience | Northup Studio',
+    title: 'AUREX Performance Club — Kinetic Fitness Digital Storefront | Northup Studio',
     description:
-      'AUREX case study by Northup Studio. Kinetic typography, brutalist dark aesthetics, and high-intensity performance club digital storefront.',
+      'AUREX case study by Northup Studio. Kinetic typography, brutalist dark aesthetics, and high-intensity digital storefront for athletic conditioning.',
     ogImage: `${BASE_PRODUCTION_URL}/assets/aurex.jpg`,
     ogType: 'article',
     ogImageAlt: 'AUREX Performance Club Digital Experience by Northup Studio',
@@ -66,27 +66,27 @@ const SEO_PAGES = {
   },
   '/services/web-design-development': {
     canonical: `${BASE_PRODUCTION_URL}/services/web-design-development`,
-    title: 'Web Design & Development | Custom Digital Experiences | Northup Studio',
+    title: 'Web Design Agency India | Custom Website Development | Northup Studio',
     description:
-      'Bespoke website design and high-performance digital engineering. React, Next.js, kinetic micro-interactions, sub-second load speeds, and technical SEO by Northup Studio.',
+      'Premier web design and custom website development agency in India. We engineer bespoke React & Next.js websites, editorial UI/UX, and high-performance digital experiences for ambitious businesses across India.',
     ogImage: `${BASE_PRODUCTION_URL}/og-image.png`,
     ogType: 'website',
-    ogImageAlt: 'Web Design & Development Services by Northup Studio',
+    ogImageAlt: 'Web Design & Website Development Agency India — Northup Studio',
     isService: true,
-    serviceName: 'Custom Web Design & High-Performance Web Development',
-    serviceType: 'Web Design & Web Development',
+    serviceName: 'Custom Web Design & High-Performance Web Development in India',
+    serviceType: 'Web Design Agency & Custom Web Development',
   },
   '/services/brand-identity-design': {
     canonical: `${BASE_PRODUCTION_URL}/services/brand-identity-design`,
-    title: 'Brand Identity Design | Strategic Visual Systems | Northup Studio',
+    title: 'Brand Identity Design Agency India | Strategic Branding Studio | Northup Studio',
     description:
-      'Strategic brand identity design and visual systems by Northup Studio. Bespoke logotypes, curated typography hierarchies, color architectures, and comprehensive brand books.',
+      'Strategic brand identity design agency in India. We craft distinctive logo systems, curated typography hierarchies, chromatic color systems, and comprehensive brand books for visionary brands across India.',
     ogImage: `${BASE_PRODUCTION_URL}/og-image.png`,
     ogType: 'website',
-    ogImageAlt: 'Brand Identity Design & Visual Systems by Northup Studio',
+    ogImageAlt: 'Brand Identity Design Agency & Branding Studio India — Northup Studio',
     isService: true,
-    serviceName: 'Strategic Brand Identity & Digital Visual Systems',
-    serviceType: 'Brand Identity Design & Art Direction',
+    serviceName: 'Strategic Brand Identity Design & Visual Systems in India',
+    serviceType: 'Brand Identity Design & Creative Direction',
   },
 };
 
@@ -103,7 +103,7 @@ function getJsonLd(page) {
           description: page.description,
           url: page.canonical,
           provider: {
-            '@type': 'Organization',
+            '@type': ['Organization', 'ProfessionalService'],
             name: 'Northup Studio',
             url: `${BASE_PRODUCTION_URL}/`,
             logo: {
@@ -112,7 +112,16 @@ function getJsonLd(page) {
             },
           },
           serviceType: page.serviceType,
-          areaServed: 'Worldwide',
+          areaServed: [
+            {
+              '@type': 'Country',
+              name: 'India',
+            },
+            {
+              '@type': 'AdministrativeArea',
+              name: 'Worldwide',
+            },
+          ],
         },
         {
           '@type': 'BreadcrumbList',

@@ -285,9 +285,17 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.14 }}
-            className="font-mono text-[11px] sm:text-[13px] text-[#7A6E6A] uppercase tracking-widest font-semibold mb-6"
+            className="font-mono text-[11px] sm:text-[13px] text-[#7A6E6A] uppercase tracking-widest font-semibold mb-6 flex items-center gap-2 flex-wrap"
           >
-            ARTISAN CAKE STUDIO / DIGITAL EXPERIENCE
+            <span>ARTISAN CAKE STUDIO</span>
+            <span>/</span>
+            <a
+              href="/services/web-design-development"
+              onClick={(e) => { e.preventDefault(); onNavigate('/services/web-design-development'); }}
+              className="hover:underline hover:text-[#252321]"
+            >
+              WEBSITE DESIGN &amp; DEVELOPMENT
+            </a>
           </motion.div>
 
           {/* Headline */}

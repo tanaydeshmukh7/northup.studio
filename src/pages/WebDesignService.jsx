@@ -147,6 +147,10 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
 
   const faqs = [
     {
+      q: 'Do you collaborate with clients across India remotely?',
+      a: 'Yes. Headquartered in Pune, Northup Studio operates as a remote design and engineering partner for businesses and founders across India—including Mumbai, Bengaluru, Delhi NCR, Hyderabad, Chennai, Kolkata, and tier-1/2 innovation hubs. Our structured process uses collaborative Figma files, milestone video reviews, private Vercel staging environments, and scheduled checkpoint calls, ensuring a frictionless design and development experience without geographical boundaries.'
+    },
+    {
       q: 'What frameworks and modern web technologies do you build with?',
       a: 'We engineer websites primarily with React 18, Next.js, and Vite, paired with modern Tailwind CSS for maintainable styling, Framer Motion for kinetic micro-interactions, Three.js for interactive WebGL 3D elements, and Lenis for smooth inertia scrolling. For serverless operations, lead storage, and transactional notifications, we integrate Supabase and Resend, deployed globally across Vercel’s Edge Network.'
     },
@@ -213,18 +217,17 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
           {/* Kicker Tag */}
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest mb-6">
             <Sparkles className="w-3.5 h-3.5 text-[#FF8A3D]" />
-            <span>[ CORE SERVICE SPECIFICATION 01 ]</span>
+            <span>[ WEB DESIGN &amp; DEVELOPMENT AGENCY INDIA ]</span>
           </div>
 
           {/* Single Main H1 */}
           <h1 className="font-anton text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight text-white leading-[0.98] max-w-5xl mb-6">
-            BESPOKE WEB DESIGN &amp; HIGH-PERFORMANCE DIGITAL ENGINEERING
+            CUSTOM WEB DESIGN &amp; HIGH-PERFORMANCE WEB DEVELOPMENT IN INDIA
           </h1>
 
           {/* Lead Paragraph */}
           <p className="text-base sm:text-xl text-[#A6A09A] max-w-3xl leading-relaxed font-sans mb-8">
-            Northup Studio designs and engineers distinctive web flagships for visionary brands. 
-            We unify editorial art direction, kinetic micro-interactions, and robust modern frontend architecture—crafting websites that load in sub-seconds and convert qualified visitors into loyal clients.
+            Northup Studio is an independent web design and development studio crafting high-performance digital flagships for ambitious businesses across India—from Mumbai, Bengaluru, and Delhi NCR to Pune, Hyderabad, and worldwide. We fuse editorial art direction, kinetic micro-interactions, and clean modern code to build websites that rank in organic search and convert visitors into clients.
           </p>
 
           {/* Action Button Row */}
@@ -399,7 +402,31 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
                 </div>
               </div>
             ))}
-          </div>
+          
+          {/* Nationwide Remote Collaboration Across India Banner */}
+          <div className="mt-8 p-6 sm:p-8 rounded-2xl bg-[#151515] border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <span className="font-mono text-[11px] font-bold text-[#FF8A3D] uppercase tracking-widest block mb-1">
+                SEAMLESS NATIONWIDE COLLABORATION
+              </span>
+              <h3 className="font-anton text-xl sm:text-2xl uppercase tracking-wide text-white mb-2">
+                WORKING REMOTELY WITH FOUNDERS ACROSS INDIA
+              </h3>
+              <p className="font-sans text-xs sm:text-sm text-[#A6A09A] leading-relaxed">
+                Based in Pune, we partner with clients across Mumbai, Delhi NCR, Bengaluru, Hyderabad, Chennai, Kolkata, and beyond. Every sprint features collaborative Figma workspaces, asynchronous walkthroughs, milestone checkpoint calls, and live staging links on Vercel's global edge network.
+              </p>
+            </div>
+            <div className="flex-shrink-0">
+              <button
+                type="button"
+                onClick={() => onOpenContact('Web Design Inquiry - Remote Collaboration')}
+                className="px-6 py-3 rounded-xl bg-[#FF4D0A] hover:bg-[#ff6426] text-white font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-md active:scale-95 inline-flex items-center gap-2 cursor-pointer"
+              >
+                <span>DISCUSS YOUR PROJECT</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div></div>
 
         </div>
       </section>

@@ -250,8 +250,22 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
           <RevealBlock delay={0.05}>
             <div className="flex items-center gap-3 mb-4">
               <span className="w-2 h-2 bg-[#D8FF00]" />
-              <p className="font-mono text-[11px] sm:text-[13px] tracking-[0.25em] text-[#C9C7BF] uppercase">
-                STREETWEAR / DIGITAL EXPERIENCE
+              <p className="font-mono text-[11px] sm:text-[13px] tracking-[0.25em] text-[#C9C7BF] uppercase flex items-center gap-2 flex-wrap">
+                <a
+                  href="/services/brand-identity-design"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/services/brand-identity-design'); }}
+                  className="hover:underline hover:text-[#D8FF00]"
+                >
+                  STREETWEAR BRANDING
+                </a>
+                <span>/</span>
+                <a
+                  href="/services/web-design-development"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/services/web-design-development'); }}
+                  className="hover:underline hover:text-[#D8FF00]"
+                >
+                  DIGITAL EXPERIENCE
+                </a>
               </p>
             </div>
           </RevealBlock>
