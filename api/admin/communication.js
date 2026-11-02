@@ -1,5 +1,5 @@
 import { verifyAdminRequest } from '../_lib/auth.js'
-import { escapeHtml } from '../_lib/email.js'
+import { escapeHtml, normalizeReplyTo, normalizeFromSender } from '../_lib/email.js'
 
 export default async function handler(req, res) {
   res.setHeader('X-Content-Type-Options', 'nosniff')
@@ -96,8 +96,15 @@ export default async function handler(req, res) {
       // --- CHANNEL A: EMAIL VIA RESEND ---
       if (channel === 'email' || channel === 'both') {
         const resendApiKey = process.env.RESEND_API_KEY
-        const fromSender = process.env.RESEND_FROM_EMAIL || 'Northup Studio <onboarding@resend.dev>'
-        const adminEmail = process.env.RESEND_TO_EMAIL || 'northup4work@gmail.com'
+        const fromSender = normalizeFromSender(process.env.RESEND_FROM_EMAIL)
+        
+        // Priority for reply-to:
+        // 1. Optional client-provided replyTo in request body
+        // 2. RESEND_REPLY_TO_EMAIL env var
+        // 3. RESEND_TO_EMAIL env var
+        // 4. Default agency inbox: northup4work@gmail.com
+        const rawReplyTo = body.replyTo || body.reply_to || process.env.RESEND_REPLY_TO_EMAIL || process.env.RESEND_TO_EMAIL
+        const normalizedReplyTo = normalizeReplyTo(rawReplyTo, 'northup4work@gmail.com')
 
         if (!trimmedRecipient || !emailRegex.test(trimmedRecipient)) {
           return res.status(400).json({
@@ -144,6 +151,13 @@ export default async function handler(req, res) {
 </body>
 </html>`
 
+            console.log('[communication.js] Sending client template email:', {
+              to: trimmedRecipient,
+              reply_to: normalizedReplyTo,
+              from: fromSender,
+              subject: subject || 'Message from Northup Studio',
+            })
+
             const resendRes = await fetch('https://api.resend.com/emails', {
               method: 'POST',
               headers: {
@@ -153,7 +167,7 @@ export default async function handler(req, res) {
               body: JSON.stringify({
                 from: fromSender,
                 to: [trimmedRecipient],
-                reply_to: adminEmail,
+                reply_to: normalizedReplyTo,
                 subject: subject || 'Message from Northup Studio',
                 html: emailHtml,
                 text: cleanContent,
@@ -163,6 +177,11 @@ export default async function handler(req, res) {
             if (resendRes.ok) {
               const resendData = await resendRes.json().catch(() => ({}))
               channelResults.email = { sent: true, id: resendData.id }
+              console.log('[communication.js] Resend dispatch success:', {
+                id: resendData.id,
+                to: trimmedRecipient,
+                reply_to: normalizedReplyTo,
+              })
             } else {
               const errText = await resendRes.text()
               let parsedMessage = errText
@@ -170,6 +189,13 @@ export default async function handler(req, res) {
                 const parsedJson = JSON.parse(errText)
                 parsedMessage = parsedJson.message || parsedJson.name || errText
               } catch {}
+
+              console.warn('[communication.js] Resend dispatch failed:', {
+                status: resendRes.status,
+                to: trimmedRecipient,
+                reply_to: normalizedReplyTo,
+                error: parsedMessage,
+              })
 
               const isSandboxRestriction =
                 resendRes.status === 403 &&
@@ -179,7 +205,7 @@ export default async function handler(req, res) {
 
               let helpfulError = `Resend Error (${resendRes.status}): ${parsedMessage}`
               if (isSandboxRestriction) {
-                helpfulError = `Resend Testing Restriction (HTTP 403): Sender '${fromSender}' is in Resend sandbox mode and can only deliver to the verified studio account (${adminEmail}). To deliver templates to external clients (${trimmedRecipient}), please verify your custom domain at resend.com/domains and set RESEND_FROM_EMAIL.`
+                helpfulError = `Resend Testing Restriction (HTTP 403): Sender '${fromSender}' is in Resend sandbox mode and can only deliver to the verified studio account (${normalizedReplyTo}). To deliver templates to external clients (${trimmedRecipient}), please verify your custom domain at resend.com/domains and set RESEND_FROM_EMAIL.`
               }
 
               channelResults.email = {
@@ -190,6 +216,7 @@ export default async function handler(req, res) {
               }
             }
           } catch (mailErr) {
+            console.warn('[communication.js] Email network error:', mailErr.message)
             channelResults.email = { sent: false, error: `Email network error: ${mailErr.message}` }
           }
         }

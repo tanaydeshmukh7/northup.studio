@@ -6,6 +6,7 @@
 
 import communicationHandler from '../api/admin/communication.js'
 import contactHandler from '../api/contact.js'
+import { escapeHtml, normalizeReplyTo, normalizeFromSender } from '../api/_lib/email.js'
 import { interpolateTemplate, STARTER_TEMPLATES } from '../src/services/templateData.js'
 
 let passed = 0
@@ -62,8 +63,27 @@ async function runTests() {
   console.log('NORTHUP STUDIO — CRM EMAIL TEMPLATE & SEND FLOW SUITE')
   console.log('======================================================\n')
 
-  // --- 1. TEMPLATE VARIABLE INTERPOLATION ---
-  console.log('--- 1. TEMPLATE VARIABLE INTERPOLATION ---')
+  // --- 1. REPLY-TO NORMALIZATION & VALIDATION ---
+  console.log('--- 1. REPLY-TO NORMALIZATION & SANITIZATION ---')
+  {
+    assert(normalizeReplyTo(undefined) === 'northup4work@gmail.com', 'Falls back to northup4work@gmail.com on undefined')
+    assert(normalizeReplyTo(null) === 'northup4work@gmail.com', 'Falls back to northup4work@gmail.com on null')
+    assert(normalizeReplyTo('') === 'northup4work@gmail.com', 'Falls back to northup4work@gmail.com on empty string')
+    assert(normalizeReplyTo('   ') === 'northup4work@gmail.com', 'Falls back to northup4work@gmail.com on whitespace')
+    assert(normalizeReplyTo('mailto:northup4work@gmail.com') === 'northup4work@gmail.com', 'Strips mailto: prefix cleanly')
+    assert(normalizeReplyTo('"northup4work@gmail.com"') === 'northup4work@gmail.com', 'Strips surrounding double quotes')
+    assert(normalizeReplyTo("'northup4work@gmail.com'") === 'northup4work@gmail.com', 'Strips surrounding single quotes')
+    assert(normalizeReplyTo('northup4work@gmail.com\r\n') === 'northup4work@gmail.com', 'Strips trailing CRLF newlines')
+    assert(normalizeReplyTo('<northup4work@gmail.com>') === 'northup4work@gmail.com', 'Strips bare angle brackets')
+    assert(normalizeReplyTo('northup4work@gmail.com, hello@other.com') === 'northup4work@gmail.com', 'Extracts first valid email from comma-separated list')
+    assert(normalizeReplyTo('Northup Studio <northup4work@gmail.com>') === 'Northup Studio <northup4work@gmail.com>', 'Preserves valid Display Name format')
+    assert(normalizeReplyTo('invalid-no-at-sign') === 'northup4work@gmail.com', 'Replaces invalid malformed string with agency inbox fallback')
+
+    assert(normalizeFromSender(' "Northup Studio <onboarding@resend.dev>" ') === 'Northup Studio <onboarding@resend.dev>', 'Normalizes from sender cleanly')
+  }
+
+  // --- 2. TEMPLATE VARIABLE INTERPOLATION ---
+  console.log('\n--- 2. TEMPLATE VARIABLE INTERPOLATION ---')
   {
     const tpl = STARTER_TEMPLATES.find((t) => t.key === 'initial_acknowledgement')
     assert(tpl !== undefined, 'Found initial_acknowledgement template')
@@ -86,8 +106,8 @@ async function runTests() {
     assert(partial.missingVars.includes('missing_token'), 'Correctly identifies unpopulated variables')
   }
 
-  // --- 2. AUTHENTICATION & PERMISSION GATES ---
-  console.log('\n--- 2. AUTHENTICATION & AUTHORIZATION GATES ---')
+  // --- 3. AUTHENTICATION & PERMISSION GATES ---
+  console.log('\n--- 3. AUTHENTICATION & AUTHORIZATION GATES ---')
   {
     const { req, res } = mockReqRes('POST', { leadId: 'lead-1', content: 'Test' })
     await communicationHandler(req, res)
@@ -101,6 +121,7 @@ async function runTests() {
   const origSupabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY
   const origAdminEmails = process.env.ADMIN_EMAILS
   const origResendKey = process.env.RESEND_API_KEY
+  const origResendTo = process.env.RESEND_TO_EMAIL
 
   process.env.SUPABASE_URL = 'https://mock-test.supabase.co'
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'mock_secret_key_12345'
@@ -109,8 +130,11 @@ async function runTests() {
   const mockAuthHeaders = { authorization: 'Bearer mock_valid_jwt' }
   const origFetch = global.fetch
 
-  // Default mock fetch for Supabase auth verification
+  let lastResendPayload = null
+
+  // Default mock fetch for Supabase auth verification and Resend capture
   function setupMockFetch(resendMock = null) {
+    lastResendPayload = null
     global.fetch = async (url, opts) => {
       const urlStr = String(url)
       if (urlStr.includes('/auth/v1/user')) {
@@ -120,10 +144,19 @@ async function runTests() {
           json: async () => ({ id: 'admin-uuid', email: 'northup4work@gmail.com' }),
         }
       }
-      if (resendMock && urlStr.includes('api.resend.com/emails')) {
-        return resendMock(urlStr, opts)
+      if (urlStr.includes('api.resend.com/emails')) {
+        if (opts?.body) {
+          try {
+            lastResendPayload = JSON.parse(opts.body)
+          } catch {}
+        }
+        if (resendMock) return resendMock(urlStr, opts)
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ id: 're_test_success_123' }),
+        }
       }
-      // For Supabase REST insert
       if (urlStr.includes('/rest/v1/')) {
         return {
           ok: true,
@@ -135,8 +168,8 @@ async function runTests() {
     }
   }
 
-  // --- 3. SERVER-SIDE INPUT VALIDATION ---
-  console.log('\n--- 3. SERVER-SIDE RECIPIENT & PAYLOAD VALIDATION ---')
+  // --- 4. SERVER-SIDE INPUT VALIDATION ---
+  console.log('\n--- 4. SERVER-SIDE RECIPIENT & PAYLOAD VALIDATION ---')
   {
     setupMockFetch()
 
@@ -181,12 +214,38 @@ async function runTests() {
     }
   }
 
-  // --- 4. RESEND API DELIVERY & DOMAIN RESTRICTIONS ---
-  console.log('\n--- 4. RESEND API DELIVERY & TESTING RESTRICTIONS ---')
+  // --- 5. RESEND API DELIVERY, REPLY-TO VERIFICATION & DOMAIN RESTRICTIONS ---
+  console.log('\n--- 5. RESEND API DELIVERY, REPLY-TO VERIFICATION & TESTING RESTRICTIONS ---')
   {
     process.env.RESEND_API_KEY = 're_test_dummy_key'
 
-    // A. Mock Resend HTTP 403 Sandbox Restriction
+    // Test A: Even if process.env.RESEND_TO_EMAIL has weird formatting (e.g. mailto:, quotes),
+    // the reply_to in the actual Resend payload must be strictly normalized!
+    process.env.RESEND_TO_EMAIL = '  "mailto:northup4work@gmail.com" \n'
+
+    setupMockFetch(async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({ id: 're_msg_valid_reply_to' }),
+    }))
+
+    const { req: replyReq, res: replyRes } = mockReqRes('POST', {
+      leadId: 'lead-test-123',
+      recipient: 'northup4work@gmail.com',
+      subject: 'Project Scope',
+      content: 'Dear Tanay, your scope agreement is ready.',
+    }, mockAuthHeaders)
+
+    await communicationHandler(replyReq, replyRes)
+    const { statusCode: replyStatus, responseData: replyData } = replyRes._get()
+
+    assert(replyStatus === 200, 'Returns HTTP 200 on normalized dispatch')
+    assert(replyData.success === true, 'Marks success: true')
+    assert(lastResendPayload !== null, 'Resend payload was captured')
+    assert(lastResendPayload?.reply_to === 'northup4work@gmail.com', 'Strictly normalizes reply_to to northup4work@gmail.com')
+    assert(lastResendPayload?.to[0] === 'northup4work@gmail.com', 'Preserves client recipient in to field')
+
+    // Test B: Mock Resend HTTP 403 Sandbox Restriction
     setupMockFetch(async () => ({
       ok: false,
       status: 403,
@@ -197,27 +256,52 @@ async function runTests() {
       }),
     }))
 
-    const { req, res } = mockReqRes('POST', {
+    const { req: sandboxReq, res: sandboxRes } = mockReqRes('POST', {
       leadId: 'lead-test-123',
-      recipient: 'client@somedomain.com',
+      recipient: 'external_client@somedomain.com',
       subject: 'Project Scope',
       content: 'Dear Client, here is your project scope overview.',
     }, mockAuthHeaders)
 
-    await communicationHandler(req, res)
-    const { statusCode, responseData } = res._get()
-    assert(statusCode === 422, 'Returns HTTP 422 on provider delivery failure')
-    assert(responseData.success === false, 'Marks success: false on provider rejection')
-    assert(responseData.status === 'failed', 'Records overallStatus as failed')
-    assert(responseData.error.includes('Resend Testing Restriction'), 'Explains Resend sandbox restriction clearly')
-    assert(responseData.error.includes('resend.com/domains'), 'Directs admin to verify custom domain')
-    assert(responseData.log && responseData.log.status === 'failed', 'Logs failure in communication history without claiming sent')
+    await communicationHandler(sandboxReq, sandboxRes)
+    const { statusCode: sandboxStatus, responseData: sandboxData } = sandboxRes._get()
+    assert(sandboxStatus === 422, 'Returns HTTP 422 on provider delivery failure')
+    assert(sandboxData.success === false, 'Marks success: false on provider rejection')
+    assert(sandboxData.status === 'failed', 'Records overallStatus as failed')
+    assert(sandboxData.error.includes('Resend Testing Restriction'), 'Explains Resend sandbox restriction clearly')
+    assert(sandboxData.error.includes('resend.com/domains'), 'Directs admin to verify custom domain')
+    assert(sandboxData.log && sandboxData.log.status === 'failed', 'Logs failure in communication history without claiming sent')
 
-    // B. Mock Resend Successful Delivery (HTTP 200)
+    // Test C: Mock Resend HTTP 422 (Provider Error format test)
+    setupMockFetch(async () => ({
+      ok: false,
+      status: 422,
+      text: async () => JSON.stringify({
+        statusCode: 422,
+        name: 'validation_error',
+        message: 'Invalid reply_to field. The email address needs to follow the email@example.com or Name <email@example.com> format.',
+      }),
+    }))
+
+    const { req: errReq, res: errRes } = mockReqRes('POST', {
+      leadId: 'lead-test-123',
+      recipient: 'northup4work@gmail.com',
+      subject: 'Project Scope',
+      content: 'Dear Tanay, your scope agreement is ready.',
+    }, mockAuthHeaders)
+
+    await communicationHandler(errReq, errRes)
+    const { statusCode: errStatus, responseData: errData } = errRes._get()
+    assert(errStatus === 422, 'Returns HTTP 422 on Resend 422 rejection')
+    assert(errData.success === false, 'Marks success: false on 422 error')
+    assert(errData.error.includes('Resend Error (422)'), 'Captures exact Resend 422 message')
+    assert(errData.log && errData.log.status === 'failed', 'Never marks failed 422 email as sent')
+
+    // Test D: Mock Resend Successful Delivery (HTTP 200) with email ID returned
     setupMockFetch(async () => ({
       ok: true,
       status: 200,
-      json: async () => ({ id: 're_prod_msg_998877' }),
+      json: async () => ({ id: 're_live_confirmed_998877' }),
     }))
 
     const { req: okReq, res: okRes } = mockReqRes('POST', {
@@ -232,7 +316,7 @@ async function runTests() {
     assert(okStatus === 200, 'Returns HTTP 200 on successful Resend dispatch')
     assert(okData.success === true, 'Marks success: true when Resend accepts message')
     assert(okData.status === 'sent', 'Records overallStatus as sent')
-    assert(okData.results.email.id === 're_prod_msg_998877', 'Captures Resend provider message ID')
+    assert(okData.results.email.id === 're_live_confirmed_998877', 'Captures Resend provider message ID')
     assert(okData.log && okData.log.status === 'sent', 'Records status: sent in communication log')
   }
 
@@ -241,10 +325,11 @@ async function runTests() {
   process.env.SUPABASE_SERVICE_ROLE_KEY = origSupabaseKey || ''
   process.env.ADMIN_EMAILS = origAdminEmails || ''
   process.env.RESEND_API_KEY = origResendKey || ''
+  process.env.RESEND_TO_EMAIL = origResendTo || ''
   global.fetch = origFetch
 
-  // --- 5. PRESERVE EXISTING REACH OUT FORM ---
-  console.log('\n--- 5. PRESERVE EXISTING REACH OUT FORM ---')
+  // --- 6. PRESERVE EXISTING REACH OUT FORM ---
+  console.log('\n--- 6. PRESERVE EXISTING REACH OUT FORM ---')
   {
     const { req, res } = mockReqRes('GET')
     await contactHandler(req, res)

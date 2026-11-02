@@ -3470,6 +3470,10 @@ export default function AdminDashboard({
                         <span className="text-[#A6A09A]">Transmission Engine:</span>
                         <span className="text-[#F5F1EB] font-mono">Resend Transactional API</span>
                       </div>
+                      <div className="flex justify-between border-b border-[#282828] pb-1.5">
+                        <span className="text-[#A6A09A]">Reply-To Inbox:</span>
+                        <span className="text-[#F5F1EB] font-mono">northup4work@gmail.com</span>
+                      </div>
                       <div className="flex justify-between">
                         <span className="text-[#A6A09A]">Sender Identity:</span>
                         <span className="text-[#A6A09A] font-mono">Northup Studio &lt;onboarding@resend.dev&gt;</span>

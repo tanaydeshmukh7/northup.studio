@@ -12,6 +12,81 @@ export function escapeHtml(str) {
 }
 
 /**
+ * Normalizes and validates an email address for Resend's reply_to field.
+ * Guarantees strict compliance with Resend's required format:
+ * `email@example.com` or `Name <email@example.com>`.
+ *
+ * Handles:
+ * - null, undefined, non-string, or empty string
+ * - Surrounding quotes (single or double)
+ * - Trailing or leading whitespace, carriage returns, newlines
+ * - `mailto:` prefixes
+ * - Comma or semicolon-separated addresses (extracts first valid email)
+ * - Raw angle-bracket wrapped `<email@example.com>`
+ * - Formatted display names with angle brackets `Name <email@example.com>`
+ *
+ * Falls back safely to the Northup Studio agency inbox: northup4work@gmail.com
+ */
+export function normalizeReplyTo(rawReplyTo, fallback = 'northup4work@gmail.com') {
+  const safeDefault = 'northup4work@gmail.com'
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+  if (!rawReplyTo || typeof rawReplyTo !== 'string') {
+    return fallback && typeof fallback === 'string' && emailRegex.test(fallback.trim())
+      ? fallback.trim()
+      : safeDefault
+  }
+
+  // Strip whitespace, carriage returns, newlines, tabs
+  let cleaned = rawReplyTo.trim().replace(/[\r\n\t]/g, '')
+
+  // Remove surrounding single or double quotes
+  cleaned = cleaned.replace(/^['"]+|['"]+$/g, '').trim()
+
+  // Remove mailto: prefix if present
+  cleaned = cleaned.replace(/^mailto:\s*/i, '').trim()
+
+  // If comma-separated or semicolon-separated, take the first recipient
+  if (cleaned.includes(',') || cleaned.includes(';')) {
+    cleaned = cleaned.split(/[,;]/)[0].trim()
+    cleaned = cleaned.replace(/^['"]+|['"]+$/g, '').trim()
+    cleaned = cleaned.replace(/^mailto:\s*/i, '').trim()
+  }
+
+  // Check for Display Name format: "Display Name <email@example.com>"
+  const displayMatch = cleaned.match(/^([^<>]+)<([^<>]+)>$/)
+  if (displayMatch) {
+    const displayName = displayMatch[1].trim().replace(/[\r\n"']/g, '')
+    const emailPart = displayMatch[2].trim().toLowerCase()
+    if (emailRegex.test(emailPart)) {
+      return displayName ? `${displayName} <${emailPart}>` : emailPart
+    }
+  }
+
+  // Check for bare angle brackets: "<email@example.com>"
+  cleaned = cleaned.replace(/[<>]/g, '').trim().toLowerCase()
+
+  if (emailRegex.test(cleaned)) {
+    return cleaned
+  }
+
+  // If input was malformed, fallback to verified agency inbox
+  return fallback && typeof fallback === 'string' && emailRegex.test(fallback.trim())
+    ? fallback.trim()
+    : safeDefault
+}
+
+/**
+ * Normalizes from sender string, ensuring clean quotes and safe formatting.
+ */
+export function normalizeFromSender(rawSender, fallback = 'Northup Studio <onboarding@resend.dev>') {
+  if (!rawSender || typeof rawSender !== 'string') return fallback
+  let cleaned = rawSender.trim().replace(/[\r\n\t]/g, '').replace(/^['"]+|['"]+$/g, '').trim()
+  if (!cleaned.includes('@')) return fallback
+  return cleaned
+}
+
+/**
  * Formats ISO date or timestamp into clean, human-readable date and time
  */
 export function formatReceivedDate(dateString) {
@@ -470,7 +545,7 @@ export async function sendLeadEmails({ lead, siteUrl = 'https://northupstudio.ve
       body: JSON.stringify({
         from: fromSender,
         to: [adminNotificationEmail],
-        reply_to: lead.email,
+        reply_to: normalizeReplyTo(lead.email, adminNotificationEmail),
         subject: adminSubject,
         html: adminHtml,
         text: adminText,
@@ -507,7 +582,7 @@ export async function sendLeadEmails({ lead, siteUrl = 'https://northupstudio.ve
         body: JSON.stringify({
           from: fromSender,
           to: [lead.email],
-          reply_to: adminNotificationEmail,
+          reply_to: normalizeReplyTo(adminNotificationEmail),
           subject: 'Thank you for contacting Northup Studio — We have received your enquiry',
           html: clientHtml,
           text: clientText,
@@ -887,7 +962,7 @@ export async function sendAuditEmails({
       body: JSON.stringify({
         from: fromSender,
         to: [adminNotificationEmail],
-        reply_to: auditRequest.work_email,
+        reply_to: normalizeReplyTo(auditRequest.work_email, adminNotificationEmail),
         subject: adminSubject,
         html: adminHtml,
         text: adminText,
@@ -924,7 +999,7 @@ export async function sendAuditEmails({
         body: JSON.stringify({
           from: fromSender,
           to: [auditRequest.work_email],
-          reply_to: adminNotificationEmail,
+          reply_to: normalizeReplyTo(adminNotificationEmail),
           subject: 'Your Free Digital Audit Request Has Been Received — Northup Studio',
           html: clientHtml,
           text: clientText,
