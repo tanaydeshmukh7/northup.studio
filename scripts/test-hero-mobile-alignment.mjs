@@ -26,12 +26,14 @@ assert(heroSrc.includes('text-center lg:text-left'), 'Text elements center-align
 assert(heroSrc.includes('mx-auto lg:mx-0'), 'Column container horizontally centers on mobile, left-anchors on desktop')
 assert(heroSrc.includes('justify-center lg:justify-start'), 'CTA rows center-align on mobile, left-align on desktop')
 
-// 2. Introductory Label (Eyebrow)
-console.log('\n--- 2. INTRODUCTORY LABEL TYPOGRAPHY & SPACING ---')
-assert(heroSrc.includes('{WE ARE NORTH UP // CREATIVE DESIGN & DEVELOPMENT STUDIO INDIA}'), 'Contains exact introductory studio label')
+// 2. Introductory Hierarchy: Monospace Eyebrow + Studio Descriptor
+console.log('\n--- 2. INTRODUCTORY HIERARCHY TYPOGRAPHY & SPACING ---')
+assert(heroSrc.includes('{WE ARE NORTH UP}'), 'Contains exact monospace eyebrow label above headline')
+assert(heroSrc.includes('CREATIVE DESIGN &amp; DEVELOPMENT STUDIO — INDIA'), 'Contains studio descriptor below headline')
 assert(heroSrc.includes('font-mono'), 'Uses authentic monospace typography')
-assert(heroSrc.includes('max-w-[440px] lg:max-w-none'), 'Restrains width on mobile for natural two-line wrapping')
-assert(heroSrc.includes('text-[11px] xs:text-[12px] sm:text-[16px] lg:text-[20px]'), 'Responsive font sizing from 320px up to desktop')
+assert(heroSrc.includes('text-[#FF8738]'), 'Descriptor styled in signature Northup warm amber tone')
+assert(heroSrc.includes('tracking-[0.2em]'), 'Eyebrow has refined tracking')
+assert(heroSrc.includes('tracking-[0.16em]'), 'Descriptor has refined tracking')
 
 // 3. Main Headline
 console.log('\n--- 3. MAIN HEADLINE COMPOSITION & RESPONSIVENESS ---')
@@ -39,7 +41,7 @@ assert(heroSrc.includes('font-jaro'), 'Uses distinctive Jaro display font')
 assert(heroSrc.includes('leading-[0.92]'), 'Tight dramatic line-height for bold visual impact')
 assert(heroSrc.includes('ORCHESTRATING'), 'Contains first line: ORCHESTRATING')
 assert(heroSrc.includes('BRAND GROWTH'), 'Contains second line: BRAND GROWTH')
-assert(heroSrc.includes('text-[30px] xs:text-[36px] sm:text-[50px]'), 'Headline font size scaled down to 30px on 320px screens to prevent overflow')
+assert(heroSrc.includes('text-[32px] xs:text-[38px] sm:text-[50px]'), 'Headline font size calibrated for crisp readability')
 assert(heroSrc.includes('lg:text-[66px] xl:text-[68px]'), 'Preserves locked desktop headline scale')
 
 // 4. Supporting Description
@@ -61,14 +63,15 @@ assert(heroSrc.includes('onOpenAudit'), 'Get an Audit button triggers audit flow
 
 // 6. Vertical Spacing & Proportions
 console.log('\n--- 6. VERTICAL SPACING & PROPORTIONS ---')
-assert(heroSrc.includes('h-[48px] xs:h-[52px]') || heroSrc.includes('h-[50px] xs:h-[54px]'), 'Top spacer calibrated to mobile navbar height')
-assert(heroSrc.includes('justify-evenly lg:justify-center'), 'Uses justify-evenly on mobile to eliminate excessive space below compass')
-assert(heroSrc.includes('mb-2 xs:mb-2.5 sm:mb-3.5 lg:mb-4'), 'Refined vertical rhythm between headline and description')
+assert(heroSrc.includes('h-[68px] xs:h-[74px] sm:h-[84px]'), 'Top spacer moved down by ~20-25px on mobile for optimal navbar breathing room')
+assert(heroSrc.includes('justify-between lg:justify-center'), 'Uses justify-between on mobile to eliminate excessive space below compass')
+assert(heroSrc.includes('mb-2 xs:mb-2.5 sm:mb-3 lg:mb-3.5'), 'Refined vertical rhythm between headline and descriptor')
 
 // 7. Compass Visual & 3D Stage
 console.log('\n--- 7. COMPASS VISUAL & 3D STAGE ---')
 assert(heroSrc.includes('<CompassCanvas />'), 'Preserves 3D CompassCanvas component')
-assert(heroSrc.includes('max-w-[340px] xs:max-w-[380px] sm:max-w-[440px]'), 'Compass scaled appropriately and centered on mobile')
+assert(heroSrc.includes('max-w-[320px] xs:max-w-[360px] sm:max-w-[420px]'), 'Compass scaled appropriately and centered on mobile')
+assert(!heroSrc.includes('overflow-hidden flex-shrink-0"'), 'No overflow-hidden on compass wrapper to prevent rectangular border artifacts')
 assert(heroSrc.includes('lg:absolute lg:right-0 lg:bottom-0'), 'Desktop compass positioning strictly locked to bottom-right')
 assert(heroSrc.includes('xl:left-[562px]') && heroSrc.includes('xl:w-[834px]') && heroSrc.includes('xl:h-[685px]'), 'Desktop Figma Group 10 compass dimensions fully preserved')
 
