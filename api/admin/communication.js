@@ -56,20 +56,42 @@ export default async function handler(req, res) {
         subject = 'Message from Northup Studio',
         content,
         templateKey = 'custom_message',
+        allowUnfilledVariables = false,
       } = body
 
-      if (!leadId || !content) {
+      if (!leadId) {
         return res.status(400).json({
           success: false,
-          error: 'Missing required leadId or content parameters.',
+          error: 'Missing required leadId parameter.',
+        })
+      }
+
+      if (!content || !String(content).trim()) {
+        return res.status(400).json({
+          success: false,
+          error: 'Message content cannot be empty.',
         })
       }
 
       const cleanContent = String(content).trim()
+
+      // Validate unpopulated template variables
+      const unreplaced = (cleanContent.match(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g) || [])
+        .concat(String(subject).match(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g) || [])
+      if (unreplaced.length > 0 && !allowUnfilledVariables) {
+        return res.status(400).json({
+          success: false,
+          error: `Template contains unpopulated variables: ${Array.from(new Set(unreplaced)).join(', ')}. Please fill in all placeholders before sending.`,
+        })
+      }
+
       const channelResults = {
         email: { sent: false },
         whatsapp: { sent: false },
       }
+
+      const trimmedRecipient = recipient ? String(recipient).trim() : ''
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
       // --- CHANNEL A: EMAIL VIA RESEND ---
       if (channel === 'email' || channel === 'both') {
@@ -77,8 +99,11 @@ export default async function handler(req, res) {
         const fromSender = process.env.RESEND_FROM_EMAIL || 'Northup Studio <onboarding@resend.dev>'
         const adminEmail = process.env.RESEND_TO_EMAIL || 'northup4work@gmail.com'
 
-        if (!recipient || !recipient.includes('@')) {
-          channelResults.email = { sent: false, error: 'Valid client email address required.' }
+        if (!trimmedRecipient || !emailRegex.test(trimmedRecipient)) {
+          return res.status(400).json({
+            success: false,
+            error: 'A valid client recipient email address is required (e.g. client@example.com).',
+          })
         } else if (!resendApiKey) {
           channelResults.email = { sent: false, error: 'RESEND_API_KEY is not configured in server environment.' }
         } else {
@@ -127,9 +152,9 @@ export default async function handler(req, res) {
               },
               body: JSON.stringify({
                 from: fromSender,
-                to: [recipient],
+                to: [trimmedRecipient],
                 reply_to: adminEmail,
-                subject: subject,
+                subject: subject || 'Message from Northup Studio',
                 html: emailHtml,
                 text: cleanContent,
               }),
@@ -140,10 +165,32 @@ export default async function handler(req, res) {
               channelResults.email = { sent: true, id: resendData.id }
             } else {
               const errText = await resendRes.text()
-              channelResults.email = { sent: false, error: `Resend HTTP ${resendRes.status}: ${errText}` }
+              let parsedMessage = errText
+              try {
+                const parsedJson = JSON.parse(errText)
+                parsedMessage = parsedJson.message || parsedJson.name || errText
+              } catch {}
+
+              const isSandboxRestriction =
+                resendRes.status === 403 &&
+                (parsedMessage.toLowerCase().includes('testing emails') ||
+                 parsedMessage.toLowerCase().includes('own email address') ||
+                 fromSender.toLowerCase().includes('onboarding@resend.dev'))
+
+              let helpfulError = `Resend Error (${resendRes.status}): ${parsedMessage}`
+              if (isSandboxRestriction) {
+                helpfulError = `Resend Testing Restriction (HTTP 403): Sender '${fromSender}' is in Resend sandbox mode and can only deliver to the verified studio account (${adminEmail}). To deliver templates to external clients (${trimmedRecipient}), please verify your custom domain at resend.com/domains and set RESEND_FROM_EMAIL.`
+              }
+
+              channelResults.email = {
+                sent: false,
+                statusCode: resendRes.status,
+                error: helpfulError,
+                rawError: parsedMessage,
+              }
             }
           } catch (mailErr) {
-            channelResults.email = { sent: false, error: mailErr.message }
+            channelResults.email = { sent: false, error: `Email network error: ${mailErr.message}` }
           }
         }
       }
@@ -153,7 +200,7 @@ export default async function handler(req, res) {
       let waLink = null
 
       if (recipientPhone) {
-        const cleanPhone = recipientPhone.replace(/[^0-9]/g, '')
+        const cleanPhone = String(recipientPhone).replace(/[^0-9]/g, '')
         waLink = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(cleanContent)}`
       }
 
@@ -174,7 +221,7 @@ export default async function handler(req, res) {
           waStatus = 'manual_opened'
         } else {
           try {
-            const cleanPhone = recipientPhone.replace(/[^0-9]/g, '')
+            const cleanPhone = String(recipientPhone).replace(/[^0-9]/g, '')
             const waRes = await fetch(`https://graph.facebook.com/v20.0/${waPhoneId}/messages`, {
               method: 'POST',
               headers: {
@@ -217,12 +264,23 @@ export default async function handler(req, res) {
 
       // Determine overall log status
       let overallStatus = 'sent'
-      if (channel === 'email' && !channelResults.email.sent) overallStatus = 'failed'
-      if (channel === 'whatsapp' && !channelResults.whatsapp.sent) {
-        overallStatus = channelResults.whatsapp.manualFallback ? 'manual_opened' : 'failed'
-      }
-      if (channel === 'both' && !channelResults.email.sent && !channelResults.whatsapp.sent) {
-        overallStatus = 'failed'
+      let primaryError = null
+
+      if (channel === 'email') {
+        if (!channelResults.email.sent) {
+          overallStatus = 'failed'
+          primaryError = channelResults.email.error
+        }
+      } else if (channel === 'whatsapp') {
+        if (!channelResults.whatsapp.sent) {
+          overallStatus = channelResults.whatsapp.manualFallback ? 'manual_opened' : 'failed'
+          primaryError = channelResults.whatsapp.error
+        }
+      } else if (channel === 'both') {
+        if (!channelResults.email.sent && !channelResults.whatsapp.sent) {
+          overallStatus = 'failed'
+          primaryError = channelResults.email.error || channelResults.whatsapp.error
+        }
       }
 
       // --- 4. RECORD IN COMMUNICATION LOGS ---
@@ -235,13 +293,13 @@ export default async function handler(req, res) {
               lead_id: leadId,
               channel: channel,
               direction: 'outbound',
-              recipient: recipient || recipientPhone || 'Client',
+              recipient: trimmedRecipient || recipientPhone || 'Client',
               subject: subject,
               template_key: templateKey,
               content: cleanContent,
               status: overallStatus,
               provider_id: channelResults.email.id || channelResults.whatsapp.id || null,
-              error_message: channelResults.email.error || channelResults.whatsapp.error || null,
+              error_message: primaryError,
               metadata: {
                 channelResults,
                 waLink,
@@ -258,18 +316,25 @@ export default async function handler(req, res) {
         console.warn('[communication.js] Could not save log to DB (table may not be migrated yet):', logDbErr.message)
       }
 
-      return res.status(200).json({
-        success: overallStatus === 'sent' || overallStatus === 'manual_opened',
+      const isOverallSuccess = overallStatus === 'sent' || overallStatus === 'manual_opened'
+      const statusCode = isOverallSuccess ? 200 : 422
+
+      return res.status(statusCode).json({
+        success: isOverallSuccess,
         status: overallStatus,
+        error: isOverallSuccess ? null : primaryError,
         results: channelResults,
         waLink,
         log: savedLog || {
           id: 'temp-' + Date.now(),
           lead_id: leadId,
           channel,
+          recipient: trimmedRecipient || recipientPhone || 'Client',
           subject,
           content: cleanContent,
           status: overallStatus,
+          provider_id: channelResults.email.id || channelResults.whatsapp.id || null,
+          error_message: primaryError,
           created_at: new Date().toISOString(),
         },
       })
@@ -277,7 +342,7 @@ export default async function handler(req, res) {
       console.error('[communication.js] Exception in POST:', err.message)
       return res.status(500).json({
         success: false,
-        error: 'An internal server error occurred while sending communication.',
+        error: 'An internal server error occurred while sending communication: ' + err.message,
       })
     }
   }

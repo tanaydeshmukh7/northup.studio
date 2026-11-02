@@ -222,6 +222,10 @@ export default function AdminDashboard({
   const [commRecipientPhone, setCommRecipientPhone] = useState('')
   const [isSendingComm, setIsSendingComm] = useState(false)
   const [commSendResult, setCommSendResult] = useState(null)
+  const [commStep, setCommStep] = useState('compose') // 'compose' | 'confirm' | 'result'
+  const [commError, setCommError] = useState(null)
+  const [commPreviewTab, setCommPreviewTab] = useState('editor') // 'editor' | 'preview'
+  const [commMissingVars, setCommMissingVars] = useState([])
 
   // Proposal Creation Modal State
   const [proposalModalOpen, setProposalModalOpen] = useState(false)
@@ -536,64 +540,157 @@ export default function AdminDashboard({
     }
   }
 
+  // Helper to interpolate template given a lead and template object
+  const getInterpolatedTemplate = (tpl, targetLead, channel = commChannel) => {
+    const vars = {
+      client_name: targetLead?.name || 'Valued Client',
+      service_name: targetLead?.service || 'Web Platform',
+      project_name: targetLead?.company ? `${targetLead.company} Platform` : `${targetLead?.name || 'Client'} Digital Platform`,
+      next_step: 'Schedule a 20-minute discovery consultation',
+      client_email: targetLead?.email || '',
+      company: targetLead?.company || '',
+      agency_name: 'NORTHUP STUDIO',
+      sender_name: 'Northup Studio Design Team',
+    }
+    const { text: subjectText, missingVars: subMissing } = interpolateTemplate(tpl.subject || 'Message from Northup Studio', vars)
+    const { text: bodyText, missingVars: bodyMissing } = interpolateTemplate(channel === 'whatsapp' ? tpl.body_whatsapp : tpl.body_email, vars)
+    return {
+      subject: subjectText,
+      body: bodyText,
+      missingVars: Array.from(new Set([...subMissing, ...bodyMissing])),
+    }
+  }
+
   // Prepare & Open Communication Modal
-  const openCommunicationModal = (templateKeyToUse = 'initial_acknowledgement') => {
-    if (!selectedLead) return
+  const openCommunicationModal = (templateKeyToUse = 'initial_acknowledgement', targetLead = null) => {
+    const leadToUse = targetLead || selectedLead || (leads.length ? leads[0] : null)
+    if (!leadToUse) {
+      alert('No clients or leads available to send a message to. Please create or import a lead first.')
+      return
+    }
+    setSelectedLead(leadToUse)
     const tpl = templatesList.find((t) => t.key === templateKeyToUse) || templatesList[0]
     setSelectedTemplateKey(tpl.key)
-    setCommRecipientEmail(selectedLead.email || '')
-    setCommRecipientPhone(selectedLead.phone || '')
+    setCommChannel('email')
+    setCommRecipientEmail(leadToUse.email || '')
+    setCommRecipientPhone(leadToUse.phone || '')
     setCommSendResult(null)
+    setCommError(null)
+    setCommStep('compose')
+    setCommPreviewTab('editor')
 
-    // Interpolate with actual lead data
-    const vars = {
-      client_name: selectedLead.name,
-      service_name: selectedLead.service || 'Web Platform',
-      project_name: selectedLead.company ? `${selectedLead.company} Web Platform` : `${selectedLead.name} Digital Platform`,
-      next_step: 'Schedule a discovery session',
-    }
-
-    const { text: subjectText } = interpolateTemplate(tpl.subject || 'Message from Northup Studio', vars)
-    const { text: bodyText } = interpolateTemplate(commChannel === 'whatsapp' ? tpl.body_whatsapp : tpl.body_email, vars)
-
-    setCommSubject(subjectText)
-    setCommContent(bodyText)
+    const { subject, body, missingVars } = getInterpolatedTemplate(tpl, leadToUse, 'email')
+    setCommSubject(subject)
+    setCommContent(body)
+    setCommMissingVars(missingVars)
     setCommModalOpen(true)
+  }
+
+  // Switch client inside modal
+  const handleLeadChangeInModal = (leadId) => {
+    const targetLead = leads.find((l) => l.id === leadId)
+    if (!targetLead) return
+    setSelectedLead(targetLead)
+    setCommRecipientEmail(targetLead.email || '')
+    setCommRecipientPhone(targetLead.phone || '')
+    setCommError(null)
+
+    const tpl = templatesList.find((t) => t.key === selectedTemplateKey) || templatesList[0]
+    const { subject, body, missingVars } = getInterpolatedTemplate(tpl, targetLead, commChannel)
+    setCommSubject(subject)
+    setCommContent(body)
+    setCommMissingVars(missingVars)
   }
 
   // Switch template inside modal
   const handleTemplateSelectionChange = (newKey) => {
     setSelectedTemplateKey(newKey)
-    if (!selectedLead) return
+    setCommError(null)
+    const targetLead = selectedLead || (leads.length ? leads[0] : null)
+    if (!targetLead) return
     const tpl = templatesList.find((t) => t.key === newKey) || templatesList[0]
 
-    const vars = {
-      client_name: selectedLead.name,
-      service_name: selectedLead.service || 'Web Platform',
-      project_name: selectedLead.company ? `${selectedLead.company} Web Platform` : `${selectedLead.name} Digital Platform`,
-      next_step: 'Schedule a discovery session',
+    const { subject, body, missingVars } = getInterpolatedTemplate(tpl, targetLead, commChannel)
+    setCommSubject(subject)
+    setCommContent(body)
+    setCommMissingVars(missingVars)
+  }
+
+  // Switch channel inside modal
+  const handleCommChannelChange = (newChannel) => {
+    setCommChannel(newChannel)
+    setCommError(null)
+    const targetLead = selectedLead || (leads.length ? leads[0] : null)
+    if (!targetLead) return
+    const tpl = templatesList.find((t) => t.key === selectedTemplateKey) || templatesList[0]
+    const { subject, body, missingVars } = getInterpolatedTemplate(tpl, targetLead, newChannel)
+    setCommSubject(subject)
+    setCommContent(body)
+    setCommMissingVars(missingVars)
+  }
+
+  // Proceed to Confirmation Step
+  const handleProceedToConfirm = () => {
+    setCommError(null)
+
+    if (!selectedLead) {
+      setCommError('Please select a recipient client.')
+      return
     }
 
-    const { text: subjectText } = interpolateTemplate(tpl.subject || 'Message from Northup Studio', vars)
-    const { text: bodyText } = interpolateTemplate(commChannel === 'whatsapp' ? tpl.body_whatsapp : tpl.body_email, vars)
+    if (commChannel === 'email' || commChannel === 'both') {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+      const email = commRecipientEmail.trim()
+      if (!email) {
+        setCommError('Recipient email address is required.')
+        return
+      }
+      if (!emailRegex.test(email)) {
+        setCommError('Please enter a valid recipient email address (e.g. client@example.com).')
+        return
+      }
+      if (!commSubject.trim()) {
+        setCommError('Subject line cannot be empty.')
+        return
+      }
+    }
 
-    setCommSubject(subjectText)
-    setCommContent(bodyText)
+    if (commChannel === 'whatsapp') {
+      const phone = commRecipientPhone.replace(/[^0-9]/g, '')
+      if (!phone || phone.length < 7) {
+        setCommError('Recipient phone number with country code is required for WhatsApp.')
+        return
+      }
+    }
+
+    if (!commContent.trim()) {
+      setCommError('Message content cannot be empty.')
+      return
+    }
+
+    // Check for unpopulated template variables
+    const unpopulated = commContent.match(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g)
+    if (unpopulated && unpopulated.length > 0) {
+      setCommError(`Message still contains unpopulated template variables: ${Array.from(new Set(unpopulated)).join(', ')}. Please replace these placeholders before sending.`)
+      return
+    }
+
+    setCommStep('confirm')
   }
 
   // Dispatch Communication (Email / WhatsApp)
   const handleSendCommunication = async () => {
     if (!selectedLead || !commContent.trim()) return
     setIsSendingComm(true)
-    setCommSendResult(null)
+    setCommError(null)
 
     try {
       const res = await sendCommunication({
         leadId: selectedLead.id,
         channel: commChannel,
-        recipient: commRecipientEmail,
-        recipientPhone: commRecipientPhone,
-        subject: commSubject,
+        recipient: commRecipientEmail.trim(),
+        recipientPhone: commRecipientPhone.trim(),
+        subject: commSubject.trim(),
         content: commContent.trim(),
         templateKey: selectedTemplateKey,
       })
@@ -603,14 +700,18 @@ export default function AdminDashboard({
         setCommLogs((prev) => [res.log, ...prev])
       }
 
-      if (res.success) {
-        showNotification(commChannel === 'whatsapp' && res.status === 'manual_opened' ? 'Opening WhatsApp draft...' : 'Communication dispatched.')
-        if (res.waLink && commChannel === 'whatsapp') {
-          window.open(res.waLink, '_blank', 'noopener,noreferrer')
-        }
+      setCommStep('result')
+      showNotification(commChannel === 'whatsapp' && res.status === 'manual_opened' ? 'Opening WhatsApp draft...' : 'Email delivered successfully via Resend.')
+
+      if (res.waLink && commChannel === 'whatsapp') {
+        window.open(res.waLink, '_blank', 'noopener,noreferrer')
       }
     } catch (err) {
-      alert(`Communication error: ${err.message}`)
+      console.error('[AdminDashboard] sendCommunication error:', err)
+      setCommError(err.message || 'Failed to dispatch email.')
+      if (err.data?.log) {
+        setCommLogs((prev) => [err.data.log, ...prev])
+      }
     } finally {
       setIsSendingComm(false)
     }
@@ -2177,7 +2278,7 @@ export default function AdminDashboard({
                           onClick={(e) => {
                             e.stopPropagation()
                             openLeadDetail(client)
-                            openCommunicationModal('project_accepted')
+                            openCommunicationModal('project_accepted', client)
                           }}
                           className="px-2.5 py-1 rounded-lg bg-[#FF8A3D]/10 hover:bg-[#FF8A3D]/20 text-[#FF8A3D] text-[10px] font-bold"
                         >
@@ -2358,8 +2459,7 @@ export default function AdminDashboard({
                         <button
                           type="button"
                           onClick={() => {
-                            setSelectedLead(lead)
-                            openCommunicationModal('polite_followup')
+                            openCommunicationModal('polite_followup', lead)
                           }}
                           className="px-3 py-1.5 rounded-lg bg-[#1D1D1D] hover:bg-[#252525] border border-[#303030] text-[#FF8A3D] text-[11px] font-bold transition-colors"
                         >
@@ -2386,13 +2486,50 @@ export default function AdminDashboard({
              ========================================================================= */}
           {activeTab === 'templates' && (
             <div className="space-y-6">
-              <div>
-                <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-[#F5F1EB]">
-                  Client Communication Template Center
-                </h2>
-                <p className="text-xs font-mono text-[#A6A09A] mt-1">
-                  14 agency message templates with variable interpolation for Email and WhatsApp.
-                </p>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-[#F5F1EB]">
+                    Client Communication Template Center
+                  </h2>
+                  <p className="text-xs font-mono text-[#A6A09A] mt-1">
+                    14 agency message templates with variable interpolation for Email and WhatsApp.
+                  </p>
+                </div>
+              </div>
+
+              {/* Target Client Bar */}
+              <div className="p-4 rounded-2xl bg-[#151515] border border-[#303030] flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs shadow-sm">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-[#FF8A3D]/10 border border-[#FF8A3D]/30 flex items-center justify-center text-[#FF8A3D]">
+                    <UserCheck className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] uppercase font-bold text-[#A6A09A] block">Active Recipient Client:</span>
+                    <span className="font-bold text-[#F5F1EB]">
+                      {selectedLead ? `${selectedLead.name} (${selectedLead.email || 'No email'})` : (leads[0] ? `${leads[0].name} (${leads[0].email || 'No email'})` : 'No clients found')}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 w-full sm:w-auto">
+                  <div className="relative flex-1 sm:w-72">
+                    <select
+                      value={selectedLead?.id || (leads[0]?.id || '')}
+                      onChange={(e) => {
+                        const target = leads.find((l) => l.id === e.target.value)
+                        if (target) setSelectedLead(target)
+                      }}
+                      className="w-full appearance-none bg-[#1D1D1D] border border-[#303030] text-[#F5F1EB] p-2.5 pr-8 rounded-xl text-xs focus:border-[#FF8A3D] focus:outline-none"
+                    >
+                      {leads.map((l) => (
+                        <option key={l.id} value={l.id}>
+                          {l.name} {l.company ? `(${l.company})` : ''} — {l.email || 'No email'}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="w-3.5 h-3.5 text-[#A6A09A] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  </div>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 font-mono text-xs">
@@ -2440,16 +2577,16 @@ export default function AdminDashboard({
                       <button
                         type="button"
                         onClick={() => {
-                          if (leads.length) {
-                            setSelectedLead(leads[0])
-                            openCommunicationModal(tpl.key)
+                          const targetLead = selectedLead || (leads.length ? leads[0] : null)
+                          if (targetLead) {
+                            openCommunicationModal(tpl.key, targetLead)
                           } else {
-                            alert('No leads available to test template.')
+                            alert('No clients or leads available to send template. Please add or import a lead first.')
                           }
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-[#FF8A3D] text-black font-bold text-[11px]"
+                        className="px-3 py-1.5 rounded-lg bg-[#FF8A3D] hover:bg-[#E96D24] text-black font-bold text-[11px] transition-colors cursor-pointer"
                       >
-                        Test / Send ↗
+                        Review &amp; Send ↗
                       </button>
                     </div>
                   </div>
@@ -3022,12 +3159,14 @@ export default function AdminDashboard({
          ========================================================================= */}
       <AnimatePresence>
         {commModalOpen && selectedLead && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 font-mono">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 font-mono select-text">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setCommModalOpen(false)}
+              onClick={() => {
+                if (!isSendingComm) setCommModalOpen(false)
+              }}
               className="absolute inset-0 bg-black/85 backdrop-blur-md"
             />
 
@@ -3037,158 +3176,404 @@ export default function AdminDashboard({
               exit={{ scale: 0.95, opacity: 0 }}
               className="relative w-full max-w-2xl bg-[#151515] border border-[#303030] rounded-2xl p-6 sm:p-8 shadow-2xl z-10 space-y-5 text-xs max-h-[90vh] overflow-y-auto"
             >
+              {/* Modal Header */}
               <div className="flex items-center justify-between border-b border-[#303030] pb-4">
                 <div>
-                  <span className="text-[10px] font-bold text-[#FF8A3D] uppercase tracking-wider">
-                    ONE-CLICK COMMUNICATION
-                  </span>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-[10px] font-bold text-[#FF8A3D] uppercase tracking-wider bg-[#FF8A3D]/10 px-2 py-0.5 rounded border border-[#FF8A3D]/20">
+                      {commStep === 'compose' ? 'STEP 1: COMPOSE & PREVIEW' : commStep === 'confirm' ? 'STEP 2: REVIEW & CONFIRM' : 'STEP 3: DISPATCH STATUS'}
+                    </span>
+                    <span className="text-[10px] text-[#A6A09A]">
+                      {commChannel === 'whatsapp' ? 'WhatsApp Delivery' : 'Resend Branded Email'}
+                    </span>
+                  </div>
                   <h3 className="text-base font-bold text-[#F5F1EB]">
-                    Message to {selectedLead.name}
+                    Client Outreach: {selectedLead.name}
                   </h3>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setCommModalOpen(false)}
-                  className="p-1.5 rounded-lg text-[#A6A09A] hover:text-[#F5F1EB] hover:bg-[#1D1D1D]"
+                  onClick={() => {
+                    if (!isSendingComm) setCommModalOpen(false)
+                  }}
+                  className="p-1.5 rounded-lg text-[#A6A09A] hover:text-[#F5F1EB] hover:bg-[#1D1D1D] cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              {/* Template Selector */}
-              <div>
-                <label className="block text-[11px] font-bold text-[#A6A09A] uppercase mb-1.5">
-                  Select Template:
-                </label>
-                <div className="relative">
-                  <select
-                    value={selectedTemplateKey}
-                    onChange={(e) => handleTemplateSelectionChange(e.target.value)}
-                    className="w-full appearance-none bg-[#1D1D1D] border border-[#303030] text-[#F5F1EB] p-2.5 rounded-xl text-xs focus:border-[#FF8A3D] focus:outline-none"
-                  >
-                    {templatesList.map((t) => (
-                      <option key={t.key} value={t.key}>
-                        [{t.category}] {t.title}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="w-4 h-4 text-[#A6A09A] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                </div>
-              </div>
+              {/* STEP 1: COMPOSE & PREVIEW */}
+              {commStep === 'compose' && (
+                <div className="space-y-4">
+                  {/* Client Selector */}
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#A6A09A] uppercase mb-1.5 flex items-center justify-between">
+                      <span>Target Client / Account:</span>
+                      <span className="text-[10px] text-[#FF8A3D] font-normal">{leads.length} available accounts</span>
+                    </label>
+                    <div className="relative">
+                      <select
+                        value={selectedLead.id}
+                        onChange={(e) => handleLeadChangeInModal(e.target.value)}
+                        className="w-full appearance-none bg-[#1D1D1D] border border-[#303030] text-[#F5F1EB] p-2.5 pr-8 rounded-xl text-xs focus:border-[#FF8A3D] focus:outline-none"
+                      >
+                        {leads.map((l) => (
+                          <option key={l.id} value={l.id}>
+                            {l.name} {l.company ? `(${l.company})` : ''} — {l.email || 'No email set'}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-[#A6A09A] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    </div>
+                  </div>
 
-              {/* Channel Toggle */}
-              <div>
-                <label className="block text-[11px] font-bold text-[#A6A09A] uppercase mb-1.5">
-                  Delivery Channel:
-                </label>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCommChannel('email')
-                      handleTemplateSelectionChange(selectedTemplateKey)
-                    }}
-                    className={`flex-1 py-2 rounded-xl border flex items-center justify-center gap-2 font-bold ${
-                      commChannel === 'email'
-                        ? 'bg-[#FF8A3D] text-black border-[#FF8A3D]'
-                        : 'bg-[#1D1D1D] text-[#A6A09A] border-[#303030]'
-                    }`}
-                  >
-                    <Mail className="w-4 h-4" />
-                    <span>Branded Email</span>
-                  </button>
+                  {/* Template Selector */}
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#A6A09A] uppercase mb-1.5">
+                      Select Message Template:
+                    </label>
+                    <div className="relative">
+                      <select
+                        value={selectedTemplateKey}
+                        onChange={(e) => handleTemplateSelectionChange(e.target.value)}
+                        className="w-full appearance-none bg-[#1D1D1D] border border-[#303030] text-[#F5F1EB] p-2.5 pr-8 rounded-xl text-xs focus:border-[#FF8A3D] focus:outline-none"
+                      >
+                        {templatesList.map((t) => (
+                          <option key={t.key} value={t.key}>
+                            [{t.category}] {t.title}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-[#A6A09A] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    </div>
+                  </div>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCommChannel('whatsapp')
-                      handleTemplateSelectionChange(selectedTemplateKey)
-                    }}
-                    className={`flex-1 py-2 rounded-xl border flex items-center justify-center gap-2 font-bold ${
-                      commChannel === 'whatsapp'
-                        ? 'bg-emerald-500 text-black border-emerald-500'
-                        : 'bg-[#1D1D1D] text-[#A6A09A] border-[#303030]'
-                    }`}
-                  >
-                    <Smartphone className="w-4 h-4" />
-                    <span>WhatsApp</span>
-                  </button>
-                </div>
-              </div>
+                  {/* Channel Toggle */}
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#A6A09A] uppercase mb-1.5">
+                      Delivery Channel:
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleCommChannelChange('email')}
+                        className={`flex-1 py-2 rounded-xl border flex items-center justify-center gap-2 font-bold cursor-pointer transition-all ${
+                          commChannel === 'email'
+                            ? 'bg-[#FF8A3D] text-black border-[#FF8A3D] shadow-sm'
+                            : 'bg-[#1D1D1D] text-[#A6A09A] border-[#303030] hover:text-[#F5F1EB]'
+                        }`}
+                      >
+                        <Mail className="w-4 h-4" />
+                        <span>Branded Email (Resend)</span>
+                      </button>
 
-              {/* Recipient Details */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[10px] text-[#A6A09A] mb-1">Recipient Email:</label>
-                  <input
-                    type="email"
-                    value={commRecipientEmail}
-                    onChange={(e) => setCommRecipientEmail(e.target.value)}
-                    className="w-full bg-[#1D1D1D] border border-[#303030] text-[#F5F1EB] p-2 rounded-lg text-xs"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[10px] text-[#A6A09A] mb-1">Recipient Phone (WhatsApp):</label>
-                  <input
-                    type="text"
-                    placeholder="+14155552671"
-                    value={commRecipientPhone}
-                    onChange={(e) => setCommRecipientPhone(e.target.value)}
-                    className="w-full bg-[#1D1D1D] border border-[#303030] text-[#F5F1EB] p-2 rounded-lg text-xs"
-                  />
-                </div>
-              </div>
+                      <button
+                        type="button"
+                        onClick={() => handleCommChannelChange('whatsapp')}
+                        className={`flex-1 py-2 rounded-xl border flex items-center justify-center gap-2 font-bold cursor-pointer transition-all ${
+                          commChannel === 'whatsapp'
+                            ? 'bg-emerald-500 text-black border-emerald-500 shadow-sm'
+                            : 'bg-[#1D1D1D] text-[#A6A09A] border-[#303030] hover:text-[#F5F1EB]'
+                        }`}
+                      >
+                        <Smartphone className="w-4 h-4" />
+                        <span>WhatsApp (Click-to-Chat)</span>
+                      </button>
+                    </div>
+                  </div>
 
-              {/* Subject (for Email) */}
-              {commChannel !== 'whatsapp' && (
-                <div>
-                  <label className="block text-[10px] text-[#A6A09A] mb-1">Subject Line:</label>
-                  <input
-                    type="text"
-                    value={commSubject}
-                    onChange={(e) => setCommSubject(e.target.value)}
-                    className="w-full bg-[#1D1D1D] border border-[#303030] text-[#F5F1EB] p-2 rounded-lg text-xs"
-                  />
+                  {/* Recipient Details */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[10px] text-[#A6A09A] uppercase mb-1">
+                        Recipient Client Email:
+                      </label>
+                      <input
+                        type="email"
+                        value={commRecipientEmail}
+                        onChange={(e) => {
+                          setCommRecipientEmail(e.target.value)
+                          setCommError(null)
+                        }}
+                        placeholder="client@company.com"
+                        className="w-full bg-[#1D1D1D] border border-[#303030] text-[#F5F1EB] p-2.5 rounded-xl text-xs focus:border-[#FF8A3D] focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] text-[#A6A09A] uppercase mb-1">
+                        Recipient Phone (WhatsApp):
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="+14155552671"
+                        value={commRecipientPhone}
+                        onChange={(e) => {
+                          setCommRecipientPhone(e.target.value)
+                          setCommError(null)
+                        }}
+                        className="w-full bg-[#1D1D1D] border border-[#303030] text-[#F5F1EB] p-2.5 rounded-xl text-xs focus:border-[#FF8A3D] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Subject (for Email) */}
+                  {commChannel !== 'whatsapp' && (
+                    <div>
+                      <label className="block text-[10px] text-[#A6A09A] uppercase mb-1">
+                        Email Subject Line:
+                      </label>
+                      <input
+                        type="text"
+                        value={commSubject}
+                        onChange={(e) => {
+                          setCommSubject(e.target.value)
+                          setCommError(null)
+                        }}
+                        placeholder="Project Update from Northup Studio"
+                        className="w-full bg-[#1D1D1D] border border-[#303030] text-[#F5F1EB] p-2.5 rounded-xl text-xs focus:border-[#FF8A3D] focus:outline-none"
+                      />
+                    </div>
+                  )}
+
+                  {/* View Mode Switcher: Editor vs Live Preview */}
+                  <div className="flex items-center justify-between border-b border-[#303030] pb-2 pt-1">
+                    <label className="text-[10px] uppercase font-bold text-[#A6A09A]">
+                      Message Body:
+                    </label>
+                    <div className="flex items-center gap-1 bg-[#101010] p-1 rounded-lg border border-[#303030]">
+                      <button
+                        type="button"
+                        onClick={() => setCommPreviewTab('editor')}
+                        className={`px-2.5 py-1 rounded text-[10px] font-bold transition-colors cursor-pointer ${
+                          commPreviewTab === 'editor'
+                            ? 'bg-[#FF8A3D] text-black'
+                            : 'text-[#A6A09A] hover:text-[#F5F1EB]'
+                        }`}
+                      >
+                        Editor
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCommPreviewTab('preview')}
+                        className={`px-2.5 py-1 rounded text-[10px] font-bold transition-colors flex items-center gap-1 cursor-pointer ${
+                          commPreviewTab === 'preview'
+                            ? 'bg-[#FF8A3D] text-black'
+                            : 'text-[#A6A09A] hover:text-[#F5F1EB]'
+                        }`}
+                      >
+                        <Eye className="w-3 h-3" />
+                        <span>Live Preview</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Content Editor Tab */}
+                  {commPreviewTab === 'editor' ? (
+                    <div>
+                      <textarea
+                        rows={7}
+                        value={commContent}
+                        onChange={(e) => {
+                          setCommContent(e.target.value)
+                          setCommError(null)
+                        }}
+                        className="w-full bg-[#1D1D1D] border border-[#303030] text-[#F5F1EB] p-3 rounded-xl text-xs leading-relaxed focus:border-[#FF8A3D] focus:outline-none font-mono"
+                      />
+                    </div>
+                  ) : (
+                    /* Live Email HTML Preview Card */
+                    <div className="p-4 rounded-xl bg-[#0C0C0C] border border-[#303030] space-y-3">
+                      <div className="p-4 rounded-xl bg-[#151515] border border-[#303030] space-y-3">
+                        <div className="h-0.5 w-full bg-[#FF8A3D] rounded-full" />
+                        <div className="text-[11px] font-bold tracking-widest text-[#F5F1EB] uppercase border-b border-[#303030] pb-2">
+                          NORTHUP STUDIO
+                        </div>
+                        <div className="text-xs text-[#D6D0C7] leading-relaxed whitespace-pre-wrap font-sans">
+                          {commContent || 'No message content drafted.'}
+                        </div>
+                        <div className="pt-3 border-t border-[#303030] text-[10px] text-[#A6A09A] font-mono">
+                          Northup Studio · Orchestrating Brand Growth<br />
+                          <span className="text-[#FF8A3D]">northupstudio.vercel.app</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Missing Variables Warning */}
+                  {commMissingVars.length > 0 && (
+                    <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] flex items-start gap-2.5">
+                      <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                      <div>
+                        <strong className="block font-bold">Unpopulated Template Variables:</strong>
+                        <span>Placeholders detected: {commMissingVars.map((v) => `{{${v}}}`).join(', ')}. Please customize these in the editor.</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Error Banner */}
+                  {commError && (
+                    <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-start gap-2.5">
+                      <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                      <div className="flex-1">
+                        <strong className="block font-bold mb-0.5">Validation Alert</strong>
+                        <p className="leading-relaxed">{commError}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Modal Footer Actions */}
+                  <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#303030]">
+                    <button
+                      type="button"
+                      onClick={() => setCommModalOpen(false)}
+                      className="px-4 py-2.5 rounded-xl bg-[#1D1D1D] hover:bg-[#252525] text-[#A6A09A] hover:text-[#F5F1EB] transition-colors cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleProceedToConfirm}
+                      className="px-5 py-2.5 rounded-xl bg-[#FF8A3D] hover:bg-[#E96D24] text-black font-bold flex items-center gap-2 cursor-pointer shadow-sm transition-all"
+                    >
+                      <span>Review &amp; Continue to Send</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               )}
 
-              {/* Editable Message Content */}
-              <div>
-                <label className="block text-[10px] text-[#A6A09A] mb-1">Personalized Message Content:</label>
-                <textarea
-                  rows={6}
-                  value={commContent}
-                  onChange={(e) => setCommContent(e.target.value)}
-                  className="w-full bg-[#1D1D1D] border border-[#303030] text-[#F5F1EB] p-3 rounded-xl text-xs leading-relaxed focus:border-[#FF8A3D] focus:outline-none"
-                />
-              </div>
+              {/* STEP 2: REVIEW & CONFIRM */}
+              {commStep === 'confirm' && (
+                <div className="space-y-4">
+                  <div className="p-4 rounded-xl bg-[#1D1D1D] border border-[#303030] space-y-3">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF8A3D] block">
+                      Dispatch Manifest
+                    </span>
 
-              {/* Final Confirmation Banner */}
-              <div className="p-3.5 rounded-xl bg-[#1D1D1D] border border-[#303030] text-[11px] text-[#A6A09A] space-y-1">
-                <div>Recipient: <strong className="text-[#F5F1EB]">{commChannel === 'whatsapp' ? commRecipientPhone || 'No phone set' : commRecipientEmail}</strong></div>
-                <div>Provider: <strong className="text-[#FF8A3D]">{commChannel === 'whatsapp' ? 'WhatsApp Cloud API / 1-Click Fallback' : 'Resend Transactional Engine'}</strong></div>
-              </div>
+                    <div className="space-y-2 text-xs">
+                      <div className="flex justify-between border-b border-[#282828] pb-1.5">
+                        <span className="text-[#A6A09A]">Recipient Client:</span>
+                        <strong className="text-[#F5F1EB]">{selectedLead.name}</strong>
+                      </div>
+                      <div className="flex justify-between border-b border-[#282828] pb-1.5">
+                        <span className="text-[#A6A09A]">Target Email Address:</span>
+                        <strong className="text-[#FF8A3D] font-mono">{commRecipientEmail}</strong>
+                      </div>
+                      {commSubject && (
+                        <div className="flex justify-between border-b border-[#282828] pb-1.5">
+                          <span className="text-[#A6A09A]">Email Subject:</span>
+                          <span className="text-[#F5F1EB] font-semibold truncate max-w-xs">{commSubject}</span>
+                        </div>
+                      )}
+                      <div className="flex justify-between border-b border-[#282828] pb-1.5">
+                        <span className="text-[#A6A09A]">Transmission Engine:</span>
+                        <span className="text-[#F5F1EB] font-mono">Resend Transactional API</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-[#A6A09A]">Sender Identity:</span>
+                        <span className="text-[#A6A09A] font-mono">Northup Studio &lt;onboarding@resend.dev&gt;</span>
+                      </div>
+                    </div>
+                  </div>
 
-              {/* Actions */}
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#303030]">
-                <button
-                  type="button"
-                  onClick={() => setCommModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-[#1D1D1D] hover:bg-[#252525] text-[#A6A09A] hover:text-[#F5F1EB]"
-                >
-                  Cancel
-                </button>
+                  {/* Sandbox Advisory */}
+                  <div className="p-3 rounded-xl bg-[#101010] border border-[#303030] text-[11px] text-[#A6A09A] leading-relaxed">
+                    <span className="text-[#FF8A3D] font-bold block mb-0.5">Delivery Notice:</span>
+                    When sending via Resend sandbox mode, emails deliver to your verified account email (<code className="text-[#F5F1EB]">northup4work@gmail.com</code>). For live production external clients, verify your domain at resend.com/domains.
+                  </div>
 
-                <button
-                  type="button"
-                  disabled={isSendingComm}
-                  onClick={handleSendCommunication}
-                  className="px-5 py-2.5 rounded-xl bg-[#FF8A3D] hover:bg-[#E96D24] text-black font-bold flex items-center gap-2 cursor-pointer disabled:opacity-50"
-                >
-                  {isSendingComm ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                  <span>Confirm &amp; Send Message</span>
-                </button>
-              </div>
+                  {/* Error Banner in Confirm View */}
+                  {commError && (
+                    <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs space-y-1.5">
+                      <div className="flex items-center gap-2 font-bold text-red-400">
+                        <AlertCircle className="w-4 h-4" />
+                        <span>Dispatch Error Encountered</span>
+                      </div>
+                      <p className="leading-relaxed font-mono text-[11px]">{commError}</p>
+                    </div>
+                  )}
+
+                  {/* Actions */}
+                  <div className="flex items-center justify-between pt-3 border-t border-[#303030]">
+                    <button
+                      type="button"
+                      disabled={isSendingComm}
+                      onClick={() => setCommStep('compose')}
+                      className="px-4 py-2.5 rounded-xl bg-[#1D1D1D] hover:bg-[#252525] border border-[#303030] text-[#A6A09A] hover:text-[#F5F1EB] transition-colors cursor-pointer flex items-center gap-1.5"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                      <span>Back to Edit</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={isSendingComm}
+                      onClick={handleSendCommunication}
+                      className="px-6 py-2.5 rounded-xl bg-[#FF8A3D] hover:bg-[#E96D24] text-black font-bold flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-md transition-all"
+                    >
+                      {isSendingComm ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Delivering via Resend...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send className="w-4 h-4" />
+                          <span>Confirm &amp; Send Email Now</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* STEP 3: DISPATCH STATUS / OUTCOME */}
+              {commStep === 'result' && (
+                <div className="space-y-5 text-center py-4">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 mx-auto flex items-center justify-center shadow-lg">
+                    <CheckCircle2 className="w-6 h-6" />
+                  </div>
+
+                  <div>
+                    <h4 className="text-base font-bold text-[#F5F1EB]">
+                      Email Successfully Delivered
+                    </h4>
+                    <p className="text-xs text-[#A6A09A] mt-1">
+                      Resend has accepted and dispatched the email template to <strong className="text-[#FF8A3D]">{commRecipientEmail}</strong>.
+                    </p>
+                  </div>
+
+                  {commSendResult?.log?.provider_id && (
+                    <div className="p-3 rounded-xl bg-[#1D1D1D] border border-[#303030] max-w-sm mx-auto text-[11px] font-mono text-[#A6A09A]">
+                      <span>Provider Message ID:</span>
+                      <p className="text-[#F5F1EB] font-bold truncate mt-0.5">{commSendResult.log.provider_id}</p>
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-center gap-3 pt-3 border-t border-[#303030]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCommStep('compose')
+                        setCommSendResult(null)
+                        setCommError(null)
+                      }}
+                      className="px-4 py-2.5 rounded-xl bg-[#1D1D1D] hover:bg-[#252525] border border-[#303030] text-[#F5F1EB] transition-colors cursor-pointer"
+                    >
+                      Send Another Template
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setCommModalOpen(false)}
+                      className="px-5 py-2.5 rounded-xl bg-[#FF8A3D] hover:bg-[#E96D24] text-black font-bold transition-colors cursor-pointer"
+                    >
+                      Done / Close
+                    </button>
+                  </div>
+                </div>
+              )}
             </motion.div>
           </div>
         )}

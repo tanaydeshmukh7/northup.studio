@@ -219,6 +219,7 @@ export async function sendCommunication({
   subject,
   content,
   templateKey,
+  allowUnfilledVariables = false,
 }) {
   const headers = await getAuthHeaders()
   const res = await fetch('/api/admin/communication', {
@@ -232,12 +233,22 @@ export async function sendCommunication({
       subject,
       content,
       templateKey,
+      allowUnfilledVariables,
     }),
   })
 
-  const data = await res.json()
-  if (!res.ok) {
-    throw new Error(data.error || 'Communication dispatch failed.')
+  let data
+  try {
+    data = await res.json()
+  } catch (parseErr) {
+    throw new Error(`Server returned status ${res.status}: ${res.statusText}`)
+  }
+
+  if (!res.ok || !data.success) {
+    const errorMsg = data.error || data.results?.email?.error || data.results?.whatsapp?.error || 'Communication dispatch failed.'
+    const err = new Error(errorMsg)
+    err.data = data
+    throw err
   }
 
   return data
