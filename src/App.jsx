@@ -53,15 +53,16 @@ export default function App() {
   
   const lenisRef = useRef(null)
 
-  // Initialize smooth inertia scrolling with Lenis
+  // Initialize smooth inertia scrolling with Lenis (Optimized for both Desktop & Mobile Touch)
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.25,
+      syncTouch: false, // Let mobile touch scrolling run natively with full hardware acceleration
       orientation: 'vertical',
       gestureOrientation: 'vertical',
+      autoResize: true,
     })
     lenisRef.current = lenis
 
@@ -71,6 +72,11 @@ export default function App() {
       animationFrameId = requestAnimationFrame(raf)
     }
     animationFrameId = requestAnimationFrame(raf)
+
+    const handleResize = () => {
+      lenis.resize()
+    }
+    window.addEventListener('resize', handleResize)
 
     // Smooth navigation for all in-page hash links (when on homepage)
     const handleAnchorClick = (e) => {
@@ -98,6 +104,7 @@ export default function App() {
 
     return () => {
       cancelAnimationFrame(animationFrameId)
+      window.removeEventListener('resize', handleResize)
       document.removeEventListener('click', handleAnchorClick)
       lenis.destroy()
     }
@@ -116,6 +123,14 @@ export default function App() {
         nextRoute = '/work/maison-de-sucre'
       } else if (window.location.hash.includes('work/aurex-performance-club')) {
         nextRoute = '/work/aurex-performance-club'
+      } else if (window.location.hash.includes('work/drop-cult')) {
+        nextRoute = '/work/drop-cult'
+      } else if (window.location.hash.includes('services/web-design-development')) {
+        nextRoute = '/services/web-design-development'
+      } else if (window.location.hash.includes('services/brand-identity-design')) {
+        nextRoute = '/services/brand-identity-design'
+      } else if (window.location.hash.includes('admin')) {
+        nextRoute = '/admin'
       }
       setCurrentRoute(nextRoute)
 
@@ -130,6 +145,7 @@ export default function App() {
         window.scrollTo({ top: 0, behavior: 'instant' })
         if (lenisRef.current) {
           lenisRef.current.scrollTo(0, { immediate: true })
+          lenisRef.current.resize()
         }
       }
     }
@@ -138,6 +154,16 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState)
   }, [])
 
+  // Update Lenis dimensions whenever active route changes
+  useEffect(() => {
+    if (lenisRef.current) {
+      const timeoutId = setTimeout(() => {
+        lenisRef.current?.resize()
+      }, 120)
+      return () => clearTimeout(timeoutId)
+    }
+  }, [currentRoute])
+
   // Pause Lenis when modal is open to prevent background scrolling
   useEffect(() => {
     if (!lenisRef.current) return
@@ -145,6 +171,7 @@ export default function App() {
       lenisRef.current.stop()
     } else {
       lenisRef.current.start()
+      setTimeout(() => lenisRef.current?.resize(), 100)
     }
   }, [contactModalOpen, auditModalOpen, privacyModalOpen, currentRoute])
 
@@ -233,7 +260,7 @@ export default function App() {
     currentRoute.startsWith('/admin')
 
   return (
-    <div className="relative min-h-screen bg-white text-black selection:bg-[#FF4D0A] selection:text-white">
+    <div className="relative min-h-screen bg-[#0B0908] text-[#F5F1EB] selection:bg-[#FF4D0A] selection:text-white">
       {/* Desktop Custom Cursor */}
       <SEO route={currentRoute} />
       {!isAdminRoute && <CustomCursor />}
