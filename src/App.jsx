@@ -326,7 +326,7 @@ export default function App() {
             <Hero onOpenContact={handleOpenContact} onOpenAudit={handleOpenAudit} />
 
             {/* Ticker / Moving Forward Section */}
-            <Ticker onOpenContact={handleOpenContact} />
+            <Ticker onOpenContact={handleOpenContact} onNavigate={handleNavigate} />
 
             {/* Featured Work Grid with Interactive Filters & Case Study Routing */}
             <FeaturedWork 
