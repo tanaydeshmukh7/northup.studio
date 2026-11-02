@@ -57,10 +57,10 @@ assert(!distIndex.includes('href="/assets/icon-mini-compass.png"'), 'dist/index.
 // 3. Homepage Hero & First Screen Composition
 console.log('\n--- 3. HOMEPAGE HERO FIRST-SCREEN COMPOSITION ---')
 const heroSrc = fs.readFileSync('src/components/Hero.jsx', 'utf-8')
-assert(heroSrc.includes('min-h-[100svh]'), 'Hero outer section enforces 100svh on mobile')
-assert(heroSrc.includes('min-h-[calc(100svh-16px)]'), 'Hero inner card enforces min-h to fill mobile viewport')
+assert(heroSrc.includes('min-h-[100svh] min-h-[100dvh] lg:min-h-0'), 'Hero outer section enforces 100svh/100dvh on mobile')
+assert(heroSrc.includes('min-h-[calc(100svh-16px)] min-h-[calc(100dvh-16px)] lg:min-h-0'), 'Hero inner card enforces min-h to fill mobile viewport')
 assert(heroSrc.includes('lg:h-[730px] xl:h-[753px]'), 'Desktop hero strictly locked to Figma Group 10 height')
-assert(heroSrc.includes('aspect-[1024/776] mx-auto'), 'Compass container positioned cleanly on mobile with responsive aspect ratio')
+assert(heroSrc.includes('max-w-[420px] aspect-[1024/776] mx-auto mt-auto'), 'Compass container positioned cleanly on mobile with mt-auto')
 
 // 4. Navbar Clearance & Content Offsets
 console.log('\n--- 4. NAVBAR CLEARANCE ACROSS PUBLIC PAGES ---')
