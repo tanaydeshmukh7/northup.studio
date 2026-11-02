@@ -18,19 +18,21 @@ export default function ServiceModal({ isOpen, onClose, service, onInquire, onNa
   return (
     <AnimatePresence>
       <div 
-        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-xl select-none"
+        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto overscroll-contain bg-black/85 backdrop-blur-xl select-none"
         onClick={onClose}
         role="dialog"
         aria-modal="true"
         aria-labelledby="service-modal-title"
       >
         <motion.div
+          data-lenis-prevent
           initial={{ opacity: 0, scale: 0.96, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 16 }}
           transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#140F0C] border border-[#FF4D0A]/30 shadow-[0_25px_70px_rgba(0,0,0,0.95)] text-white p-5 sm:p-8"
+          className="relative w-full max-w-2xl max-h-[90dvh] sm:max-h-[88vh] overflow-y-auto overscroll-contain touch-pan-y rounded-3xl bg-[#140F0C] border border-[#FF4D0A]/30 shadow-[0_25px_70px_rgba(0,0,0,0.95)] text-white p-5 sm:p-8 my-auto"
+          style={{ WebkitOverflowScrolling: 'touch' }}
         >
           {/* Subtle Ambient Fiery Glow */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#FF4D0A]/20 via-transparent to-transparent rounded-bl-full pointer-events-none" />

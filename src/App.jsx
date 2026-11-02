@@ -138,13 +138,28 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState)
   }, [])
 
-  // Pause Lenis when modal is open to prevent background scrolling
+  // Pause Lenis and lock document scroll when any modal is open to prevent background scrolling
   useEffect(() => {
-    if (!lenisRef.current) return
-    if (contactModalOpen || auditModalOpen || privacyModalOpen || currentRoute === '/admin' || currentRoute.startsWith('/admin')) {
-      lenisRef.current.stop()
+    const isModalOpen = contactModalOpen || auditModalOpen || privacyModalOpen
+    const isAdmin = currentRoute === '/admin' || currentRoute.startsWith('/admin')
+
+    if (isModalOpen || isAdmin) {
+      if (lenisRef.current) lenisRef.current.stop()
+      if (isModalOpen) {
+        document.body.style.overflow = 'hidden'
+        document.documentElement.style.overflow = 'hidden'
+      }
     } else {
-      lenisRef.current.start()
+      document.body.style.overflow = ''
+      document.documentElement.style.overflow = ''
+      if (lenisRef.current) {
+        lenisRef.current.start()
+      }
+    }
+
+    return () => {
+      document.body.style.overflow = ''
+      document.documentElement.style.overflow = ''
     }
   }, [contactModalOpen, auditModalOpen, privacyModalOpen, currentRoute])
 

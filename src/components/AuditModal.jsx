@@ -11,6 +11,7 @@ export default function AuditModal({ isOpen, onClose }) {
     auditType: 'Complete digital experience',
     challenge: '',
   })
+  const [submittedData, setSubmittedData] = useState(null)
   const [errors, setErrors] = useState({})
   const [touched, setTouched] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -30,6 +31,23 @@ export default function AuditModal({ isOpen, onClose }) {
     return () => mediaQuery.removeEventListener('change', handler)
   }, [])
 
+  const handleClose = () => {
+    onClose()
+    if (submitResult?.success) {
+      setSubmitResult(null)
+      setSubmittedData(null)
+      setFormData({
+        name: '',
+        email: '',
+        website: '',
+        auditType: 'Complete digital experience',
+        challenge: '',
+      })
+      setErrors({})
+      setTouched({})
+    }
+  }
+
   // Manage focus and Escape key when modal opens/closes
   useEffect(() => {
     if (isOpen) {
@@ -38,6 +56,7 @@ export default function AuditModal({ isOpen, onClose }) {
       // Reset submission notification when opened fresh (unless user just closed error)
       if (submitResult?.success) {
         setSubmitResult(null)
+        setSubmittedData(null)
         setFormData({
           name: '',
           email: '',
@@ -57,7 +76,7 @@ export default function AuditModal({ isOpen, onClose }) {
       const handleKeyDown = (e) => {
         if (e.key === 'Escape') {
           e.preventDefault()
-          onClose()
+          handleClose()
         }
 
         // Focus trap inside modal
@@ -143,6 +162,11 @@ export default function AuditModal({ isOpen, onClose }) {
     try {
       const result = await submitAuditRequest(formData)
       setSubmitResult(result)
+      if (result?.success) {
+        setSubmittedData({ ...formData })
+        setErrors({})
+        setTouched({})
+      }
     } catch (err) {
       setSubmitResult({
         success: false,
@@ -170,9 +194,9 @@ export default function AuditModal({ isOpen, onClose }) {
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-black/85 backdrop-blur-xl select-none"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-y-auto overscroll-contain bg-black/85 backdrop-blur-xl"
           onClick={(e) => {
-            if (e.target === e.currentTarget) onClose()
+            if (e.target === e.currentTarget) handleClose()
           }}
           role="dialog"
           aria-modal="true"
@@ -182,6 +206,7 @@ export default function AuditModal({ isOpen, onClose }) {
           {/* Animated Modal Container */}
           <motion.div
             ref={modalRef}
+            data-lenis-prevent
             initial={{ opacity: 0, scale: isReducedMotion ? 1 : 0.94, y: isReducedMotion ? 0 : 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: isReducedMotion ? 1 : 0.96, y: isReducedMotion ? 0 : 12 }}
@@ -189,146 +214,173 @@ export default function AuditModal({ isOpen, onClose }) {
               duration: isReducedMotion ? 0.05 : 0.25,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="relative w-full max-w-xl bg-[#14100E] border border-white/[0.14] rounded-3xl p-6 sm:p-9 shadow-2xl overflow-hidden my-auto select-text"
+            className="relative w-full max-w-xl max-h-[90dvh] sm:max-h-[85vh] bg-[#14100E] border border-white/[0.14] rounded-3xl shadow-[0_25px_80px_rgba(0,0,0,0.95)] overflow-hidden my-auto flex flex-col text-[#F5F1ED] select-text z-10"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Ambient Warm Gradient Rim */}
             <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#FF4D0A]/20 via-[#FF8738]/05 to-transparent rounded-bl-full pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-gradient-to-tr from-[#FF4D0A]/10 to-transparent rounded-tr-full pointer-events-none" />
 
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={onClose}
-              data-cursor="hover"
-              className="absolute top-5 right-5 sm:top-6 sm:right-6 p-2 rounded-full bg-white/[0.08] hover:bg-white/[0.18] text-[#F5F1ED] transition-colors focus-visible:ring-2 focus-visible:ring-[#FF4D0A] outline-none z-10"
-              aria-label="Close audit request modal"
+            {/* Pinned Header (Always Accessible) */}
+            <div className="relative z-10 px-6 sm:px-9 pt-6 pb-4 border-b border-white/[0.08] flex items-start justify-between flex-shrink-0 bg-[#14100E]/95 backdrop-blur-sm">
+              <div className="pr-4">
+                <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#FF8738] mb-1">
+                  <span className="w-2 h-2 rounded-full bg-[#FF4D0A] animate-pulse" />
+                  <span>{submitResult?.success ? 'AUDIT CONFIRMED' : 'Free Digital Audit'}</span>
+                </div>
+                <h3
+                  id="audit-modal-title"
+                  className="font-hammer text-[24px] sm:text-[30px] font-bold text-[#F5F1ED] leading-[1.15] tracking-tight uppercase"
+                >
+                  {submitResult?.success ? 'Audit Request Confirmed' : "Let's find what's holding your website back."}
+                </h3>
+              </div>
+
+              {/* Close Button */}
+              <button
+                type="button"
+                onClick={handleClose}
+                data-cursor="hover"
+                className="p-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.18] text-[#F5F1ED] transition-colors focus-visible:ring-2 focus-visible:ring-[#FF4D0A] outline-none flex-shrink-0 ml-2 cursor-pointer"
+                aria-label="Close audit request modal"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Scrollable Body with Independent Scrolling */}
+            <div
+              data-lenis-prevent
+              className="relative z-10 px-6 sm:px-9 py-6 overflow-y-auto overscroll-contain flex-1 space-y-5 touch-pan-y"
+              style={{ WebkitOverflowScrolling: 'touch' }}
             >
-              <X className="w-5 h-5" />
-            </button>
+              {submitResult?.success ? (
+                /* Step 2: Dedicated Success Confirmation Screen */
+                <div className="py-4 sm:py-6 flex flex-col items-center text-center space-y-6 animate-in fade-in zoom-in-95 duration-200">
+                  {/* Celebration Icon with glowing studio ring */}
+                  <div className="relative">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-[#FF4D0A]/20 via-[#FF8738]/15 to-transparent border border-[#FF4D0A]/50 flex items-center justify-center text-[#FF8738] shadow-[0_0_40px_rgba(255,77,10,0.35)] mx-auto">
+                      <Check className="w-8 h-8 sm:w-10 sm:h-10 stroke-[2.5]" />
+                    </div>
+                    <div className="absolute -inset-1 rounded-full border border-[#FF4D0A]/30 animate-ping pointer-events-none opacity-40" />
+                  </div>
 
-            {/* State A: Confirmation Screen (after successful backend confirmation) */}
-            {submitResult?.success ? (
-              <div className="py-8 sm:py-12 flex flex-col items-center text-center space-y-6">
-                <div className="w-16 h-16 rounded-full bg-[#FF4D0A]/15 border border-[#FF4D0A]/50 flex items-center justify-center text-[#FF4D0A] shadow-lg shadow-[#FF4D0A]/20">
-                  <Check className="w-8 h-8 stroke-[2.5]" />
+                  {/* Exact Required Heading & Description */}
+                  <div className="space-y-2 max-w-md mx-auto text-center">
+                    <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF8738]">
+                      AUDIT REQUEST RECORDED
+                    </div>
+                    <h3
+                      className="font-hammer text-2xl sm:text-3xl text-[#F5F1ED] tracking-tight uppercase"
+                    >
+                      Your enquiry has been received!
+                    </h3>
+                    <p
+                      id="audit-modal-desc"
+                      className="font-mono text-xs sm:text-sm text-[#BDB4AE] leading-relaxed pt-1"
+                    >
+                      Thank you for reaching out to Northup Studio. We've successfully received your enquiry and our team will get back to you soon.
+                    </p>
+                  </div>
+
+                  {/* Summary of submitted site */}
+                  <div className="w-full max-w-md p-4 sm:p-5 rounded-2xl bg-[#1E1613] border border-white/[0.08] text-left font-mono text-xs space-y-2.5 text-[#BDB4AE] shadow-inner">
+                    <div className="flex justify-between items-center text-[#F5F1ED] pb-2 border-b border-white/[0.06]">
+                      <span className="text-[#8E8681]">Website:</span>
+                      <span className="font-semibold text-[#FF8738] break-all">
+                        {submittedData?.website || formData.website}
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-center text-[#F5F1ED]">
+                      <span className="text-[#8E8681]">Focus:</span>
+                      <span className="font-semibold text-white">
+                        {submittedData?.auditType || formData.auditType}
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-center text-[#F5F1ED]">
+                      <span className="text-[#8E8681]">Contact:</span>
+                      <span>{submittedData?.email || formData.email}</span>
+                    </div>
+                    {submitResult.emailDelivery === 'sent' && (
+                      <div className="pt-2 border-t border-white/[0.08] text-[11px] text-emerald-400 flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span>Confirmation email dispatched to your inbox.</span>
+                      </div>
+                    )}
+                    <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-[#8E8681]">
+                      <span className="text-emerald-400">Database Record Active</span>
+                      <span>24–48h Turnaround</span>
+                    </div>
+                  </div>
+
+                  {/* Prominent Close Button */}
+                  <div className="w-full max-w-md pt-2">
+                    <button
+                      type="button"
+                      onClick={handleClose}
+                      data-cursor="hover"
+                      className="w-full py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-[#FF4D0A] to-[#FF8738] text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-wider hover:brightness-110 active:scale-[0.99] transition-all shadow-lg shadow-[#FF4D0A]/25 cursor-pointer"
+                    >
+                      Close
+                    </button>
+                  </div>
                 </div>
+              ) : (
+                /* Step 1 & 3: Active Form / Error Retry State */
+                <div>
+                  {/* Eyebrow & Intro description */}
+                  <div className="mb-5">
+                    <p
+                      id="audit-modal-desc"
+                      className="font-mono text-xs sm:text-[13px] text-[#BDB4AE] leading-relaxed"
+                    >
+                      Tell us about your website. We'll review your digital presence and identify opportunities to improve
+                      its design, user experience, search visibility, and performance.
+                    </p>
+                  </div>
 
-                <div className="space-y-2">
-                  <div className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#FF8738]">
-                    AUDIT CONFIRMED
-                  </div>
-                  <h3
-                    id="audit-modal-title"
-                    className="font-hammer text-3xl sm:text-4xl text-[#F5F1ED] tracking-tight uppercase"
-                  >
-                    REQUEST RECEIVED.
-                  </h3>
-                  <p
-                    id="audit-modal-desc"
-                    className="font-mono text-sm text-[#BDB4AE] max-w-md mx-auto leading-relaxed pt-1"
-                  >
-                    {submitResult.message || 'Thanks for reaching out. Your audit request has been securely recorded.'}
-                  </p>
-                </div>
-
-                {/* Summary of submitted site */}
-                <div className="w-full max-w-md p-4 rounded-2xl bg-[#1E1613] border border-white/[0.08] text-left font-mono text-xs space-y-2 text-[#BDB4AE]">
-                  <div className="flex justify-between items-center text-[#F5F1ED]">
-                    <span className="text-[#8E8681]">Website:</span>
-                    <span className="font-semibold text-[#FF8738]">{formData.website}</span>
-                  </div>
-                  <div className="flex justify-between items-center text-[#F5F1ED]">
-                    <span className="text-[#8E8681]">Focus:</span>
-                    <span className="font-semibold">{formData.auditType}</span>
-                  </div>
-                  <div className="flex justify-between items-center text-[#F5F1ED]">
-                    <span className="text-[#8E8681]">Contact:</span>
-                    <span>{formData.email}</span>
-                  </div>
-                  {submitResult.emailDelivery === 'sent' && (
-                    <div className="pt-2 border-t border-white/[0.08] text-[11px] text-emerald-400 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                      <span>Confirmation email dispatched to your inbox.</span>
+                  {/* Step 3: Error Notice when submission fails */}
+                  {submitResult && !submitResult.success && (
+                    <div
+                      role="alert"
+                      className="mb-6 p-4 rounded-2xl bg-[#2A1612] border border-[#FF4D0A]/50 text-[#F5F1ED] text-xs font-mono space-y-2 animate-in fade-in duration-200"
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2 text-[#FF8738] font-bold text-[13px]">
+                          <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                          <span>
+                            {submitResult.code === 'TABLE_MIGRATION_PENDING'
+                              ? 'Database Migration Required'
+                              : 'Submission Notice'}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleSubmit}
+                          disabled={isSubmitting}
+                          className="px-3 py-1 rounded-lg bg-[#FF4D0A] hover:bg-[#FF8738] text-white text-[11px] font-bold uppercase tracking-wider transition-colors disabled:opacity-50 cursor-pointer"
+                        >
+                          Try Again
+                        </button>
+                      </div>
+                      <p className="text-[#F5F1ED]/90 leading-relaxed pl-6">
+                        {submitResult.message}
+                      </p>
+                      <p className="text-[#8E8681] text-[11px] pl-6 pt-0.5">
+                        Your entered details remain preserved below. You can also reach our team directly at{' '}
+                        <a
+                          href="mailto:northup4work@gmail.com"
+                          className="text-[#FF8738] underline hover:text-white"
+                        >
+                          northup4work@gmail.com
+                        </a>
+                        .
+                      </p>
                     </div>
                   )}
-                </div>
 
-                <button
-                  type="button"
-                  onClick={onClose}
-                  data-cursor="hover"
-                  className="px-8 py-3 rounded-xl bg-white text-black font-mono text-xs font-bold tracking-wider uppercase hover:bg-neutral-200 transition-colors shadow-md active:scale-95"
-                >
-                  Done
-                </button>
-              </div>
-            ) : (
-              /* State B: Active Lead Capture Form */
-              <div>
-                {/* Eyebrow & Header */}
-                <div className="mb-6 sm:mb-7 pr-8">
-                  <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#FF8738] mb-2">
-                    <span className="w-2 h-2 rounded-full bg-[#FF4D0A] animate-pulse" />
-                    <span>Free Digital Audit</span>
-                  </div>
-                  <h3
-                    id="audit-modal-title"
-                    className="font-hammer text-[26px] sm:text-[34px] font-bold text-[#F5F1ED] leading-[1.12] tracking-tight mb-2"
-                  >
-                    Let's find what's holding your website back.
-                  </h3>
-                  <p
-                    id="audit-modal-desc"
-                    className="font-mono text-xs sm:text-[13px] text-[#BDB4AE] leading-relaxed"
-                  >
-                    Tell us about your website. We'll review your digital presence and identify opportunities to improve
-                    its design, user experience, search visibility, and performance.
-                  </p>
-                </div>
-
-                {/* Error Notice when submission fails */}
-                {submitResult && !submitResult.success && (
-                  <div
-                    role="alert"
-                    className="mb-6 p-4 rounded-2xl bg-[#2A1612] border border-[#FF4D0A]/50 text-[#F5F1ED] text-xs font-mono space-y-2 animate-in fade-in duration-200"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2 text-[#FF8738] font-bold text-[13px]">
-                        <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                        <span>
-                          {submitResult.code === 'TABLE_MIGRATION_PENDING'
-                            ? 'Database Migration Required'
-                            : 'Submission Notice'}
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={handleSubmit}
-                        disabled={isSubmitting}
-                        className="px-3 py-1 rounded-lg bg-[#FF4D0A] hover:bg-[#FF8738] text-white text-[11px] font-bold uppercase tracking-wider transition-colors disabled:opacity-50"
-                      >
-                        Try Again
-                      </button>
-                    </div>
-                    <p className="text-[#F5F1ED]/90 leading-relaxed pl-6">
-                      {submitResult.message}
-                    </p>
-                    <p className="text-[#8E8681] text-[11px] pl-6 pt-0.5">
-                      Your entered details remain preserved below. You can also reach our team directly at{' '}
-                      <a
-                        href="mailto:northup4work@gmail.com"
-                        className="text-[#FF8738] underline hover:text-white"
-                      >
-                        northup4work@gmail.com
-                      </a>
-                      .
-                    </p>
-                  </div>
-                )}
-
-                {/* Intake Form */}
-                <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                  {/* Intake Form */}
+                  <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   {/* Row: Name and Email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* 1. Full Name */}
@@ -551,6 +603,7 @@ export default function AuditModal({ isOpen, onClose }) {
                 </form>
               </div>
             )}
+          </div>
           </motion.div>
         </div>
       )}

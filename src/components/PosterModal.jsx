@@ -14,25 +14,32 @@ export default function PosterModal({ isOpen, onClose }) {
   ]
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl bg-[#15100E] border border-white/[0.15] rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto overscroll-contain bg-black/85 backdrop-blur-xl animate-in fade-in duration-200">
+      <div
+        data-lenis-prevent
+        className="relative w-full max-w-4xl bg-[#15100E] border border-white/[0.15] rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90dvh] sm:max-h-[88vh] my-auto"
+      >
         
         {/* Header */}
-        <div className="p-6 border-b border-white/[0.08] flex items-center justify-between">
+        <div className="p-6 border-b border-white/[0.08] flex items-center justify-between flex-shrink-0 bg-[#15100E]">
           <div>
             <div className="font-keania text-[#FF8738] text-sm tracking-widest uppercase">Northup Design Studio</div>
             <h3 className="font-mono text-2xl font-bold text-[#F5F1ED]">Poster Design Collection (01 / 06)</h3>
           </div>
           <button 
             onClick={onClose}
-            className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-[#F5F1ED] transition-colors"
+            className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-[#F5F1ED] transition-colors cursor-pointer"
           >
             <X className="w-6 h-6" />
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 overflow-y-auto flex-1 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div
+          data-lenis-prevent
+          className="p-6 overflow-y-auto overscroll-contain touch-pan-y flex-1 grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
+          style={{ WebkitOverflowScrolling: 'touch' }}
+        >
           <div className="relative rounded-2xl overflow-hidden border border-white/[0.1] shadow-lg group">
             <img 
               src="/assets/posters.jpg" 

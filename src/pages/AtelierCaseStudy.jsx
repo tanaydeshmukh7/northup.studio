@@ -23,7 +23,8 @@ import {
   Globe,
   RefreshCw,
   Eye,
-  Maximize2
+  Maximize2,
+  Loader2
 } from 'lucide-react'
 import Footer from '../components/Footer'
 
@@ -53,6 +54,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
     message: ''
   })
   const [formSubmitted, setFormSubmitted] = useState(false)
+  const [isFormSubmitting, setIsFormSubmitting] = useState(false)
 
   // Scroll to top on mount
   useEffect(() => {
@@ -96,20 +98,25 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
     setFormState(prev => ({ ...prev, [name]: value }))
   }
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault()
     if (!formState.fullName || !formState.email) return
+    setIsFormSubmitting(true)
+    // Simulate brief network dispatch
+    await new Promise((resolve) => setTimeout(resolve, 600))
+    setIsFormSubmitting(false)
     setFormSubmitted(true)
-    setTimeout(() => {
-      setFormSubmitted(false)
-      setFormState({
-        fullName: '',
-        email: '',
-        phone: '',
-        enquiryType: 'General advisory enquiry',
-        message: ''
-      })
-    }, 4500)
+  }
+
+  const handleResetForm = () => {
+    setFormSubmitted(false)
+    setFormState({
+      fullName: '',
+      email: '',
+      phone: '',
+      enquiryType: 'General advisory enquiry',
+      message: ''
+    })
   }
 
   const scrollToAdvisory = () => {
@@ -952,16 +959,37 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
           <div className="lg:col-span-7 p-8 sm:p-12 rounded-[28px] sm:rounded-[36px] bg-white border border-black/10 shadow-lg">
             
             {formSubmitted ? (
-              <div className="p-8 text-center space-y-4">
-                <div className="w-14 h-14 rounded-full bg-[#9B5D3E]/10 flex items-center justify-center text-[#9B5D3E] mx-auto">
-                  <CheckCircle2 className="w-8 h-8 text-[#9B5D3E]" />
+              <div className="p-8 text-center space-y-5 animate-in fade-in duration-200">
+                <div className="w-16 h-16 rounded-full bg-[#9B5D3E]/10 flex items-center justify-center text-[#9B5D3E] mx-auto shadow-md">
+                  <CheckCircle2 className="w-9 h-9 text-[#9B5D3E]" />
                 </div>
-                <h3 className="font-playfair text-[26px] text-[#1E1B18]">
-                  Enquiry Discretely Received
-                </h3>
-                <p className="font-montserrat text-[14px] text-[#718096] max-w-[420px] mx-auto">
-                  A senior partner at your designated international desk will respond within 4 hours.
-                </p>
+                <div className="space-y-1.5">
+                  <div className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#9B5D3E]">
+                    TRANSMISSION RECORDED
+                  </div>
+                  <h3 className="font-playfair text-[26px] sm:text-[30px] text-[#1E1B18] font-bold">
+                    Your enquiry has been received!
+                  </h3>
+                  <p className="font-montserrat text-[13px] sm:text-[14px] text-[#718096] max-w-[460px] mx-auto leading-relaxed pt-1">
+                    Thank you for reaching out to Northup Studio. We've successfully received your enquiry and our team will get back to you soon.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-xl bg-[#FAF8F5] border border-black/10 text-left font-mono text-[12px] text-[#718096] max-w-md mx-auto space-y-1.5">
+                  <div><strong className="text-[#1E1B18]">Client:</strong> {formState.fullName}</div>
+                  <div><strong className="text-[#1E1B18]">Email:</strong> {formState.email}</div>
+                  <div><strong className="text-[#1E1B18]">Desk:</strong> {formState.enquiryType}</div>
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={handleResetForm}
+                    className="px-6 py-3 rounded-xl bg-[#1E1B18] hover:bg-[#9B5D3E] text-white font-mono text-[12px] font-semibold tracking-wider uppercase transition-colors shadow-md cursor-pointer"
+                  >
+                    Send Another Enquiry
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleFormSubmit} className="space-y-6">
@@ -1063,11 +1091,21 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
                 {/* Submit button */}
                 <button
                   type="submit"
+                  disabled={isFormSubmitting}
                   data-cursor="hover"
-                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#1E1B18] hover:bg-[#9B5D3E] text-white font-mono text-[12px] font-semibold tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 shadow-md active:scale-95"
+                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#1E1B18] hover:bg-[#9B5D3E] text-white font-mono text-[12px] font-semibold tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 shadow-md active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                 >
-                  <span>SEND ENQUIRY</span>
-                  <Send className="w-3.5 h-3.5" />
+                  {isFormSubmitting ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>SENDING ENQUIRY...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>SEND ENQUIRY</span>
+                      <Send className="w-3.5 h-3.5" />
+                    </>
+                  )}
                 </button>
 
               </form>

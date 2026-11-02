@@ -30,7 +30,7 @@ export default function PrivacyModal({ isOpen, onClose }) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto overscroll-contain">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -39,12 +39,13 @@ export default function PrivacyModal({ isOpen, onClose }) {
             transition={{ duration: 0.2 }}
             onClick={onClose}
             aria-hidden="true"
-            className="absolute inset-0 bg-black/85 backdrop-blur-md"
+            className="fixed inset-0 bg-black/85 backdrop-blur-md"
           />
 
           {/* Modal Container */}
           <motion.div
             ref={modalRef}
+            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-labelledby="privacy-modal-title"
@@ -53,7 +54,7 @@ export default function PrivacyModal({ isOpen, onClose }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-2xl max-h-[85vh] bg-[#120E0D] border border-white/[0.15] rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden text-[#F5F1ED] z-10"
+            className="relative w-full max-w-2xl max-h-[90dvh] sm:max-h-[85vh] bg-[#120E0D] border border-white/[0.15] rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden text-[#F5F1ED] my-auto z-10"
           >
             {/* Header */}
             <div className="px-6 sm:px-8 py-5 border-b border-white/[0.08] flex items-center justify-between bg-[#171210]">
@@ -82,7 +83,11 @@ export default function PrivacyModal({ isOpen, onClose }) {
             </div>
 
             {/* Scrollable Content */}
-            <div className="px-6 sm:px-8 py-6 overflow-y-auto space-y-6 font-mono text-xs sm:text-sm text-[#D3CBC4] leading-relaxed">
+            <div
+              data-lenis-prevent
+              className="px-6 sm:px-8 py-6 overflow-y-auto overscroll-contain space-y-6 font-mono text-xs sm:text-sm text-[#D3CBC4] leading-relaxed touch-pan-y"
+              style={{ WebkitOverflowScrolling: 'touch' }}
+            >
               <section>
                 <h4 className="font-bold text-white text-sm sm:text-base mb-2">1. Overview</h4>
                 <p>
