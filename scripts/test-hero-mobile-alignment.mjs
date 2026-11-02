@@ -61,14 +61,16 @@ assert(heroSrc.includes('onOpenAudit'), 'Get an Audit button triggers audit flow
 
 // 6. Vertical Spacing & Proportions
 console.log('\n--- 6. VERTICAL SPACING & PROPORTIONS ---')
-assert(heroSrc.includes('h-[54px] sm:h-[84px]'), 'Top spacer calibrated to mobile navbar height')
-assert(heroSrc.includes('pt-2 sm:pt-4 lg:pt-0'), 'Tightened vertical top padding to balance content within viewport')
-assert(heroSrc.includes('mb-2.5 sm:mb-3.5 lg:mb-4'), 'Refined vertical rhythm between headline and description')
+assert(heroSrc.includes('h-[50px] xs:h-[54px]') || heroSrc.includes('h-[54px] sm:h-[84px]'), 'Top spacer calibrated to mobile navbar height')
+assert(heroSrc.includes('mt-2.5 xs:mt-3.5 sm:mt-5'), 'Controlled tight vertical gap connects compass to CTA group (no mt-auto gap)')
+assert(heroSrc.includes('flex-1 flex flex-col items-center lg:items-start justify-center'), 'Unified vertical centering balances text and compass on mobile')
+assert(heroSrc.includes('justify-start lg:justify-between'), 'Card avoids space-between on mobile to eliminate artificial vertical void')
+assert(heroSrc.includes('mb-2 xs:mb-2.5 sm:mb-3.5 lg:mb-4'), 'Refined vertical rhythm between headline and description')
 
 // 7. Compass Visual & 3D Stage
 console.log('\n--- 7. COMPASS VISUAL & 3D STAGE ---')
 assert(heroSrc.includes('<CompassCanvas />'), 'Preserves 3D CompassCanvas component')
-assert(heroSrc.includes('max-w-[380px] xs:max-w-[420px] aspect-[1024/776] mx-auto mt-auto'), 'Compass scaled and centered at bottom on mobile')
+assert(heroSrc.includes('max-w-[360px] xs:max-w-[410px] sm:max-w-[460px]'), 'Compass scaled appropriately and centered on mobile')
 assert(heroSrc.includes('lg:absolute lg:right-0 lg:bottom-0'), 'Desktop compass positioning strictly locked to bottom-right')
 assert(heroSrc.includes('xl:left-[562px]') && heroSrc.includes('xl:w-[834px]') && heroSrc.includes('xl:h-[685px]'), 'Desktop Figma Group 10 compass dimensions fully preserved')
 

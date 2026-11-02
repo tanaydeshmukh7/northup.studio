@@ -13,7 +13,7 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
         Hero Frame Container matching Figma Group 10 [1405x753, cornerRadius: 20]
         Strictly locked to 753px on desktop at 1405x753 viewport - ZERO vertical scroll
       */}
-      <div className="relative w-full max-w-[1405px] min-h-[calc(100svh-16px)] min-h-[calc(100dvh-16px)] lg:min-h-0 lg:h-[730px] xl:h-[753px] rounded-[20px] sm:rounded-[24px] overflow-hidden border border-white/15 shadow-[0_16px_50px_rgba(0,0,0,0.85)] flex flex-col justify-between">
+      <div className="relative w-full max-w-[1405px] min-h-[calc(100svh-16px)] min-h-[calc(100dvh-16px)] lg:min-h-0 lg:h-[730px] xl:h-[753px] rounded-[20px] sm:rounded-[24px] overflow-hidden border border-white/15 shadow-[0_16px_50px_rgba(0,0,0,0.85)] flex flex-col justify-start lg:justify-between">
         
         {/* Background Layer: Dramatic Cinematic Crimson-to-Golden Gradient */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -41,28 +41,32 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
         </div>
 
         {/* 1. Top Spacer matching fixed viewport navbar height & padding */}
-        <div className="relative z-10 w-full h-[54px] sm:h-[84px] pointer-events-none select-none" aria-hidden="true" />
+        <div className="relative z-10 w-full h-[50px] xs:h-[54px] sm:h-[72px] lg:h-[84px] pointer-events-none select-none flex-shrink-0" aria-hidden="true" />
 
-        {/* 2. Main Hero Body: Centered composition on Mobile, Left-aligned on Desktop */}
-        <div className="relative z-20 w-full px-4 sm:px-8 lg:px-14 flex-1 flex flex-col items-center lg:items-start justify-start lg:justify-center pt-2 sm:pt-4 lg:pt-0 lg:my-auto">
+        {/* 
+          2. Unified Hero Content Area:
+          - Mobile (<lg): Holds Group A (Text & CTAs) and Group B (Compass) as connected visual elements centered in the available viewport.
+          - Desktop (lg+): Standard desktop layout with left-aligned text column and right-anchored compass.
+        */}
+        <div className="relative z-20 w-full px-4 sm:px-8 lg:px-14 flex-1 flex flex-col items-center lg:items-start justify-center lg:my-auto">
           
-          {/* Column Container: Centered on mobile with max-w-[540px], Left column on Desktop */}
+          {/* GROUP A: Text & CTA Composition (Centered on mobile, Left-column on desktop) */}
           <div className="w-full max-w-[540px] lg:w-[48%] xl:w-[45%] flex flex-col items-center lg:items-start text-center lg:text-left z-20 flex-shrink-0 mx-auto lg:mx-0">
             
             {/* Eyebrow: {WE ARE NORTH UP // CREATIVE DESIGN & DEVELOPMENT STUDIO INDIA} */}
-            <div className="text-white/95 font-mono text-[11px] xs:text-[12px] sm:text-[16px] lg:text-[20px] font-normal tracking-wide mb-2 sm:mb-2.5 max-w-[440px] lg:max-w-none leading-snug sm:leading-normal">
+            <div className="text-white/95 font-mono text-[11px] xs:text-[12px] sm:text-[16px] lg:text-[20px] font-normal tracking-wide mb-1.5 xs:mb-2 sm:mb-2.5 max-w-[440px] lg:max-w-none leading-snug sm:leading-normal">
               {'{WE ARE NORTH UP // CREATIVE DESIGN & DEVELOPMENT STUDIO INDIA}'}
             </div>
 
             {/* Headline: ORCHESTRATING BRAND GROWTH */}
-            <h1 className="font-jaro text-[30px] xs:text-[36px] sm:text-[50px] md:text-[60px] lg:text-[66px] xl:text-[68px] leading-[0.92] text-white tracking-wider uppercase mb-2.5 sm:mb-3.5 lg:mb-4 select-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+            <h1 className="font-jaro text-[30px] xs:text-[36px] sm:text-[50px] md:text-[60px] lg:text-[66px] xl:text-[68px] leading-[0.92] text-white tracking-wider uppercase mb-2 xs:mb-2.5 sm:mb-3.5 lg:mb-4 select-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
               <span className="block">ORCHESTRATING</span>
               <span className="block">BRAND GROWTH</span>
               <span className="sr-only"> — Web Design Agency &amp; Brand Identity Studio in India</span>
             </h1>
 
             {/* Supporting Copy */}
-            <p className="font-mono text-[11px] xs:text-[12px] sm:text-[14px] lg:text-[15px] font-medium sm:font-bold text-white/90 max-w-[340px] xs:max-w-[400px] sm:max-w-[480px] leading-relaxed mb-3.5 sm:mb-5 lg:mb-6 mx-auto lg:mx-0">
+            <p className="font-mono text-[11px] xs:text-[12px] sm:text-[14px] lg:text-[15px] font-medium sm:font-bold text-white/90 max-w-[340px] xs:max-w-[400px] sm:max-w-[480px] leading-relaxed mb-3 xs:mb-3.5 sm:mb-5 lg:mb-6 mx-auto lg:mx-0">
               We build bold brands, high-performance websites, and{' '}
               <br className="hidden sm:inline" />
               digital experiences for ambitious businesses across India and worldwide.
@@ -112,26 +116,27 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
 
           </div>
 
+          {/* 
+            GROUP B: Single Brand 3D Compass
+            - Mobile (<lg): In-flow directly below Group A with tight, controlled spacing (mt-2.5 xs:mt-3.5 sm:mt-5).
+              Eliminates the excessive empty gap and visually unifies text, CTAs, and compass.
+            - Desktop (lg+): Anchored to bottom right of hero container (bottom: 0), strictly locked to Figma Group 10.
+          */}
+          <div 
+            className="pointer-events-none select-none z-10
+              relative w-full max-w-[360px] xs:max-w-[410px] sm:max-w-[460px] aspect-[1024/776] mx-auto mt-2.5 xs:mt-3.5 sm:mt-5
+              lg:mt-0 lg:mb-0 lg:w-[58%] lg:h-[685px] lg:aspect-auto lg:max-w-none
+              lg:absolute lg:right-0 lg:bottom-0
+              xl:left-[562px] xl:right-auto xl:bottom-0 xl:w-[834px] xl:h-[685px]
+              flex items-center lg:items-end justify-center overflow-hidden flex-shrink-0"
+          >
+            <CompassCanvas />
+          </div>
+
         </div>
 
-        {/* 
-          Single Brand Compass:
-          - Desktop (lg+): Anchored to bottom right of hero container, touching the bottom edge (bottom: 0)
-          - Mobile (<lg): Centered in lower portion of hero, dramatic scale, extending to bottom edge
-        */}
-        <div 
-          className="pointer-events-none select-none z-10
-            relative w-[100%] max-w-[380px] xs:max-w-[420px] aspect-[1024/776] mx-auto mt-auto -mb-2 sm:-mb-6
-            lg:mt-0 lg:mb-0 lg:w-[58%] lg:h-[685px] lg:aspect-auto lg:max-w-none
-            lg:absolute lg:right-0 lg:bottom-0
-            xl:left-[562px] xl:right-auto xl:bottom-0 xl:w-[834px] xl:h-[685px]
-            flex items-end justify-center overflow-hidden"
-        >
-          <CompassCanvas />
-        </div>
-
-        {/* Bottom edge padding */}
-        <div className="relative z-10 w-full pb-2" />
+        {/* Bottom edge padding (Desktop only) */}
+        <div className="relative z-10 w-full pb-2 hidden lg:block" />
 
       </div>
 
