@@ -1879,7 +1879,7 @@ export default function AdminDashboard({
                       </div>
                     ))}
                   </div>
-                ) : !Array.isArray(audits) || audits.length === 0 ? (
+                ) : audits.length === 0 ? (
                   <div className="p-16 rounded-2xl bg-[#151515] border border-[#303030] text-center font-mono">
                     <Globe className="w-10 h-10 text-[#FF8A3D] mx-auto mb-3 opacity-50" />
                     <p className="text-sm font-bold text-[#F5F1EB]">No Audit Requests Found</p>
@@ -1891,23 +1891,13 @@ export default function AdminDashboard({
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    {(Array.isArray(audits) ? audits : []).map((audit) => {
-                      if (!audit || !audit.id) return null
-
+                    {audits.map((audit) => {
                       const statusBadgeColors = {
                         new: 'text-[#FF8A3D] bg-[#FF8A3D]/10 border-[#FF8A3D]/30',
                         in_progress: 'text-sky-400 bg-sky-500/10 border-sky-500/30',
                         completed: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
                         rejected: 'text-zinc-400 bg-zinc-500/10 border-zinc-500/30',
                       }
-
-                      const auditStatus = String(audit.status || 'new').toLowerCase()
-                      const fullName = String(audit.full_name || 'Anonymous Prospect')
-                      const workEmail = String(audit.work_email || '')
-                      const websiteUrl = String(audit.website_url || '#')
-                      const auditType = String(audit.audit_type || 'Digital Experience Audit')
-                      const biggestChallenge = audit.biggest_challenge ? String(audit.biggest_challenge) : null
-                      const adminNotes = audit.admin_notes ? String(audit.admin_notes) : null
 
                       const isEditingNotes = editingAuditNotesId === audit.id
                       const isConverting = auditConvertingId === audit.id
@@ -1927,14 +1917,14 @@ export default function AdminDashboard({
                                   onClick={() => setSelectedAudit(audit)}
                                   className="text-base font-bold text-[#F5F1EB] hover:text-[#FF8A3D] transition-colors cursor-pointer"
                                 >
-                                  {fullName}
+                                  {audit.full_name}
                                 </h3>
                                 <span
                                   className={`px-2 py-0.5 rounded-full text-[10px] font-bold border uppercase tracking-wider ${
-                                    statusBadgeColors[auditStatus] || 'text-[#A6A09A] border-[#303030]'
+                                    statusBadgeColors[audit.status] || 'text-[#A6A09A] border-[#303030]'
                                   }`}
                                 >
-                                  {auditStatus.replace('_', ' ')}
+                                  {(audit.status || 'new').replace('_', ' ')}
                                 </span>
                                 {audit.converted_lead_id && (
                                   <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/10 border border-purple-500/30 text-purple-400 uppercase tracking-wider">
@@ -1943,14 +1933,12 @@ export default function AdminDashboard({
                                 )}
                               </div>
                               <div className="flex flex-wrap items-center gap-3 text-xs text-[#A6A09A]">
-                                {workEmail && (
-                                  <a
-                                    href={`mailto:${workEmail}`}
-                                    className="hover:text-[#FF8A3D] transition-colors"
-                                  >
-                                    {workEmail}
-                                  </a>
-                                )}
+                                <a
+                                  href={`mailto:${audit.work_email}`}
+                                  className="hover:text-[#FF8A3D] transition-colors"
+                                >
+                                  {audit.work_email}
+                                </a>
                                 <span>&middot;</span>
                                 <span>{formatDate(audit.created_at)}</span>
                               </div>
@@ -1960,7 +1948,7 @@ export default function AdminDashboard({
                             <div className="flex items-center gap-2">
                               <span className="text-[11px] text-[#A6A09A]">Status:</span>
                               <select
-                                value={auditStatus}
+                                value={audit.status || 'new'}
                                 onChange={(e) => handleAuditStatusChange(audit.id, e.target.value)}
                                 className="px-2.5 py-1.5 rounded-lg bg-[#1D1D1D] border border-[#303030] text-xs text-[#F5F1EB] focus:outline-none focus:border-[#FF8A3D] cursor-pointer"
                               >
@@ -1979,12 +1967,12 @@ export default function AdminDashboard({
                                 Target Website
                               </span>
                               <a
-                                href={websiteUrl}
+                                href={audit.website_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="font-bold text-[#FF8A3D] hover:underline flex items-center gap-1.5 truncate"
                               >
-                                <span>{websiteUrl}</span>
+                                <span>{audit.website_url}</span>
                                 <ArrowUpRight className="w-3.5 h-3.5 flex-shrink-0" />
                               </a>
                             </div>
@@ -1992,18 +1980,18 @@ export default function AdminDashboard({
                               <span className="text-[#8E8681] text-[10px] uppercase tracking-wider block mb-0.5">
                                 Audit Focus Area
                               </span>
-                              <span className="text-[#F5F1EB] font-semibold">{auditType}</span>
+                              <span className="text-[#F5F1EB] font-semibold">{audit.audit_type}</span>
                             </div>
                           </div>
 
                           {/* Biggest Challenge Section */}
-                          {biggestChallenge && (
+                          {audit.biggest_challenge && (
                             <div className="text-xs p-3.5 rounded-xl bg-[#101010] border border-[#262626] text-[#A6A09A]">
                               <span className="text-[10px] uppercase tracking-wider text-[#78736D] block mb-1 font-bold">
                                 Reported Challenge / Goals:
                               </span>
                               <p className="text-[#F5F1EB] leading-relaxed whitespace-pre-wrap">
-                                {biggestChallenge}
+                                {audit.biggest_challenge}
                               </p>
                             </div>
                           )}
@@ -2039,9 +2027,9 @@ export default function AdminDashboard({
                             ) : (
                               <div className="flex items-center justify-between">
                                 <div className="text-[#A6A09A] text-[11px] truncate flex-1 pr-4">
-                                  {adminNotes ? (
+                                  {audit.admin_notes ? (
                                     <span>
-                                      <strong className="text-[#F5F1EB]">Note:</strong> {adminNotes}
+                                      <strong className="text-[#F5F1EB]">Note:</strong> {audit.admin_notes}
                                     </span>
                                   ) : (
                                     <span className="italic text-[#78736D]">No internal notes recorded yet.</span>
@@ -2051,11 +2039,11 @@ export default function AdminDashboard({
                                   type="button"
                                   onClick={() => {
                                     setEditingAuditNotesId(audit.id)
-                                    setAuditNotesDraft(adminNotes || '')
+                                    setAuditNotesDraft(audit.admin_notes || '')
                                   }}
                                   className="text-[11px] text-[#FF8A3D] hover:underline whitespace-nowrap cursor-pointer"
                                 >
-                                  {adminNotes ? 'Edit Note' : '+ Add Note'}
+                                  {audit.admin_notes ? 'Edit Note' : '+ Add Note'}
                                 </button>
                               </div>
                             )}
@@ -2072,30 +2060,26 @@ export default function AdminDashboard({
                                 <Eye className="w-3.5 h-3.5" />
                                 <span>View Dossier</span>
                               </button>
-                              {websiteUrl !== '#' && (
-                                <a
-                                  href={websiteUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="px-3 py-1.5 rounded-lg bg-[#1D1D1D] hover:bg-[#252525] border border-[#303030] text-xs text-[#F5F1EB] flex items-center gap-1.5 transition-colors"
-                                >
-                                  <Globe className="w-3.5 h-3.5" />
-                                  <span>Website</span>
-                                </a>
-                              )}
-                              {workEmail && (
-                                <a
-                                  href={`mailto:${workEmail}?subject=Northup%20Studio%20Free%20Digital%20Audit%20Findings&body=Hi%20${encodeURIComponent(
-                                    fullName
-                                  )},%0D%0A%0D%0AThank%20you%20for%20requesting%20a%20digital%20audit%20for%20${encodeURIComponent(
-                                    websiteUrl
-                                  )}.%0D%0A%0D%0AHere%20are%20our%20initial%20findings:`}
-                                  className="px-3 py-1.5 rounded-lg bg-[#1D1D1D] hover:bg-[#252525] border border-[#303030] text-xs text-[#F5F1EB] flex items-center gap-1.5 transition-colors"
-                                >
-                                  <Mail className="w-3.5 h-3.5" />
-                                  <span>Email</span>
-                                </a>
-                              )}
+                              <a
+                                href={audit.website_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-3 py-1.5 rounded-lg bg-[#1D1D1D] hover:bg-[#252525] border border-[#303030] text-xs text-[#F5F1EB] flex items-center gap-1.5 transition-colors"
+                              >
+                                <Globe className="w-3.5 h-3.5" />
+                                <span>Website</span>
+                              </a>
+                              <a
+                                href={`mailto:${audit.work_email}?subject=Northup%20Studio%20Free%20Digital%20Audit%20Findings&body=Hi%20${encodeURIComponent(
+                                  audit.full_name
+                                )},%0D%0A%0D%0AThank%20you%20for%20requesting%20a%20digital%20audit%20for%20${encodeURIComponent(
+                                  audit.website_url
+                                )}.%0D%0A%0D%0AHere%20are%20our%20initial%20findings:`}
+                                className="px-3 py-1.5 rounded-lg bg-[#1D1D1D] hover:bg-[#252525] border border-[#303030] text-xs text-[#F5F1EB] flex items-center gap-1.5 transition-colors"
+                              >
+                                <Mail className="w-3.5 h-3.5" />
+                                <span>Email</span>
+                              </a>
                             </div>
 
                             {!audit.converted_lead_id && (
@@ -3596,7 +3580,7 @@ export default function AdminDashboard({
                         Lifecycle Status:
                       </span>
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#FF8A3D]/10 text-[#FF8A3D] border border-[#FF8A3D]/30">
-                        {String(selectedAudit.status || 'new').replace('_', ' ')}
+                        {(selectedAudit.status || 'new').replace('_', ' ')}
                       </span>
                     </div>
 
@@ -3607,7 +3591,7 @@ export default function AdminDashboard({
                           type="button"
                           onClick={() => handleAuditStatusChange(selectedAudit.id, st)}
                           className={`py-1.5 px-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-colors border cursor-pointer ${
-                            String(selectedAudit.status || 'new').toLowerCase() === st
+                            selectedAudit.status === st
                               ? 'bg-[#FF8A3D] text-black border-[#FF8A3D]'
                               : 'bg-[#151515] text-[#A6A09A] border-[#303030] hover:text-[#F5F1EB]'
                           }`}
@@ -3675,7 +3659,7 @@ export default function AdminDashboard({
                     {selectedAudit.converted_lead_id && (
                       <div className="flex justify-between items-center text-purple-400 pt-2 border-t border-[#303030]">
                         <span>Conversion Link:</span>
-                        <span className="font-bold">Lead ID: {String(selectedAudit.converted_lead_id).slice(0, 8)}...</span>
+                        <span className="font-bold">Lead ID: {selectedAudit.converted_lead_id.slice(0, 8)}...</span>
                       </div>
                     )}
                   </div>
@@ -3710,10 +3694,10 @@ export default function AdminDashboard({
                 {/* Footer Actions */}
                 <div className="p-6 border-t border-[#303030] bg-[#101010] flex items-center justify-between gap-3">
                   <a
-                    href={`mailto:${selectedAudit.work_email || ''}?subject=Northup%20Studio%20Free%20Digital%20Audit%20Findings&body=Hi%20${encodeURIComponent(
-                      selectedAudit.full_name || 'Prospect'
+                    href={`mailto:${selectedAudit.work_email}?subject=Northup%20Studio%20Free%20Digital%20Audit%20Findings&body=Hi%20${encodeURIComponent(
+                      selectedAudit.full_name
                     )},%0D%0A%0D%0AThank%20you%20for%20requesting%20a%20digital%20audit%20for%20${encodeURIComponent(
-                      selectedAudit.website_url || ''
+                      selectedAudit.website_url
                     )}.%0D%0A%0D%0AHere%20are%20our%20initial%20findings:`}
                     className="flex-1 py-3 rounded-xl bg-[#1D1D1D] hover:bg-[#252525] border border-[#303030] text-xs font-bold text-[#F5F1EB] text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
