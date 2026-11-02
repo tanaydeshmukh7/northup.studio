@@ -1,6 +1,6 @@
 import React, { useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, ArrowUp, Sparkles } from 'lucide-react'
+import { ArrowUpRight, ArrowUp } from 'lucide-react'
 import FooterCompass from './FooterCompass'
 
 export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
@@ -73,9 +73,8 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
             className="lg:col-span-7 flex flex-col items-start"
           >
             {/* Small uppercase label */}
-            <div className="inline-flex items-center gap-2 font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3 py-1 rounded-full bg-[#FF4D0A]/10 border border-[#FF4D0A]/20">
-              <Sparkles className="w-3.5 h-3.5 text-[#FF8738]" />
-              <span>[ LET'S BUILD SOMETHING ]</span>
+            <div className="inline-block font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-bold tracking-widest uppercase mb-3 px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/20">
+              [ LET'S BUILD SOMETHING ]
             </div>
 
             {/* Large editorial headline */}

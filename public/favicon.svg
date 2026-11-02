@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Dark Background Radial -->
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1A1412" />
+      <stop offset="85%" stop-color="#0B0908" />
+      <stop offset="100%" stop-color="#050403" />
+    </radialGradient>
+
+    <!-- Fiery Ring Gradient -->
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4D0A" />
+      <stop offset="50%" stop-color="#D41600" />
+      <stop offset="100%" stop-color="#FF8A3D" />
+    </linearGradient>
+
+    <!-- Needle North Facet: Bright Fiery Gold-Orange -->
+    <linearGradient id="needleNorthBright" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA84A" />
+      <stop offset="40%" stop-color="#FF4D0A" />
+      <stop offset="100%" stop-color="#C41200" />
+    </linearGradient>
+
+    <!-- Needle North Facet: Shaded Metallic -->
+    <linearGradient id="needleNorthDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B1000" />
+      <stop offset="60%" stop-color="#4A0800" />
+      <stop offset="100%" stop-color="#240400" />
+    </linearGradient>
+
+    <!-- Needle South Facet: Shaded Metallic Bronze -->
+    <linearGradient id="needleSouthDark" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1F1512" />
+      <stop offset="50%" stop-color="#3D2014" />
+      <stop offset="100%" stop-color="#6E3516" />
+    </linearGradient>
+
+    <!-- Needle South Facet: Reflective Highlight -->
+    <linearGradient id="needleSouthLight" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#422518" />
+      <stop offset="70%" stop-color="#8A4418" />
+      <stop offset="100%" stop-color="#BF6524" />
+    </linearGradient>
+
+    <!-- Outer Rim Ring Glow -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#FF4D0A" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <!-- High-Contrast Dark Circular Disc -->
+  <circle cx="256" cy="256" r="248" fill="url(#bgGrad)" stroke="#FF4D0A" stroke-opacity="0.75" stroke-width="4" />
+
+  <!-- Compass Group tilted at 38 deg matching 3D Northup Compass Angle -->
+  <g transform="translate(256, 256) rotate(-38) translate(-256, -256)" filter="url(#glow)">
+    
+    <!-- Outer Compass Ring -->
+    <circle cx="256" cy="256" r="148" fill="none" stroke="url(#ringGrad)" stroke-width="26" />
+    <circle cx="256" cy="256" r="162" fill="none" stroke="#240E06" stroke-width="3" />
+    <circle cx="256" cy="256" r="134" fill="none" stroke="#240E06" stroke-width="3" />
+
+    <!-- East Point (Secondary) -->
+    <polygon points="256,256 392,256 256,236" fill="url(#needleNorthBright)" />
+    <polygon points="256,256 392,256 256,276" fill="url(#needleNorthDark)" />
+
+    <!-- West Point (Secondary) -->
+    <polygon points="256,256 120,256 256,276" fill="url(#needleSouthDark)" />
+    <polygon points="256,256 120,256 256,236" fill="url(#needleSouthLight)" />
+
+    <!-- South Point (Secondary) -->
+    <polygon points="256,256 256,392 276,256" fill="url(#needleSouthDark)" />
+    <polygon points="256,256 256,392 236,256" fill="url(#needleSouthLight)" />
+
+    <!-- Primary North Needle (Dominant, Fiery) -->
+    <polygon points="256,256 256,64 224,256" fill="url(#needleNorthBright)" />
+    <polygon points="256,256 256,64 288,256" fill="url(#needleNorthDark)" />
+
+    <!-- Center Pivot Gem -->
+    <circle cx="256" cy="256" r="18" fill="#140804" stroke="#FF8A3D" stroke-width="3" />
+    <circle cx="256" cy="256" r="8" fill="#FFA84A" />
+  </g>
+</svg>

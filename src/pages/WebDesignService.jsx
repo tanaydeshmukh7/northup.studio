@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowUpRight,
-  Sparkles,
   CheckCircle2,
   ChevronDown,
   Layers,
@@ -177,7 +176,7 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
   ]
 
   return (
-    <article className="w-full bg-[#0C0C0C] text-[#F5F1EB] selection:bg-[#FF4D0A] selection:text-white pt-24 sm:pt-28 font-sans">
+    <article className="w-full bg-[#0C0C0C] text-[#F5F1EB] selection:bg-[#FF4D0A] selection:text-white pt-[calc(5.5rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 font-sans">
       
       {/* 
         ========================================================================
@@ -215,9 +214,8 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
           </nav>
 
           {/* Kicker Tag */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-[#FF8A3D]" />
-            <span>[ WEB DESIGN &amp; DEVELOPMENT AGENCY INDIA ]</span>
+          <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-6">
+            [ WEB DESIGN &amp; DEVELOPMENT AGENCY INDIA ]
           </div>
 
           {/* Single Main H1 */}

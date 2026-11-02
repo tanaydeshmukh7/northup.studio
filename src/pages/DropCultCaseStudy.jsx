@@ -8,7 +8,6 @@ import {
   Smartphone, 
   Tablet, 
   Layers, 
-  Sparkles, 
   Crosshair, 
   Compass, 
   Maximize2,
@@ -211,7 +210,7 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
   const activeLookData = lookbookSpreads.find(l => l.id === activeLook) || lookbookSpreads[0]
 
   return (
-    <article className="min-h-screen bg-[#242522] text-[#F1EFE8] font-inter selection:bg-[#D8FF00] selection:text-[#242522] overflow-x-hidden pt-20 sm:pt-28">
+    <article className="min-h-screen bg-[#242522] text-[#F1EFE8] font-inter selection:bg-[#D8FF00] selection:text-[#242522] overflow-x-hidden pt-[calc(5.5rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32">
       
       {/* ─────────────────────────────────────────────────────────────────── */}
       {/* SECTION 01 — COVER STORY                                            */}

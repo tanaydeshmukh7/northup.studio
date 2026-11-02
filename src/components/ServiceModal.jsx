@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, CheckCircle2, Clock, Sparkles, ArrowUpRight, ShieldCheck, Zap } from 'lucide-react'
+import { X, CheckCircle2, Clock, ArrowUpRight, ShieldCheck, Zap } from 'lucide-react'
 
 export default function ServiceModal({ isOpen, onClose, service, onInquire, onNavigate }) {
   // Lock body scroll while modal is active
@@ -76,9 +76,8 @@ export default function ServiceModal({ isOpen, onClose, service, onInquire, onNa
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
             {/* Deliverables */}
             <div className="bg-black/30 p-4 sm:p-5 rounded-2xl border border-white/[0.06]">
-              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#FF8738] font-bold mb-3">
-                <Sparkles className="w-3.5 h-3.5 text-[#FF4D0A]" />
-                <span>Scope &amp; Deliverables</span>
+              <div className="font-mono text-[11px] uppercase tracking-wider text-[#FF8738] font-bold mb-3">
+                Scope &amp; Deliverables
               </div>
               <ul className="space-y-2">
                 {service.deliverables.map((item, idx) => (

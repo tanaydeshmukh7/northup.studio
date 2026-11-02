@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, CheckCircle2, ChevronDown, Sparkles } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, ChevronDown } from 'lucide-react'
 import ServiceModal from './ServiceModal'
 
 export default function Approach({ onOpenContact, onNavigate }) {
@@ -236,9 +236,8 @@ export default function Approach({ onOpenContact, onNavigate }) {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="relative z-10 max-w-[1100px] mb-6 sm:mb-8"
         >
-          <div className="inline-flex items-center gap-2 font-mono text-[#FF8738] text-[11px] sm:text-[13px] font-semibold tracking-widest uppercase mb-2 px-3 py-1 rounded-full bg-[#FF4D0A]/10 border border-[#FF4D0A]/20">
-            <Sparkles className="w-3.5 h-3.5 text-[#FF8738]" />
-            <span>SERVICES &amp; EXPERTISE</span>
+          <div className="inline-block font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-bold tracking-widest uppercase mb-3 px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/20">
+            SERVICES &amp; EXPERTISE
           </div>
           <h2 className="font-sans font-bold text-[30px] sm:text-[42px] lg:text-[50px] text-white tracking-tight leading-tight mb-2.5">
             Creative Digital Studio
@@ -322,7 +321,6 @@ export default function Approach({ onOpenContact, onNavigate }) {
                 {/* Micro hint in compact state */}
                 {!isExpanded && (
                   <div className="mt-2.5 flex items-center gap-1.5 font-mono text-[10px] text-white/40 group-hover:text-[#FF8738]/80 transition-colors">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D0A]/60" />
                     <span>{service.deliverables.length} Key Deliverables · Hover to reveal</span>
                   </div>
                 )}

@@ -3,7 +3,6 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { 
   ArrowLeft, 
   ArrowUpRight, 
-  Sparkles, 
   Shield, 
   Layers, 
   CheckCircle2, 
@@ -132,7 +131,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
   return (
     <div 
       data-cursor-theme="arulis"
-      className="relative min-h-screen bg-[#FDFBF7] text-[#1A1D1A] overflow-x-hidden pt-20 sm:pt-28 select-none"
+      className="relative min-h-screen bg-[#FDFBF7] text-[#1A1D1A] overflow-x-hidden pt-[calc(5.5rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 select-none"
     >
       
       {/* 
@@ -180,9 +179,8 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 font-mono text-[#0F3D2E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-4 px-3.5 py-1 rounded-full bg-[#0F3D2E]/5 border border-[#0F3D2E]/15"
+            className="inline-flex items-center gap-2 font-mono text-[#0F3D2E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-4 px-3 py-1 rounded-md bg-[#0F3D2E]/5 border border-[#0F3D2E]/15"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
             <a 
               href="/services/brand-identity-design"
               onClick={(e) => { e.preventDefault(); onNavigate('/services/brand-identity-design'); }}
@@ -585,7 +583,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-6 left-6 right-6 text-white">
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 text-white">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-[#D4AF37]">EXTERIOR SIGNAGE</span>
                 <h4 className="font-playfair text-[22px] sm:text-[26px] mt-1">Wrought Iron &amp; Warm Stone</h4>
                 <p className="font-mono text-[11px] text-white/70 mt-1">Double-sided hanging entrance sign marking the Koregaon Park sanctuary.</p>
@@ -601,7 +599,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-6 left-6 right-6 text-white">
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 text-white">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-[#D4AF37]">URBAN BRAND PRESENCE</span>
                 <h4 className="font-playfair text-[24px] sm:text-[28px] mt-1">High-Impact Minimalist Kiosk</h4>
                 <p className="font-mono text-[11px] text-white/70 mt-1">Uncluttered branding asserting clarity within vibrant Pune thoroughfares.</p>
@@ -617,7 +615,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-6 left-6 right-6 text-white">
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 text-white">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-[#D4AF37]">PATIENT COLLATERAL</span>
                 <h4 className="font-playfair text-[24px] sm:text-[28px] mt-1">Cotton Stock &amp; Foil Debossing</h4>
                 <p className="font-mono text-[11px] text-white/70 mt-1">450gsm textured cotton stock with gold-edge gilding and appointment QR.</p>
@@ -633,7 +631,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-6 left-6 right-6 text-white">
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 text-white">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-[#D4AF37]">CLINIC AMENITIES</span>
                 <h4 className="font-playfair text-[22px] sm:text-[26px] mt-1">Sustainable Care Vessels</h4>
                 <p className="font-mono text-[11px] text-white/70 mt-1">Custom matte ceramic cup and brass-tipped oral hygiene tools.</p>
@@ -701,9 +699,8 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
           />
 
           <div className="relative z-10 max-w-[820px]">
-            <div className="inline-flex items-center gap-2 font-mono text-[#D4AF37] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-4 px-3.5 py-1 rounded-full bg-white/10 border border-[#D4AF37]/30">
-              <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>[ 04 · THE DIGITAL TRANSLATION ]</span>
+            <div className="inline-block font-mono text-[#D4AF37] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-4 px-3 py-1 rounded-md bg-white/10 border border-[#D4AF37]/30">
+              [ 04 · THE DIGITAL TRANSLATION ]
             </div>
 
             <h2 className="font-playfair text-[34px] sm:text-[48px] lg:text-[58px] font-normal tracking-tight leading-[1.05] mb-6">
@@ -1022,7 +1019,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
               loading="lazy"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-6 left-6 right-6 text-white">
+            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 text-white">
               <span className="font-mono text-[10px] uppercase tracking-wider text-[#D4AF37]">CLINIC STAFF CREDENTIAL</span>
               <h3 className="font-playfair text-[20px] sm:text-[24px] mt-0.5">Dr. Riya Sharma Badge &amp; Lanyard</h3>
             </div>
@@ -1037,7 +1034,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
               loading="lazy"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-6 left-6 right-6 text-white">
+            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 text-white">
               <span className="font-mono text-[10px] uppercase tracking-wider text-[#D4AF37]">PATIENT CARE PACKAGING</span>
               <h3 className="font-playfair text-[20px] sm:text-[24px] mt-0.5">Architectural Gift &amp; Aftercare Bag</h3>
             </div>
@@ -1052,7 +1049,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
               loading="lazy"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-5 left-5 right-5 text-white">
+            <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 text-white">
               <span className="font-mono text-[10px] uppercase tracking-wider text-[#D4AF37]">STATIONERY</span>
               <h3 className="font-playfair text-[18px] sm:text-[20px] mt-0.5">Appointment Schedule Cards</h3>
             </div>
@@ -1105,9 +1102,8 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
           />
 
           <div className="relative z-10 max-w-[840px]">
-            <div className="inline-flex items-center gap-2 font-mono text-[#FF8738] text-[11px] tracking-widest uppercase mb-4 px-3 py-1 rounded-full bg-[#FF4D0A]/10 border border-[#FF4D0A]/20">
-              <Sparkles className="w-3 h-3 text-[#FF8738]" />
-              <span>OUTCOME &amp; IMPACT · NORTHUP STUDIO</span>
+            <div className="inline-block font-mono text-[#FF8738] text-[11px] tracking-widest uppercase mb-4 px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/20">
+              OUTCOME &amp; IMPACT · NORTHUP STUDIO
             </div>
 
             <blockquote className="font-playfair text-[24px] sm:text-[34px] lg:text-[40px] italic font-normal text-white/95 leading-snug mb-8">

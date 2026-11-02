@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowUpRight, ArrowDown, Sparkles } from 'lucide-react'
+import { ArrowUpRight, ArrowDown } from 'lucide-react'
 import PosterModal from './PosterModal'
 import FeaturedWorkCursor from './FeaturedWorkCursor'
 
@@ -139,7 +139,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                 key={cat.id}
                 onClick={() => setActiveFilter(cat.id)}
                 data-cursor="hover"
-                className={`relative px-4 sm:px-5 py-2 rounded-full font-mono text-[12px] sm:text-[13px] font-semibold tracking-wider uppercase transition-all duration-200 ${
+                className={`relative px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full font-mono text-[11px] sm:text-[13px] font-semibold tracking-wider uppercase transition-all duration-200 ${
                   isActive
                     ? 'text-white bg-black shadow-md'
                     : 'text-black/70 bg-black/5 hover:bg-black/10 hover:text-black border border-black/10'

@@ -3,7 +3,6 @@ import { motion, useReducedMotion, AnimatePresence } from 'framer-motion'
 import { 
   ArrowLeft, 
   ArrowUpRight, 
-  Sparkles, 
   ExternalLink, 
   Layers, 
   Compass, 
@@ -194,7 +193,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
   return (
     <div 
       data-cursor-theme="maison"
-      className="relative min-h-screen bg-[#F7F3EC] text-[#252321] overflow-x-hidden pt-20 sm:pt-28 select-none"
+      className="relative min-h-screen bg-[#F7F3EC] text-[#252321] overflow-x-hidden pt-[calc(5.5rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 select-none"
     >
       
       {/* 
@@ -1056,9 +1055,8 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
 
           <div className="relative z-10 max-w-[880px] space-y-8">
             
-            <div className="inline-flex items-center gap-2 font-mono text-[#E8C9C8] text-[11px] tracking-widest uppercase px-3.5 py-1 rounded-full bg-white/10 border border-white/15">
-              <Sparkles className="w-3.5 h-3.5 text-[#E8C9C8]" />
-              <span>OUTCOME &middot; NORTHUP STUDIO</span>
+            <div className="inline-block font-mono text-[#E8C9C8] text-[11px] tracking-widest uppercase px-3 py-1 rounded-md bg-white/10 border border-white/15">
+              OUTCOME &middot; NORTHUP STUDIO
             </div>
 
             <blockquote className="font-playfair text-[28px] sm:text-[42px] lg:text-[48px] italic font-normal text-white/95 leading-tight">

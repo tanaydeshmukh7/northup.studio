@@ -181,7 +181,7 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
   return (
     <div 
       data-cursor-theme="aurex"
-      className="relative min-h-screen bg-[#090A09] text-[#F2F2EC] selection:bg-[#C6FF00] selection:text-[#090A09] overflow-x-hidden pt-20 sm:pt-28 select-none"
+      className="relative min-h-screen bg-[#090A09] text-[#F2F2EC] selection:bg-[#C6FF00] selection:text-[#090A09] overflow-x-hidden pt-[calc(5.5rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 select-none"
     >
 
       {/* 

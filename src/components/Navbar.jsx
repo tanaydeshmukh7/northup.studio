@@ -65,9 +65,9 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
       initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
-      className="fixed top-0 left-0 right-0 w-full z-50 flex justify-center px-3 sm:px-6 pt-2.5 sm:pt-4 select-none pointer-events-none"
+      className="fixed top-0 left-0 right-0 w-full z-50 flex justify-center px-3 sm:px-6 pt-[calc(0.625rem+env(safe-area-inset-top,0px))] sm:pt-4 select-none pointer-events-none"
     >
-      <nav className={`pointer-events-auto relative w-full max-w-[1333px] h-[56px] sm:h-[72px] rounded-full px-4 sm:px-8 flex items-center justify-between transition-all duration-300 ${
+      <nav className={`pointer-events-auto relative w-full max-w-[1333px] h-[54px] sm:h-[72px] rounded-full px-4 sm:px-8 flex items-center justify-between transition-all duration-300 ${
         isScrolled 
           ? 'bg-[#181414]/95 backdrop-blur-xl border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.65)]' 
           : 'bg-[#272424]/90 backdrop-blur-md border border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.5)]'
@@ -120,7 +120,7 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
           {/* Language Selector Pill */}
           <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1c1818] border border-white/15 text-white font-keania text-[13px] tracking-wider">
             <img 
-              src="/assets/icon-mini-compass.png" 
+              src="/favicon-32x32.png" 
               alt="" 
             aria-hidden="true" 
               className="w-4 h-4 object-contain"
@@ -194,7 +194,7 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
             <hr className="border-white/10 my-1" />
             <div className="flex items-center justify-between pt-1">
               <div className="flex items-center gap-2 text-white/80 font-keania text-sm">
-                <img src="/assets/icon-mini-compass.png" alt="" aria-hidden="true" className="w-4 h-4 object-contain" />
+                <img src="/favicon-32x32.png" alt="" aria-hidden="true" className="w-4 h-4 object-contain" />
                 <span>ENG</span>
               </div>
               <button 

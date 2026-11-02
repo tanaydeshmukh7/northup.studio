@@ -3,7 +3,6 @@ import { motion, useReducedMotion, AnimatePresence } from 'framer-motion'
 import { 
   ArrowLeft, 
   ArrowUpRight, 
-  Sparkles, 
   Menu, 
   X, 
   CheckCircle2, 
@@ -135,7 +134,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
   return (
     <div 
       data-cursor-theme="atelier"
-      className="relative min-h-screen bg-[#F6F2EA] text-[#1E1B18] overflow-x-hidden pt-20 sm:pt-28 select-none"
+      className="relative min-h-screen bg-[#F6F2EA] text-[#1E1B18] overflow-x-hidden pt-[calc(5.5rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 select-none"
     >
       
       {/* 
@@ -1290,9 +1289,8 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
           />
 
           <div className="relative z-10 max-w-[840px]">
-            <div className="inline-flex items-center gap-2 font-mono text-[#D8CDBC] text-[11px] tracking-widest uppercase mb-4 px-3 py-1 rounded-full bg-white/10 border border-white/15">
-              <Sparkles className="w-3 h-3 text-[#9B5D3E]" />
-              <span>OUTCOME &amp; IMPACT · NORTHUP STUDIO</span>
+            <div className="inline-block font-mono text-[#D8CDBC] text-[11px] tracking-widest uppercase mb-4 px-3 py-1 rounded-md bg-white/10 border border-white/15">
+              OUTCOME &amp; IMPACT · NORTHUP STUDIO
             </div>
 
             <blockquote className="font-playfair text-[24px] sm:text-[34px] lg:text-[40px] italic font-normal text-white/95 leading-snug mb-8">

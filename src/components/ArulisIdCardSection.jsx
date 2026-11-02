@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react'
 import { motion, useReducedMotion, useMotionValue, useSpring, useTransform, AnimatePresence } from 'framer-motion'
-import { Play, Pause, Sparkles, Shield, RotateCcw, VolumeX, Eye, ArrowUpRight } from 'lucide-react'
+import { Play, Pause, Shield, RotateCcw, VolumeX, Eye, ArrowUpRight } from 'lucide-react'
 
 /**
  * ArulisIdCardSection — Luxury Editorial Edition
@@ -212,9 +212,8 @@ export default function ArulisIdCardSection() {
       */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
         <div>
-          <div className="inline-flex items-center gap-2 font-mono text-[#0F3D2E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F3D2E]/5 border border-[#0F3D2E]/15">
-            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>[ 03 · STAFF IDENTITY &amp; DYNAMIC MOTION ]</span>
+          <div className="inline-block font-mono text-[#0F3D2E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3 py-1 rounded-md bg-[#0F3D2E]/5 border border-[#0F3D2E]/15">
+            [ 03 · STAFF IDENTITY &amp; DYNAMIC MOTION ]
           </div>
           <h2 className="font-playfair text-[32px] sm:text-[46px] lg:text-[54px] font-normal text-[#1A1D1A] tracking-tight leading-[1.05]">
             Tactile Credentials &amp; <span className="italic font-normal text-[#0F3D2E]">Motion Identity</span>
@@ -526,8 +525,7 @@ export default function ArulisIdCardSection() {
               }}
             />
 
-            <h3 className="font-mono text-[12px] font-bold text-[#D4AF37] tracking-widest uppercase mb-2 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#D4AF37]" />
+            <h3 className="font-mono text-[12px] font-bold text-[#D4AF37] tracking-widest uppercase mb-2">
               Kinetic Identity
             </h3>
             <p className="font-montserrat text-white/80 text-[13px] leading-relaxed mb-4">

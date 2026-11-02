@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { Smartphone, Tablet, Monitor, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react'
+import { Smartphone, Tablet, Monitor, CheckCircle2, ArrowRight } from 'lucide-react'
 
 /**
  * ArulisResponsiveMarquee
@@ -213,7 +213,7 @@ export default function ArulisResponsiveMarquee() {
         <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#0F3D2E]/15 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-[#0F3D2E]/10 flex items-center justify-center flex-shrink-0 text-[#0F3D2E]">
-              <Sparkles className="w-5 h-5 text-[#D4AF37]" />
+              <Monitor className="w-5 h-5 text-[#0F3D2E]" />
             </div>
             <div>
               <div className="font-mono text-[11px] font-bold text-[#0F3D2E] tracking-wider uppercase">

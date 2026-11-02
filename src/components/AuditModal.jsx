@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Check, ArrowUpRight, AlertCircle, Loader2, Sparkles, Globe } from 'lucide-react'
+import { X, Check, ArrowUpRight, AlertCircle, Loader2, Globe } from 'lucide-react'
 import { AUDIT_TYPES, validateAuditForm, submitAuditRequest, isBackendConfigured } from '../services/auditService'
 
 export default function AuditModal({ isOpen, onClose }) {
@@ -224,9 +224,8 @@ export default function AuditModal({ isOpen, onClose }) {
             {/* Pinned Header (Always Accessible) */}
             <div className="relative z-10 px-6 sm:px-9 pt-6 pb-4 border-b border-white/[0.08] flex items-start justify-between flex-shrink-0 bg-[#14100E]/95 backdrop-blur-sm">
               <div className="pr-4">
-                <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#FF8738] mb-1">
-                  <span className="w-2 h-2 rounded-full bg-[#FF4D0A] animate-pulse" />
-                  <span>{submitResult?.success ? 'AUDIT CONFIRMED' : 'Free Digital Audit'}</span>
+                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#FF8738] mb-1">
+                  {submitResult?.success ? 'AUDIT CONFIRMED' : 'Free Digital Audit'}
                 </div>
                 <h3
                   id="audit-modal-title"

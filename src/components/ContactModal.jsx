@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Check, Copy, Mail, Send, ArrowUpRight, AlertCircle, Loader2, Sparkles } from 'lucide-react'
+import { X, Check, Copy, Mail, Send, ArrowUpRight, AlertCircle, Loader2 } from 'lucide-react'
 import {
   CONTACT_SERVICES,
   CONTACT_BUDGETS,
@@ -271,9 +271,8 @@ export default function ContactModal({
             {/* Pinned Header */}
             <div className="relative z-10 px-6 sm:px-10 pt-6 pb-4 border-b border-white/[0.08] flex items-start justify-between flex-shrink-0 bg-[#140F0D]/95 backdrop-blur-sm">
               <div>
-                <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-[12px] font-semibold text-[#FF8738] tracking-widest uppercase mb-1">
-                  <Sparkles className="w-3.5 h-3.5 text-[#FF4D0A]" />
-                  <span>{submitResult?.success ? '{ENQUIRY CONFIRMED}' : '{LET\'S TALK}'}</span>
+                <div className="inline-block font-mono text-[11px] sm:text-[12px] font-bold text-[#FF8738] tracking-widest uppercase mb-1">
+                  {submitResult?.success ? '{ENQUIRY CONFIRMED}' : '{LET\'S TALK}'}
                 </div>
                 <h3
                   id="contact-modal-title"
