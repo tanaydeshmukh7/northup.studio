@@ -1,4 +1,52 @@
 # https://northupstudio.tech/robots.txt
+
+# Search Engine Crawlers
+User-agent: Googlebot
+Allow: /
+Allow: /assets/
+Allow: /video/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Allow: /assets/
+Allow: /video/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+# AI Search & Retrieval Crawlers
+User-agent: ClaudeBot
+Allow: /
+Allow: /assets/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: anthropic-ai
+Allow: /
+Allow: /assets/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /assets/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Allow: /assets/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+# Default for all other crawlers
 User-agent: *
 Allow: /
 Allow: /assets/
