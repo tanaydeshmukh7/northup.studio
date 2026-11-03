@@ -35,82 +35,79 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
           />
 
           {/* Soft dark vignette on the far left to keep text contrast razor sharp */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/30 to-transparent w-full lg:w-1/2" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/35 to-transparent w-full lg:w-1/2" />
           <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-black/50 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black/50 to-transparent" />
+        </div>
+
+        {/* Studio Signature: EST. 2026 (Upper corner editorial marker) */}
+        <div className="absolute top-[68px] sm:top-[86px] lg:top-[96px] xl:top-[100px] left-5 sm:left-8 lg:left-12 xl:left-14 z-30 pointer-events-none select-none flex items-center gap-2 text-white/55 font-mono text-[10px] sm:text-[11px] tracking-[0.24em] uppercase">
+          <span className="w-1 h-1 rounded-full bg-[#FF4D0A]" />
+          <span>EST. 2026</span>
         </div>
 
         {/* 1. Top Spacer matching fixed viewport navbar height & padding */}
         <div className="relative z-10 w-full h-[60px] sm:h-[84px] pointer-events-none select-none" aria-hidden="true" />
 
         {/* 2. Main Hero Body */}
-        <div className="relative z-20 w-full px-4 sm:px-8 lg:px-14 flex-1 flex flex-col items-center lg:items-start justify-center pt-2 sm:pt-4 lg:pt-0 lg:my-auto">
+        <div className="relative z-20 w-full px-4 sm:px-8 lg:px-12 xl:px-14 flex-1 flex flex-col items-center lg:items-start justify-center pt-2 sm:pt-4 lg:pt-0 lg:my-auto">
           
-          {/* Hero Content Area: Centered layout (Mobile: full-width center; Desktop: left-column center) */}
-          <div className="w-full lg:w-[48%] xl:w-[45%] max-w-[540px] flex flex-col items-center text-center z-20 flex-shrink-0 mx-auto lg:mx-0">
+          {/* Hero Content Area: Editorial hierarchy (Mobile: center; Desktop: left column) */}
+          <div className="w-full lg:w-[50%] xl:w-[46%] max-w-[560px] flex flex-col items-center lg:items-start text-center lg:text-left z-20 flex-shrink-0 mx-auto lg:mx-0">
             
-            {/* Eyebrow: {WE ARE NORTH UP} */}
-            <div className="w-full text-center text-white/95 font-mono text-[12px] sm:text-[16px] lg:text-[18px] xl:text-[20px] font-normal tracking-wide mb-2 sm:mb-2.5">
-              {'{WE ARE NORTH UP}'}
+            {/* Eyebrow: BRANDING × WEB × AI */}
+            <div className="w-full text-[#FF8738] font-mono text-[11px] sm:text-[12px] lg:text-[13px] font-medium tracking-[0.2em] sm:tracking-[0.24em] uppercase mb-2 sm:mb-2.5 select-none text-center lg:text-left">
+              BRANDING × WEB × AI
             </div>
 
-            {/* Headline: ORCHESTRATING BRAND GROWTH */}
-            <h1 className="font-jaro text-[clamp(30px,7.5vw,54px)] md:text-[62px] lg:text-[66px] xl:text-[68px] leading-[0.92] text-white tracking-wider uppercase mb-3 sm:mb-4 select-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)] text-center w-full">
-              <span className="block whitespace-nowrap">ORCHESTRATING</span>
-              <span className="block whitespace-nowrap">BRAND GROWTH</span>
-              <span className="sr-only"> — Web Design Agency &amp; Brand Identity Studio in India</span>
+            {/* Main Headline: Lost online? / We'll point you north. */}
+            <h1 className="font-jaro text-[clamp(32px,8vw,48px)] sm:text-[54px] md:text-[60px] lg:text-[66px] xl:text-[72px] leading-[0.96] sm:leading-[0.92] text-white tracking-normal mb-3.5 sm:mb-4 select-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)] w-full text-center lg:text-left">
+              <span className="block whitespace-nowrap text-white/95">Lost online?</span>
+              <span className="block whitespace-nowrap text-white">
+                We'll point you{' '}
+                <span className="text-[#FF4D0A] text-transparent bg-clip-text bg-gradient-to-r from-[#FF4D0A] via-[#FF7C00] to-[#FF9E2C] drop-shadow-[0_0_26px_rgba(255,77,10,0.45)]">
+                  north.
+                </span>
+              </span>
+              <span className="sr-only"> — Creative-Tech Studio in Pune, India helping businesses build sharper brands, better websites, and smarter systems.</span>
             </h1>
 
-            {/* Studio Descriptor: CREATIVE DESIGN & DEVELOPMENT STUDIO — INDIA */}
-            <div className="text-[#FF8738] font-mono text-[11px] xs:text-[12px] sm:text-[13px] lg:text-[13px] xl:text-[14px] font-medium tracking-[0.11em] xs:tracking-[0.13em] sm:tracking-[0.15em] lg:tracking-[0.18em] uppercase leading-[1.5] text-center self-center w-full max-w-[340px] sm:max-w-[480px] lg:max-w-none mb-3 sm:mb-4 lg:mb-5 select-none">
-              <span className="block sm:inline">CREATIVE DESIGN &amp; DEVELOPMENT</span>{' '}
-              <span className="inline-block sm:inline">STUDIO — INDIA</span>
-            </div>
-
-            {/* Supporting Copy */}
-            <p className="font-mono text-[12px] sm:text-[14px] lg:text-[15px] font-bold text-white/90 max-w-[460px] sm:max-w-[480px] leading-relaxed mb-4 sm:mb-6 text-center mx-auto">
-              We build bold brands, high-performance websites, and{' '}
-              <br className="hidden sm:inline" />
-              digital experiences for ambitious businesses across India and worldwide.
+            {/* Supporting Description */}
+            <p className="font-mono text-[12.5px] sm:text-[14px] lg:text-[14.5px] font-normal text-white/80 max-w-[480px] leading-relaxed mb-5 sm:mb-6 text-center lg:text-left mx-auto lg:mx-0">
+              Northup Studio is a creative-tech studio helping businesses get a sharper brand, a better site and smarter systems.
             </p>
 
             {/* 
-              CTA Buttons: Centered Two-Row Arrangement
-              Row 1: [ VIEW PROJECTS ] [ Get an Audit ] (Side-by-side with equal visual height)
-              Row 2: [ START PROJECT ↗ ] (Centered beneath Row 1 in vivid bright orange)
+              CTA Buttons:
+              - Primary: Start a project (Dominant Northup orange gradient)
+              - Secondary: See our work (Thin elegant outline border, transparent background)
             */}
-            <div className="flex flex-col items-center justify-center gap-2.5 sm:gap-3.5 w-full">
-              {/* Row 1: VIEW PROJECTS + Get an Audit */}
-              <div className="flex flex-row items-center justify-center gap-2 sm:gap-3.5 flex-wrap w-full max-w-[380px] sm:max-w-none">
-                <a 
-                  href="#work"
-                  data-cursor="hover"
-                  className="inline-flex items-center justify-center h-[38px] sm:h-[42px] px-4 sm:px-6 rounded-full bg-white text-black font-keania text-[12px] sm:text-[14px] tracking-wider hover:bg-neutral-200 transition-all duration-200 shadow-md active:scale-95 whitespace-nowrap"
-                >
-                  VIEW PROJECTS
-                </a>
+            <div className="flex flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 flex-wrap w-full max-w-[440px] sm:max-w-none">
+              {/* Primary CTA: Start a project */}
+              <button 
+                type="button"
+                onClick={() => onOpenContact('Start a project')}
+                data-cursor="hover"
+                className="group inline-flex items-center justify-center gap-2 h-[42px] sm:h-[46px] px-6 sm:px-8 rounded-full bg-gradient-to-r from-[#ff4500] to-[#ff7c00] text-white font-keania text-[13px] sm:text-[14px] tracking-wider hover:brightness-110 active:scale-95 transition-all duration-200 shadow-lg shadow-[#ff4500]/30 whitespace-nowrap"
+              >
+                <span>Start a project</span>
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+              </button>
 
-                <button 
-                  type="button"
-                  onClick={() => (onOpenAudit ? onOpenAudit() : onOpenContact('Get an Audit'))}
-                  data-cursor="hover"
-                  className="inline-flex items-center justify-center h-[38px] sm:h-[42px] px-3.5 sm:px-5 rounded-full bg-[#191818]/90 text-white border border-white/20 font-keania text-[12px] sm:text-[14px] tracking-wider hover:border-white/50 hover:bg-[#272424] transition-all duration-200 shadow-md active:scale-95 whitespace-nowrap"
-                >
-                  Get an Audit
-                </button>
-              </div>
+              {/* Secondary CTA: See our work */}
+              <a 
+                href="#work"
+                data-cursor="hover"
+                className="inline-flex items-center justify-center h-[42px] sm:h-[46px] px-6 sm:px-8 rounded-full bg-transparent text-white border border-white/20 hover:border-white/55 hover:bg-white/[0.06] font-keania text-[13px] sm:text-[14px] tracking-wider active:scale-95 transition-all duration-200 shadow-sm whitespace-nowrap"
+              >
+                See our work
+              </a>
+            </div>
 
-              {/* Row 2: START PROJECT ↗ */}
-              <div className="flex justify-center w-full">
-                <button 
-                  onClick={() => onOpenContact('Start Project')}
-                  data-cursor="hover"
-                  className="group inline-flex items-center justify-center gap-2 h-[38px] sm:h-[42px] px-5 sm:px-7 rounded-full bg-gradient-to-r from-[#ff4500] to-[#ff7c00] text-white font-keania text-[12px] sm:text-[14px] tracking-wider hover:brightness-110 transition-all duration-200 shadow-lg shadow-[#ff4500]/30 active:scale-95 whitespace-nowrap"
-                >
-                  <span>START PROJECT</span>
-                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-                </button>
-              </div>
+            {/* Trust Line: Built with care, shipped with clarity. */}
+            <div className="flex items-center justify-center lg:justify-start gap-2 pt-3 sm:pt-4 text-white/55 font-mono text-[11px] sm:text-[12px] tracking-wide select-none">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D0A]/70" />
+              <span>Built with care, shipped with clarity.</span>
             </div>
 
           </div>
@@ -131,6 +128,13 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
             flex items-end justify-center overflow-hidden"
         >
           <CompassCanvas />
+        </div>
+
+        {/* Location Marker: PUNE, INDIA (Lower corner editorial marker) */}
+        <div className="absolute bottom-3.5 sm:bottom-5 lg:bottom-6 left-5 sm:left-8 lg:left-12 xl:left-14 z-30 pointer-events-none select-none flex items-center gap-1.5 sm:gap-2 text-white/55 font-mono text-[10px] sm:text-[11px] tracking-[0.22em] uppercase">
+          <span className="text-[#FF4D0A] font-bold">↗</span>
+          <span>PUNE, INDIA</span>
+          <span className="hidden xl:inline text-white/30 text-[9px] font-mono tracking-normal ml-1">[ 18.5204° N, 73.8567° E ]</span>
         </div>
 
         {/* Bottom edge padding */}
