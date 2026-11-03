@@ -49,9 +49,9 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
           {/* Left Column (Desktop) / Top Group (Mobile): Text & CTA Group */}
           <div className="w-full lg:w-[48%] xl:w-[45%] max-w-[540px] flex flex-col items-start text-left z-20 flex-shrink-0">
             
-            {/* Eyebrow: {WE ARE NORTH UP // CREATIVE DESIGN & DEVELOPMENT STUDIO INDIA} */}
+            {/* Eyebrow: {WE ARE NORTH UP} */}
             <div className="text-white/95 font-mono text-[12px] sm:text-[18px] lg:text-[20px] font-normal tracking-wide mb-2 sm:mb-2.5">
-              {'{WE ARE NORTH UP // CREATIVE DESIGN & DEVELOPMENT STUDIO INDIA}'}
+              {'{WE ARE NORTH UP}'}
             </div>
 
             {/* Headline: ORCHESTRATING BRAND GROWTH */}
@@ -60,6 +60,12 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
               <span className="block whitespace-nowrap">BRAND GROWTH</span>
               <span className="sr-only"> — Web Design Agency &amp; Brand Identity Studio in India</span>
             </h1>
+
+            {/* Studio Descriptor: CREATIVE DESIGN & DEVELOPMENT STUDIO — INDIA */}
+            <div className="text-[#FF8738] font-mono text-[11px] xs:text-[12px] sm:text-[13px] lg:text-[13px] xl:text-[14px] font-medium tracking-[0.11em] xs:tracking-[0.13em] sm:tracking-[0.15em] lg:tracking-[0.18em] uppercase leading-[1.5] text-center lg:text-left self-center lg:self-start w-full max-w-[320px] xs:max-w-[380px] sm:max-w-none mb-3 sm:mb-4 lg:mb-5 select-none">
+              <span className="block sm:inline">CREATIVE DESIGN &amp; DEVELOPMENT</span>{' '}
+              <span className="inline-block sm:inline">STUDIO — INDIA</span>
+            </div>
 
             {/* Supporting Copy */}
             <p className="font-mono text-[12px] sm:text-[14px] lg:text-[15px] font-bold text-white/90 max-w-[480px] leading-relaxed mb-4 sm:mb-6">
