@@ -32,6 +32,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
 
+# Anthropic user-directed retrieval
+User-agent: Claude-User
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
 User-agent: anthropic-ai
 Allow: /
 Allow: /assets/
