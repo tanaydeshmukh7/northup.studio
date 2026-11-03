@@ -1,4 +1,4 @@
-# https://northupstudio.tech/robots.txt
+# https://northupstudio.vercel.app/robots.txt
 
 # Search Engine Crawlers
 User-agent: Googlebot
@@ -19,6 +19,13 @@ Disallow: /api/
 
 # AI Search & Retrieval Crawlers
 User-agent: ClaudeBot
+Allow: /
+Allow: /assets/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Claude-SearchBot
 Allow: /
 Allow: /assets/
 Disallow: /admin
@@ -46,6 +53,13 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
 
+User-agent: PerplexityBot
+Allow: /
+Allow: /assets/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
 # Default for all other crawlers
 User-agent: *
 Allow: /
@@ -55,6 +69,5 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
 
-# Host & Sitemaps
-Host: https://northupstudio.tech
-Sitemap: https://northupstudio.tech/sitemap.xml
+# XML Sitemap
+Sitemap: https://northupstudio.vercel.app/sitemap.xml

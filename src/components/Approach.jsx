@@ -385,6 +385,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
                           }}
                           data-cursor="hover"
                           title="View complete specifications and case studies"
+                          aria-label={`View complete ${service.title} service guide and specifications`}
                           className="py-2 px-3 rounded-xl font-mono text-[11px] lg:text-[12px] font-medium uppercase tracking-wider transition-colors duration-200 bg-white/5 hover:bg-white/10 text-[#FF8A3D] hover:text-white border border-[#FF8A3D]/30 inline-flex items-center gap-1"
                         >
                           <span>Guide</span>
@@ -537,6 +538,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
                             {service.slugRoute && (
                               <a
                                 href={service.slugRoute}
+                                aria-label={`Read ${service.title} service page`}
                                 onClick={(e) => {
                                   if (onNavigate) {
                                     e.preventDefault()
@@ -664,9 +666,9 @@ export default function Approach({ onOpenContact, onNavigate }) {
                     {st.num}
                   </span>
                   <div>
-                    <h5 className="font-mono text-[11px] sm:text-[12px] font-bold text-white tracking-wide">
+                    <h4 className="font-mono text-[11px] sm:text-[12px] font-bold text-white tracking-wide">
                       {st.title}
-                    </h5>
+                    </h4>
                     <p className="font-mono text-[10px] sm:text-[11px] text-white/60 mt-0.5 leading-snug">
                       {st.desc}
                     </p>

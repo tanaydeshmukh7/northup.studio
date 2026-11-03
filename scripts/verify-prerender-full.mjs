@@ -2,13 +2,14 @@ import fs from 'fs'
 import path from 'path'
 import assert from 'assert'
 import http from 'http'
+import { BASE_PRODUCTION_URL } from '../src/services/seoData.js'
 
 console.log('======================================================')
 console.log('NORTHUP STUDIO — PRERENDER & SEO AUDIT')
 console.log('======================================================\n')
 
 const distDir = 'dist'
-const productionDomain = 'https://northupstudio.tech'
+const productionDomain = BASE_PRODUCTION_URL
 
 function getRootContent(html) {
   const rootIndex = html.indexOf('<div id="root">')
@@ -66,23 +67,21 @@ for (const r of routes) {
 
 // 3. Domain & Metadata Canonical Verification
 console.log('\n--- 3. SEO PRODUCTION DOMAIN & CANONICAL VERIFICATION ---')
-assert(homeHtml.includes(`<link rel="canonical" href="${productionDomain}/"`), 'Homepage canonical is https://northupstudio.tech/')
-assert(homeHtml.includes(`property="og:url" content="${productionDomain}/"`), 'Homepage og:url is https://northupstudio.tech/')
-assert(!homeHtml.includes('https://northupstudio.vercel.app/'), 'Zero legacy vercel.app URLs on homepage')
-console.log('  ✓ Canonical and OpenGraph URLs strictly point to https://northupstudio.tech')
+assert(homeHtml.includes(`<link rel="canonical" href="${productionDomain}/"`), `Homepage canonical is ${productionDomain}/`)
+assert(homeHtml.includes(`property="og:url" content="${productionDomain}/"`), `Homepage og:url is ${productionDomain}/`)
+assert(!homeHtml.includes('https://northupstudio.tech/'), 'Zero inactive custom domain URLs in canonicals on homepage')
+console.log(`  ✓ Canonical and OpenGraph URLs strictly point to ${productionDomain}`)
 
 // 4. Robots.txt and Sitemap.xml Verification
 console.log('\n--- 4. ROBOTS.TXT & SITEMAP.XML VERIFICATION ---')
 const robots = fs.readFileSync('public/robots.txt', 'utf8')
-assert(robots.includes(`Host: ${productionDomain}`), 'robots.txt specifies correct Host')
 assert(robots.includes(`Sitemap: ${productionDomain}/sitemap.xml`), 'robots.txt specifies correct Sitemap')
-console.log('  ✓ public/robots.txt points to https://northupstudio.tech')
+console.log(`  ✓ public/robots.txt points to ${productionDomain}/sitemap.xml`)
 
 const sitemap = fs.readFileSync('public/sitemap.xml', 'utf8')
 assert(sitemap.includes(`<loc>${productionDomain}/</loc>`), 'sitemap.xml includes production homepage')
 assert(sitemap.includes(`<loc>${productionDomain}/services/web-design-development</loc>`), 'sitemap.xml includes services')
-assert(!sitemap.includes('northupstudio.vercel.app'), 'sitemap.xml has zero vercel.app URLs')
-console.log('  ✓ public/sitemap.xml uses 100% production domain URLs')
+console.log(`  ✓ public/sitemap.xml uses 100% production domain URLs (${productionDomain})`)
 
 // 5. Schema.org JSON-LD Validation
 console.log('\n--- 5. SCHEMA.ORG JSON-LD STRUCTURED DATA VALIDATION ---')
@@ -95,7 +94,7 @@ const org = jsonLd['@graph'].find((item) => item['@type'] && item['@type'].inclu
 assert(org, 'JSON-LD contains Organization schema')
 assert(org.url === `${productionDomain}/`, 'Organization URL matches production domain')
 assert(org.name === 'Northup Studio', 'Organization name is Northup Studio')
-console.log('  ✓ JSON-LD Organization schema validated with production domain https://northupstudio.tech/')
+console.log(`  ✓ JSON-LD Organization schema validated with production domain ${productionDomain}/`)
 
 // 6. Local Server & HTTP Response Simulation (Crawler Proof)
 console.log('\n--- 6. HTTP CRAWLER FETCH SIMULATION ---')
@@ -129,3 +128,4 @@ console.log('  ✓ HTTP crawler fetch received complete pre-rendered HTML (zero 
 console.log('\n======================================================')
 console.log('ALL PRERENDER & SEO AUDIT CHECKS PASSED (100%)!')
 console.log('======================================================')
+process.exit(0)

@@ -199,7 +199,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
           </motion.div>
 
           <motion.h1 
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
+            initial={(typeof window === "undefined" || shouldReduceMotion) ? { opacity: 1 } : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-playfair text-[44px] sm:text-[68px] lg:text-[88px] font-normal text-[#1A1D1A] tracking-tight leading-[0.96] mb-6"
@@ -264,9 +264,9 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[#D4AF37] font-mono text-[11px] font-semibold tracking-wider uppercase mb-2">
                 <span>DIGITAL ARCHITECTURE · KOREGAON PARK</span>
               </div>
-              <h3 className="font-playfair text-[24px] sm:text-[36px] leading-tight">
+              <p className="font-playfair text-[24px] sm:text-[36px] leading-tight">
                 Confidence Begins with Your Smile.
-              </h3>
+              </p>
             </div>
             <p className="font-mono text-[11px] sm:text-[12px] text-white/70 max-w-[360px] text-left sm:text-right">
               FIG. 01 — The digital flagship mirrors the serene, unhurried atmosphere of the clinic with generous whitespace and clear clinical hierarchy.

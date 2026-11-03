@@ -75,9 +75,12 @@ export default function App({ initialRoute = '' } = {}) {
 
     // Smooth navigation for all in-page hash links (when on homepage)
     const handleAnchorClick = (e) => {
-      const anchor = e.target.closest('a[href^="#"]')
+      const anchor = e.target.closest('a[href^="#"], a[href^="/#"]')
       if (!anchor) return
-      const href = anchor.getAttribute('href')
+      let href = anchor.getAttribute('href')
+      if (href && href.startsWith("/#")) {
+        href = href.substring(1)
+      }
       if (href === '#audit') {
         e.preventDefault()
         setAuditModalOpen(true)

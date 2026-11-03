@@ -97,9 +97,9 @@ export default function ArulisResponsiveMarquee() {
           <div className="font-mono text-[10px] tracking-widest text-[#D4AF37] uppercase mb-0.5">
             {screen.subtitle}
           </div>
-          <h4 className="font-playfair text-[18px] sm:text-[22px] font-normal leading-tight">
+          <h3 className="font-playfair text-[18px] sm:text-[22px] font-normal leading-tight">
             {screen.title}
-          </h4>
+          </h3>
           <p className="font-montserrat text-[11px] sm:text-[12px] text-white/70 line-clamp-2 mt-1 hidden sm:block">
             {screen.caption}
           </p>

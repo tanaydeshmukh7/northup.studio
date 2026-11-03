@@ -271,7 +271,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
 
           {/* Project Title */}
           <motion.h1 
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
+            initial={(typeof window === "undefined" || shouldReduceMotion) ? { opacity: 1 } : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-playfair text-[44px] sm:text-[68px] lg:text-[88px] font-normal text-[#252321] tracking-tight leading-[0.96] mb-5"

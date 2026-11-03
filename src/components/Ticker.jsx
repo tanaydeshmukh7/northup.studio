@@ -243,11 +243,11 @@ export default function Ticker({ onOpenContact, onNavigate }) {
 
         {/* Section Title & Supporting Narrative */}
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 sm:gap-6">
-          <h3 className="font-mono text-[26px] xs:text-[30px] sm:text-[36px] lg:text-[42px] font-bold text-[#0B0908] tracking-tight leading-none">
+          <div className="font-mono text-[26px] xs:text-[30px] sm:text-[36px] lg:text-[42px] font-bold text-[#0B0908] tracking-tight leading-none">
             <span className="text-[#FF4D0A]">{'{'}</span>
             <span>Moving forward</span>
             <span className="text-[#FF4D0A]">{'}'}</span>
-          </h3>
+          </div>
           <p className="font-mono text-[11px] sm:text-[13px] text-[#706863] max-w-[480px] leading-relaxed">
             Multi-disciplinary creative direction, web architecture, and brand systems engineered to scale ambitious businesses across India.
           </p>

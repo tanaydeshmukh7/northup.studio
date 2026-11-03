@@ -90,7 +90,7 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
         {/* Center: Desktop Nav Links (Keania One 22px) */}
         <div className="hidden md:flex items-center gap-8 lg:gap-14">
           <a 
-            href="#work" 
+            href="/#work" 
             onClick={(e) => handleLinkClick(e, '/#work')}
             data-cursor="hover"
             className="font-keania text-[18px] lg:text-[22px] text-white hover:text-[#ff7c00] tracking-wider transition-colors duration-200 uppercase"
@@ -98,7 +98,7 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
             WORK
           </a>
           <a 
-            href="#services" 
+            href="/#services" 
             onClick={(e) => handleLinkClick(e, '/#services')}
             data-cursor="hover"
             className="font-keania text-[18px] lg:text-[22px] text-white hover:text-[#ff7c00] tracking-wider transition-colors duration-200 uppercase"
@@ -106,7 +106,7 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
             SERVICES
           </a>
           <a 
-            href="#about" 
+            href="/#about" 
             onClick={(e) => handleLinkClick(e, '/#about')}
             data-cursor="hover"
             className="font-keania text-[18px] lg:text-[22px] text-white hover:text-[#ff7c00] tracking-wider transition-colors duration-200 uppercase"
@@ -171,21 +171,21 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
             className="pointer-events-auto sm:hidden absolute top-[calc(100%+8px)] left-3 right-3 bg-[#1c1818]/95 backdrop-blur-2xl border border-white/15 rounded-2xl p-6 shadow-2xl flex flex-col gap-4 z-50"
           >
             <a 
-              href="#work" 
+              href="/#work" 
               onClick={(e) => { setMobileMenuOpen(false); handleLinkClick(e, '/#work'); }}
               className="font-keania text-[20px] text-white hover:text-[#ff7c00] tracking-wider py-1"
             >
               WORK
             </a>
             <a 
-              href="#services" 
+              href="/#services" 
               onClick={(e) => { setMobileMenuOpen(false); handleLinkClick(e, '/#services'); }}
               className="font-keania text-[20px] text-white hover:text-[#ff7c00] tracking-wider py-1"
             >
               SERVICES
             </a>
             <a 
-              href="#about" 
+              href="/#about" 
               onClick={(e) => { setMobileMenuOpen(false); handleLinkClick(e, '/#about'); }}
               className="font-keania text-[20px] text-white hover:text-[#ff7c00] tracking-wider py-1"
             >

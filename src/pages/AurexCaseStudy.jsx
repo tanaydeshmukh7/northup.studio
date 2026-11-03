@@ -254,7 +254,7 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
 
             {/* Giant Brutalist Project Name */}
             <motion.h1 
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 30 }}
+              initial={(typeof window === "undefined" || shouldReduceMotion) ? { opacity: 1 } : { opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="font-anton text-[70px] sm:text-[120px] md:text-[160px] lg:text-[210px] xl:text-[250px] font-normal text-[#F2F2EC] tracking-[-0.04em] leading-[0.82] uppercase mb-4"

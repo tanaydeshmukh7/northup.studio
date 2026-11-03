@@ -213,7 +213,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
           </motion.div>
 
           <motion.h1 
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
+            initial={(typeof window === "undefined" || shouldReduceMotion) ? { opacity: 1 } : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-playfair text-[44px] sm:text-[68px] lg:text-[88px] font-normal text-[#1E1B18] tracking-tight leading-[0.96] mb-5"
@@ -467,9 +467,9 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
                 <span>ATELIER ESTATES / NORTHUP STUDIO PRODUCTION</span>
               </div>
-              <h3 className="font-playfair text-[20px] sm:text-[24px] leading-tight text-white">
+              <p className="font-playfair text-[20px] sm:text-[24px] leading-tight text-white font-medium">
                 Find a place that feels like yours.
-              </h3>
+              </p>
             </div>
 
             {/* Quick Action Button to open in new tab */}
@@ -521,9 +521,9 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
                 {/* Drawer Top Bar */}
                 <div className="flex items-center justify-between pb-6 border-b border-black/10">
                   <div>
-                    <h3 className="font-playfair text-[20px] font-normal text-[#1E1B18]">
+                    <div className="font-playfair text-[20px] font-normal text-[#1E1B18]">
                       Atelier Estates
-                    </h3>
+                    </div>
                     <div className="font-mono text-[10px] text-[#718096] uppercase tracking-widest">
                       NORTHUP STUDIO
                     </div>
@@ -1180,21 +1180,21 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
                 
                 {/* London */}
                 <div className="p-5 rounded-2xl bg-white/5 border border-white/10">
-                  <h4 className="font-playfair text-[20px] text-white mb-1">London</h4>
+                  <h3 className="font-playfair text-[20px] text-white mb-1">London</h3>
                   <p className="font-mono text-[11px] text-white/70">14 Berkeley Square, Mayfair</p>
                   <p className="font-mono text-[10px] text-[#D8CDBC] mt-2">Mon – Fri: 09:00 – 18:00 GMT</p>
                 </div>
 
                 {/* Zurich */}
                 <div className="p-5 rounded-2xl bg-white/5 border border-white/10">
-                  <h4 className="font-playfair text-[20px] text-white mb-1">Zurich</h4>
+                  <h3 className="font-playfair text-[20px] text-white mb-1">Zurich</h3>
                   <p className="font-mono text-[11px] text-white/70">Bahnhofstrasse 28, Enge</p>
                   <p className="font-mono text-[10px] text-[#D8CDBC] mt-2">By Private Appointment</p>
                 </div>
 
                 {/* New York */}
                 <div className="p-5 rounded-2xl bg-white/5 border border-white/10">
-                  <h4 className="font-playfair text-[20px] text-white mb-1">New York</h4>
+                  <h3 className="font-playfair text-[20px] text-white mb-1">New York</h3>
                   <p className="font-mono text-[11px] text-white/70">520 West 28th St, Chelsea</p>
                   <p className="font-mono text-[10px] text-[#D8CDBC] mt-2">By Private Appointment</p>
                 </div>
