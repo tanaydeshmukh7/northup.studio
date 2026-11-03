@@ -12,11 +12,19 @@ export const CONTACT_SERVICES = [
 ]
 
 export const CONTACT_BUDGETS = [
+  '< ₹25,000',
+  '₹25,000 – ₹50,000',
+  '₹50,000 – ₹1,00,000',
+  '₹1,00,000 – ₹2,50,000',
+  '₹2,50,000+',
+  'Flexible / Undisclosed',
+]
+
+export const LEGACY_USD_BUDGETS = [
   '< $5,000',
   '$5,000 – $10,000',
   '$10,000 – $25,000',
   '$25,000+',
-  'Flexible / Undisclosed',
 ]
 
 export const CONTACT_TIMELINES = [
@@ -64,8 +72,8 @@ export function validateContactForm(data) {
     errors.service = 'Please select a service.'
   }
 
-  // Budget — optional
-  if (data.budget && !CONTACT_BUDGETS.includes(data.budget)) {
+  // Budget — optional (accepts INR tiers and legacy USD tiers for backward compatibility)
+  if (data.budget && !CONTACT_BUDGETS.includes(data.budget) && !LEGACY_USD_BUDGETS.includes(data.budget)) {
     errors.budget = 'Please select a valid budget range.'
   }
 

@@ -77,6 +77,7 @@ import {
   convertAuditToLead,
 } from '../../services/adminService'
 import { STARTER_TEMPLATES, interpolateTemplate } from '../../services/templateData'
+import { formatCurrency } from '../../utils/currency'
 import ErrorBoundary from './ErrorBoundary'
 
 // Pipeline stages with Northup Studio Orange & Charcoal color tokens
@@ -243,11 +244,11 @@ export default function AdminDashboard({
     { name: 'Production QA, SEO Pre-rendering & Deployment', timeline: 'Week 5' },
   ])
   const [proposalLineItems, setProposalLineItems] = useState([
-    { description: 'Design Direction & UX Prototyping', amount: 3500 },
-    { description: 'Custom Full-Stack Engineering & WebGL', amount: 6500 },
-    { description: 'Technical SEO & Performance Optimization', amount: 1500 },
+    { description: 'Design Direction & UX Prototyping', amount: 75000 },
+    { description: 'Custom Full-Stack Engineering & WebGL', amount: 150000 },
+    { description: 'Technical SEO & Performance Optimization', amount: 35000 },
   ])
-  const [proposalCurrency, setProposalCurrency] = useState('USD')
+  const [proposalCurrency, setProposalCurrency] = useState('INR')
   const [proposalTerms, setProposalTerms] = useState('50% upon commencement, 50% upon production deployment.')
   const [isCreatingProposal, setIsCreatingProposal] = useState(false)
   const [selectedProposalToView, setSelectedProposalToView] = useState(null)
@@ -2362,7 +2363,7 @@ export default function AdminDashboard({
                         <div className="p-3 rounded-xl bg-[#101010] border border-[#303030] space-y-1 my-3 text-[11px]">
                           <div className="flex justify-between">
                             <span className="text-[#A6A09A]">Investment Total:</span>
-                            <span className="text-[#FF8A3D] font-bold">${prop.total_amount || 0} {prop.currency}</span>
+                            <span className="text-[#FF8A3D] font-bold">{formatCurrency(prop.total_amount || 0, prop.currency || 'INR')}</span>
                           </div>
                           <div className="flex justify-between">
                             <span className="text-[#A6A09A]">Valid Until:</span>
@@ -3643,6 +3644,20 @@ export default function AdminDashboard({
                   />
                 </div>
 
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[10px] text-[#A6A09A] mb-1">Proposal Currency:</label>
+                    <select
+                      value={proposalCurrency}
+                      onChange={(e) => setProposalCurrency(e.target.value)}
+                      className="w-full bg-[#1D1D1D] border border-[#303030] text-[#FF8A3D] font-bold p-2 rounded-lg text-xs cursor-pointer focus:outline-none focus:border-[#FF4D0A]"
+                    >
+                      <option value="INR">INR (₹) — Indian Rupee (Default)</option>
+                      <option value="USD">USD ($) — International Client</option>
+                    </select>
+                  </div>
+                </div>
+
                 {/* Line Items */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
@@ -3651,7 +3666,7 @@ export default function AdminDashboard({
                     </span>
                     <button
                       type="button"
-                      onClick={() => setProposalLineItems([...proposalLineItems, { description: 'Additional Scope', amount: 1000 }])}
+                      onClick={() => setProposalLineItems([...proposalLineItems, { description: 'Additional Scope', amount: 25000 }])}
                       className="text-[#FF8A3D] hover:underline text-[10px]"
                     >
                       + Add Item
@@ -3693,7 +3708,7 @@ export default function AdminDashboard({
                   <div className="p-3 rounded-xl bg-[#101010] border border-[#303030] flex justify-between font-bold text-xs">
                     <span>Total Investment:</span>
                     <span className="text-[#FF8A3D]">
-                      ${proposalLineItems.reduce((acc, i) => acc + (Number(i.amount) || 0), 0)} {proposalCurrency}
+                      {formatCurrency(proposalLineItems.reduce((acc, i) => acc + (Number(i.amount) || 0), 0), proposalCurrency)}
                     </span>
                   </div>
                 </div>
@@ -3885,7 +3900,7 @@ export default function AdminDashboard({
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[#A6A09A]">Investment Total:</span>
-                  <span className="text-[#FF8A3D] font-bold text-sm">${selectedProposalToView.total_amount} {selectedProposalToView.currency}</span>
+                  <span className="text-[#FF8A3D] font-bold text-sm">{formatCurrency(selectedProposalToView.total_amount || 0, selectedProposalToView.currency || 'INR')}</span>
                 </div>
               </div>
 

@@ -54,7 +54,7 @@ export default async function handler(req, res) {
         deliverables = [],
         milestones = [],
         line_items = [],
-        currency = 'USD',
+        currency = 'INR',
         subtotal = 0,
         tax_rate = 0,
         total_amount = 0,
