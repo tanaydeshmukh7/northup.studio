@@ -21,12 +21,13 @@ import WebDesignService from './pages/WebDesignService'
 import BrandIdentityService from './pages/BrandIdentityService'
 import AdminView from './components/admin/AdminView'
 
-export default function App() {
+export default function App({ initialRoute = '' } = {}) {
   const [contactModalOpen, setContactModalOpen] = useState(false)
   const [auditModalOpen, setAuditModalOpen] = useState(false)
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false)
   const [contactSubject, setContactSubject] = useState('Project Inquiry')
   const [currentRoute, setCurrentRoute] = useState(() => {
+    if (initialRoute) return initialRoute
     if (typeof window !== 'undefined') {
       // Check for path or hash-based routing fallback
       const path = window.location.pathname.replace(/\/$/, '') || '/'

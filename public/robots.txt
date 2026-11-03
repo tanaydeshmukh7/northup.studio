@@ -1,4 +1,4 @@
-# https://northupstudio.vercel.app/robots.txt
+# https://northupstudio.tech/robots.txt
 User-agent: *
 Allow: /
 Allow: /assets/
@@ -8,5 +8,5 @@ Disallow: /admin/
 Disallow: /api/
 
 # Host & Sitemaps
-Host: https://northupstudio.vercel.app
-Sitemap: https://northupstudio.vercel.app/sitemap.xml
+Host: https://northupstudio.tech
+Sitemap: https://northupstudio.tech/sitemap.xml

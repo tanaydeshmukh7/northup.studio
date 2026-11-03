@@ -6,8 +6,8 @@
 export const DEFAULT_VARIABLES = {
   agency_name: 'NORTHUP STUDIO',
   sender_name: 'Northup Studio Design Team',
-  proposal_url: 'https://northupstudio.vercel.app/#work',
-  invoice_url: 'https://northupstudio.vercel.app/',
+  proposal_url: 'https://northupstudio.tech/#work',
+  invoice_url: 'https://northupstudio.tech/',
   meeting_link: 'https://meet.google.com/new',
   next_step: 'Schedule a 20-minute discovery consultation',
 }
@@ -41,7 +41,7 @@ Warm regards,
 
 I'm personally reaching out from {{agency_name}} following your enquiry for {{service_name}}.
 
-We're excited by your vision and would love to learn more about your brand milestones and timeline. You can explore some of our recent architectural monographs and digital experiences here: https://northupstudio.vercel.app/#work
+We're excited by your vision and would love to learn more about your brand milestones and timeline. You can explore some of our recent architectural monographs and digital experiences here: https://northupstudio.tech/#work
 
 Looking forward to our conversation.
 

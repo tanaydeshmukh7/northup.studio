@@ -3,7 +3,7 @@
  * Single Source of Truth for Canonical URLs, Titles, Descriptions, and Structured Data
  */
 
-export const BASE_PRODUCTION_URL = 'https://northupstudio.vercel.app'
+export const BASE_PRODUCTION_URL = 'https://northupstudio.tech'
 
 export const SEO_PAGES = {
   '/': {
