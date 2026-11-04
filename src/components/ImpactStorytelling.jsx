@@ -9,7 +9,6 @@ if (typeof window !== 'undefined') {
 export default function ImpactStorytelling() {
   const containerRef = useRef(null)
   const pinRef = useRef(null)
-  const progressLineRef = useRef(null)
   const [activeStage, setActiveStage] = useState(1)
 
   const stageMeta = [
@@ -76,10 +75,6 @@ export default function ImpactStorytelling() {
             } else {
               setActiveStage(4)
             }
-
-            if (progressLineRef.current) {
-              gsap.set(progressLineRef.current, { scaleX: Math.max(0.04, p) })
-            }
           },
         },
       })
@@ -87,9 +82,7 @@ export default function ImpactStorytelling() {
       // =========================================================================
       // Transition 1 -> 2 (0.22 -> 0.34)
       // =========================================================================
-      // Stage 2 layer becomes visible and elevated
       tl.set(stage2Layer, { autoAlpha: 1, zIndex: 10 }, 0.22)
-      // Stage 1 words animate up and blur out
       tl.to(stage1Words, {
         opacity: 0,
         y: -22,
@@ -98,7 +91,6 @@ export default function ImpactStorytelling() {
         duration: 0.10,
         ease: 'power2.inOut',
       }, 0.22)
-      // Stage 2 words animate in smoothly
       tl.to(stage2Words, {
         opacity: 1,
         y: 0,
@@ -107,15 +99,12 @@ export default function ImpactStorytelling() {
         duration: 0.12,
         ease: 'power2.out',
       }, 0.24)
-      // Stage 1 layer completely hides to eliminate any background bleeding
       tl.set(stage1Layer, { autoAlpha: 0, zIndex: 1 }, 0.34)
 
       // =========================================================================
       // Transition 2 -> 3 (0.48 -> 0.60)
       // =========================================================================
-      // Stage 3 layer becomes visible and elevated
       tl.set(stage3Layer, { autoAlpha: 1, zIndex: 10 }, 0.48)
-      // Stage 2 words animate up and blur out
       tl.to(stage2Words, {
         opacity: 0,
         y: -22,
@@ -124,7 +113,6 @@ export default function ImpactStorytelling() {
         duration: 0.10,
         ease: 'power2.inOut',
       }, 0.48)
-      // Stage 3 words animate in smoothly
       tl.to(stage3Words, {
         opacity: 1,
         y: 0,
@@ -133,15 +121,12 @@ export default function ImpactStorytelling() {
         duration: 0.12,
         ease: 'power2.out',
       }, 0.50)
-      // Stage 2 layer completely hides
       tl.set(stage2Layer, { autoAlpha: 0, zIndex: 1 }, 0.60)
 
       // =========================================================================
       // Transition 3 -> 4 (0.74 -> 0.88)
       // =========================================================================
-      // Stage 4 layer becomes visible and elevated
       tl.set(stage4Layer, { autoAlpha: 1, zIndex: 10 }, 0.74)
-      // Stage 3 words animate up and blur out
       tl.to(stage3Words, {
         opacity: 0,
         y: -22,
@@ -150,7 +135,6 @@ export default function ImpactStorytelling() {
         duration: 0.10,
         ease: 'power2.inOut',
       }, 0.74)
-      // Stage 4 words enter with commanding authority
       tl.to(stage4Words, {
         opacity: 1,
         y: 0,
@@ -159,7 +143,6 @@ export default function ImpactStorytelling() {
         duration: 0.14,
         ease: 'power2.out',
       }, 0.76)
-      // Stage 3 layer completely hides
       tl.set(stage3Layer, { autoAlpha: 0, zIndex: 1 }, 0.88)
 
       // Stage 4 remains visible at 100% opacity through 1.00 until release
@@ -178,7 +161,7 @@ export default function ImpactStorytelling() {
         ref={pinRef}
         className="w-full min-h-[500px] sm:min-h-[560px] lg:min-h-[600px] flex flex-col justify-between py-6 sm:py-8"
       >
-        {/* 1. HEADER BAR: Balanced Minimalist Editorial Framing */}
+        {/* 1. HEADER BAR: Unchanged STUDIO MANIFESTO on left, CHAPTER counter on right */}
         <div className="flex items-center justify-between pb-4 sm:pb-5 border-b border-white/[0.08]">
           <div className="flex items-center gap-3">
             <span className="w-1.5 h-1.5 rounded-[1px] bg-[#FF641A] inline-block" />
@@ -202,81 +185,86 @@ export default function ImpactStorytelling() {
           </div>
         </div>
 
-        {/* 2. ACTIVE CHAPTER LABEL: Single dedicated instance with generous spacing */}
-        <div className="pt-6 sm:pt-10 pb-3 sm:pb-4 flex items-center gap-2.5 font-mono text-[11px] sm:text-[12px] font-semibold text-[#FF641A] tracking-[0.24em] uppercase">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#FF641A]" />
-          <span>{stageMeta[activeStage - 1].tag}</span>
-        </div>
-
-        {/* 3. MAIN HEADLINE CANVAS: Central visual area, controlled max-w, isolated layers */}
-        <div className="relative w-full flex-1 max-w-[1020px] min-h-[260px] sm:min-h-[300px] lg:min-h-[320px] flex items-center overflow-hidden">
+        {/* 2. CENTRAL EDITORIAL COMPOSITION (Centered Horizontally & Vertically) */}
+        <div className="flex-1 flex flex-col items-center justify-center text-center my-auto py-8 sm:py-12">
           
-          {/* Chapter 01: Ideas are everywhere. */}
-          <div className="stage-layer-1 absolute inset-0 flex flex-col justify-center">
-            <h2 className="font-anton text-[clamp(2.5rem,6.0vw,4.8rem)] leading-[0.94] uppercase tracking-tight text-[#F3F0EB]">
-              <span className="block mb-1 sm:mb-2">
-                <span className="stage-1-word inline-block mr-[0.24em]">Ideas</span>
-                <span className="stage-1-word inline-block">are</span>
-              </span>
-              <span className="block">
-                <span className="stage-1-word inline-block text-[#FF641A]">everywhere.</span>
-              </span>
-            </h2>
+          {/* Centered Active Chapter Label & Accent Indicator */}
+          <div className="flex flex-col items-center gap-2 mb-6 sm:mb-8 font-mono text-[11px] sm:text-[12px] font-semibold text-[#FF641A] tracking-[0.24em] uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF641A]" />
+            <span>{stageMeta[activeStage - 1].tag}</span>
           </div>
 
-          {/* Chapter 02: But impact? That's rare. */}
-          <div className="stage-layer-2 absolute inset-0 flex flex-col justify-center">
-            <h2 className="font-anton text-[clamp(2.5rem,6.0vw,4.8rem)] leading-[0.94] uppercase tracking-tight text-[#F3F0EB]">
-              <span className="block mb-1 sm:mb-2">
-                <span className="stage-2-word inline-block mr-[0.24em]">But</span>
-                <span className="stage-2-word inline-block text-[#FF641A]">impact?</span>
-              </span>
-              <span className="block">
-                <span className="stage-2-word inline-block mr-[0.24em]">That's</span>
-                <span className="stage-2-word inline-block">rare.</span>
-              </span>
-            </h2>
-          </div>
+          {/* Centered Main Headline Area (Controlled max-width, intentional line breaks) */}
+          <div className="relative w-full max-w-[960px] min-h-[220px] sm:min-h-[260px] lg:min-h-[280px] flex items-center justify-center overflow-hidden">
+            
+            {/* Chapter 01: Ideas are everywhere. */}
+            <div className="stage-layer-1 absolute inset-0 flex flex-col items-center justify-center text-center">
+              <h2 className="font-anton text-[clamp(2.4rem,5.6vw,4.6rem)] leading-[0.96] uppercase tracking-tight text-[#F3F0EB]">
+                <span className="block mb-1 sm:mb-2">
+                  <span className="stage-1-word inline-block mr-[0.24em]">Ideas</span>
+                  <span className="stage-1-word inline-block">are</span>
+                </span>
+                <span className="block">
+                  <span className="stage-1-word inline-block text-[#FF641A]">everywhere.</span>
+                </span>
+              </h2>
+            </div>
 
-          {/* Chapter 03: We turn ideas into experiences. Experiences into growth. */}
-          <div className="stage-layer-3 absolute inset-0 flex flex-col justify-center">
-            <h2 className="font-anton text-[clamp(2.2rem,5.2vw,4.4rem)] leading-[0.96] uppercase tracking-tight text-[#F3F0EB]">
-              <span className="block mb-2 sm:mb-3">
-                <span className="stage-3-word inline-block mr-[0.22em]">We</span>
-                <span className="stage-3-word inline-block mr-[0.22em]">turn</span>
-                <span className="stage-3-word inline-block mr-[0.22em]">ideas</span>
-                <span className="stage-3-word inline-block mr-[0.22em]">into</span>
-                <span className="stage-3-word inline-block text-[#FF641A]">experiences.</span>
-              </span>
-              <span className="block">
-                <span className="stage-3-word inline-block mr-[0.22em]">Experiences</span>
-                <span className="stage-3-word inline-block mr-[0.22em]">into</span>
-                <span className="stage-3-word inline-block text-[#FF641A]">growth.</span>
-              </span>
-            </h2>
-          </div>
+            {/* Chapter 02: But impact? That's rare. */}
+            <div className="stage-layer-2 absolute inset-0 flex flex-col items-center justify-center text-center">
+              <h2 className="font-anton text-[clamp(2.4rem,5.6vw,4.6rem)] leading-[0.96] uppercase tracking-tight text-[#F3F0EB]">
+                <span className="block mb-1 sm:mb-2">
+                  <span className="stage-2-word inline-block mr-[0.24em]">But</span>
+                  <span className="stage-2-word inline-block text-[#FF641A]">impact?</span>
+                </span>
+                <span className="block">
+                  <span className="stage-2-word inline-block mr-[0.24em]">That's</span>
+                  <span className="stage-2-word inline-block">rare.</span>
+                </span>
+              </h2>
+            </div>
 
-          {/* Chapter 04: And growth into something that lasts. (Climax) */}
-          <div className="stage-layer-4 absolute inset-0 flex flex-col justify-center">
-            <h2 className="font-anton text-[clamp(2.7rem,6.6vw,5.4rem)] leading-[0.92] uppercase tracking-tight text-[#F3F0EB]">
-              <span className="block mb-1 sm:mb-2">
-                <span className="stage-4-word inline-block mr-[0.22em]">And</span>
-                <span className="stage-4-word inline-block mr-[0.22em]">growth</span>
-                <span className="stage-4-word inline-block mr-[0.22em]">into</span>
-                <span className="stage-4-word inline-block mr-[0.22em]">something</span>
-              </span>
-              <span className="block">
-                <span className="stage-4-word inline-block mr-[0.22em] text-[#FF641A]">that</span>
-                <span className="stage-4-word inline-block text-[#FF641A]">lasts.</span>
-              </span>
-            </h2>
+            {/* Chapter 03: We turn ideas into experiences. Experiences into growth. */}
+            <div className="stage-layer-3 absolute inset-0 flex flex-col items-center justify-center text-center">
+              <h2 className="font-anton text-[clamp(2.1rem,4.8vw,4.2rem)] leading-[0.98] uppercase tracking-tight text-[#F3F0EB]">
+                <span className="block mb-2 sm:mb-3">
+                  <span className="stage-3-word inline-block mr-[0.22em]">We</span>
+                  <span className="stage-3-word inline-block mr-[0.22em]">turn</span>
+                  <span className="stage-3-word inline-block mr-[0.22em]">ideas</span>
+                  <span className="stage-3-word inline-block mr-[0.22em]">into</span>
+                  <span className="stage-3-word inline-block text-[#FF641A]">experiences.</span>
+                </span>
+                <span className="block">
+                  <span className="stage-3-word inline-block mr-[0.22em]">Experiences</span>
+                  <span className="stage-3-word inline-block mr-[0.22em]">into</span>
+                  <span className="stage-3-word inline-block text-[#FF641A]">growth.</span>
+                </span>
+              </h2>
+            </div>
+
+            {/* Chapter 04: And growth into something that lasts. (Climax) */}
+            <div className="stage-layer-4 absolute inset-0 flex flex-col items-center justify-center text-center">
+              <h2 className="font-anton text-[clamp(2.6rem,6.2vw,5.2rem)] leading-[0.94] uppercase tracking-tight text-[#F3F0EB]">
+                <span className="block mb-1 sm:mb-2">
+                  <span className="stage-4-word inline-block mr-[0.22em]">And</span>
+                  <span className="stage-4-word inline-block mr-[0.22em]">growth</span>
+                  <span className="stage-4-word inline-block mr-[0.22em]">into</span>
+                  <span className="stage-4-word inline-block mr-[0.22em]">something</span>
+                </span>
+                <span className="block">
+                  <span className="stage-4-word inline-block mr-[0.22em] text-[#FF641A]">that</span>
+                  <span className="stage-4-word inline-block text-[#FF641A]">lasts.</span>
+                </span>
+              </h2>
+            </div>
+
           </div>
 
         </div>
 
-        {/* 4. FOOTER PROGRESS STRIP */}
+        {/* 3. CLEAN BOTTOM NAVIGATION STRIP (No progress bar underneath) */}
         <div className="pt-4 sm:pt-5 border-t border-white/[0.08]">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px]">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px]">
             {/* Scroll hint */}
             <div className="flex items-center gap-2.5 text-[#8E8982]">
               <span className="w-1 h-3 bg-[#FF641A]/80 animate-pulse" />
@@ -309,18 +297,9 @@ export default function ImpactStorytelling() {
             </div>
 
             {/* Stage title label */}
-            <div className="hidden md:inline-block font-mono text-[11px] text-[#FF641A] uppercase tracking-wider">
+            <div className="hidden sm:inline-block font-mono text-[11px] text-[#FF641A] uppercase tracking-wider">
               {stageMeta[activeStage - 1].tag}
             </div>
-          </div>
-
-          {/* Continuous thin orange progression line */}
-          <div className="relative w-full h-[1.5px] bg-white/[0.06] mt-3 rounded-full overflow-hidden">
-            <div
-              ref={progressLineRef}
-              style={{ transformOrigin: 'left', transform: 'scaleX(0.04)' }}
-              className="h-full w-full bg-gradient-to-r from-[#FF641A] via-[#FF8738] to-[#FF641A]"
-            />
           </div>
         </div>
 
