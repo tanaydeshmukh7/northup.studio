@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { 
   ArrowUpRight, 
-  CheckCircle2, 
   Fingerprint, 
   PenTool, 
   Code2, 
@@ -15,7 +14,7 @@ import ServiceModal from './ServiceModal'
 export default function Approach({ onOpenContact, onNavigate }) {
   const shouldReduceMotion = useReducedMotion()
 
-  // Service Detail Modal state
+  // Service Detail Modal state (preserved for backward compatibility)
   const [detailModalService, setDetailModalService] = useState(null)
 
   const servicesList = [
@@ -23,117 +22,49 @@ export default function Approach({ onOpenContact, onNavigate }) {
       id: "branding",
       index: "01",
       title: "Branding",
-      group: "BRAND & DESIGN",
-      tag: "IDENTITY & DIRECTION",
       icon: Fingerprint,
-      iconMotion: "group-hover:scale-110",
+      iconMotion: "group-hover:scale-105",
       desc: "We build distinctive brand identities that give businesses a recognisable voice, personality and direction.",
-      fullDesc: "We craft cohesive, high-impact brand identities that cut through market noise. From foundational brand strategy and narrative to bespoke typography, iconography, color systems, and comprehensive brand guidelines, we ensure every touchpoint feels distinct and unforgettable.",
-      deliverables: [
-        "Visual Identity Systems",
-        "Logo Suite & Iconography",
-        "Brand Guidelines & Rules",
-        "Typography & Color Systems"
-      ],
-      timeline: "2-3 Weeks",
-      slugRoute: "/services/brand-identity-design",
-      outcomes: "Enduring visual authority, unified brand language across digital and print touchpoints."
     },
     {
       id: "design",
       index: "02",
       title: "Design",
-      group: "BRAND & DESIGN",
-      tag: "CREATIVE & VISUAL",
       icon: PenTool,
-      iconMotion: "group-hover:-rotate-12 group-hover:scale-110",
+      iconMotion: "group-hover:-rotate-6 group-hover:scale-105",
       desc: "From digital visuals to creative campaigns, we turn ideas into thoughtful visual experiences.",
-      fullDesc: "Visually arresting digital and print collaterals that bridge contemporary design with refined studio craft. From promotional campaign visuals and editorial layouts to social asset suites and merchandise design.",
-      deliverables: [
-        "Creative Campaign Visuals",
-        "Editorial & Poster Design",
-        "Social Asset Systems",
-        "Marketing Collateral"
-      ],
-      timeline: "1-2 Weeks",
-      outcomes: "Scroll-stopping visual assets, gallery-grade artwork, and production-ready design systems."
     },
     {
       id: "web-development",
       index: "03",
       title: "Web Development",
-      group: "WEB & DIGITAL",
-      tag: "PLATFORMS & SITES",
       icon: Code2,
-      iconMotion: "group-hover:scale-110 group-hover:text-[#FF8738]",
+      iconMotion: "group-hover:scale-105 group-hover:text-[#FF8738]",
       desc: "We design and develop high-performance websites and digital experiences that turn visitors into customers.",
-      fullDesc: "Modern digital flagships engineered with React, Next.js, and Three.js. We blend cutting-edge creative interaction, smooth kinetic motion, and responsive performance with robust headless architecture to create unforgettable digital destinations.",
-      deliverables: [
-        "Custom React & Next.js Sites",
-        "Motion & Interactive Design",
-        "Headless Architecture & CMS",
-        "Speed & Core Web Vitals SEO"
-      ],
-      timeline: "3-5 Weeks",
-      slugRoute: "/services/web-design-development",
-      outcomes: "Lightning-fast performance, award-winning aesthetics, and seamless user conversion flows."
     },
     {
       id: "digital-marketing",
       index: "04",
       title: "Digital Marketing",
-      group: "WEB & DIGITAL",
-      tag: "GROWTH & REACH",
       icon: Target,
-      iconMotion: "group-hover:rotate-45 group-hover:scale-110",
+      iconMotion: "group-hover:rotate-12 group-hover:scale-105",
       desc: "We help brands reach the right audience through strategic digital campaigns and meaningful online presence.",
-      fullDesc: "Data-informed digital campaigns that connect ambitious brands with their highest-value audience. We combine search engine visibility, paid media strategy, funnel conversion optimization, and brand narrative to drive compounding growth.",
-      deliverables: [
-        "Targeted Campaign Strategy",
-        "Search Engine Optimization",
-        "Conversion Funnel Tuning",
-        "Analytics & Attribution"
-      ],
-      timeline: "Ongoing / Sprints",
-      outcomes: "Predictable customer acquisition, improved ROAS, and authoritative search visibility."
     },
     {
       id: "content-creation",
       index: "05",
       title: "Content Creation",
-      group: "BRAND & DESIGN",
-      tag: "STORY & MEDIA",
       icon: Layers,
-      iconMotion: "group-hover:-translate-y-1 group-hover:scale-110",
+      iconMotion: "group-hover:-translate-y-1 group-hover:scale-105",
       desc: "We create purposeful content that captures attention, communicates your story and builds audience connection.",
-      fullDesc: "Strategic content assets crafted to articulate brand positioning and drive genuine engagement. From narrative editorial copy and brand messaging to dynamic social video collaterals and multi-platform media assets.",
-      deliverables: [
-        "Brand Messaging & Copy",
-        "Editorial & Social Media Assets",
-        "Product Storytelling Content",
-        "Campaign Content Toolkits"
-      ],
-      timeline: "1-3 Weeks",
-      outcomes: "Cohesive brand storytelling, deeper audience loyalty, and multi-channel asset readiness."
     },
     {
       id: "ai-automation",
       index: "06",
       title: "AI & Automation",
-      group: "WEB & DIGITAL",
-      tag: "SYSTEMS & AGENTS",
       icon: Cpu,
-      iconMotion: "group-hover:scale-110 group-hover:rotate-6",
+      iconMotion: "group-hover:scale-105 group-hover:rotate-6",
       desc: "We build intelligent AI-powered systems that automate repetitive work, streamline operations and help businesses work smarter.",
-      fullDesc: "Bespoke automation workflows and generative AI integrations that eliminate operational friction. We connect your digital ecosystem, build intelligent internal tooling, and automate client interactions with precision.",
-      deliverables: [
-        "Custom Workflow Automations",
-        "Intelligent AI Agents & Tools",
-        "API & Webhook Integrations",
-        "Operational Dashboards"
-      ],
-      timeline: "2-4 Weeks",
-      outcomes: "Eliminated operational bottlenecks, 10x faster response cycles, and scalable automated infrastructure."
     }
   ]
 
@@ -189,7 +120,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
   ]
 
   return (
-    <section id="services" className="relative py-8 sm:py-12 px-2 sm:px-4 lg:px-6 max-w-[1400px] mx-auto scroll-mt-24 select-none">
+    <section id="services" className="relative py-8 sm:py-16 px-2 sm:px-4 lg:px-6 max-w-[1400px] mx-auto scroll-mt-28 select-none">
       
       {/* 
         ========================================================================
@@ -197,7 +128,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
         Contains Services & Capabilities, IDEAS INTO IMPACT, Process Cards, Team & Toolkit
         ========================================================================
       */}
-      <div className="relative rounded-[26px] sm:rounded-[32px] overflow-hidden bg-[#0A0706] border border-white/10 shadow-[0_24px_65px_rgba(0,0,0,0.85)] text-white px-4 sm:px-8 lg:px-14 py-8 sm:py-12 lg:py-16">
+      <div className="relative rounded-[26px] sm:rounded-[32px] overflow-hidden bg-[#0A0706] border border-white/10 shadow-[0_24px_65px_rgba(0,0,0,0.85)] text-white px-5 sm:px-10 lg:px-16 py-10 sm:py-16 lg:py-20">
         
         {/* Background Atmosphere Layer: Deep charcoal base, warm gradients & soft orange ambient light */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -205,7 +136,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
             src="/assets/bg.png" 
             alt="" 
             aria-hidden="true"
-            className="w-full h-full object-cover object-center select-none opacity-40 mix-blend-screen"
+            className="w-full h-full object-cover object-center select-none opacity-35 mix-blend-screen"
             loading="lazy"
             decoding="async"
           />
@@ -234,15 +165,15 @@ export default function Approach({ onOpenContact, onNavigate }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="relative z-10 max-w-[1100px] mb-8 sm:mb-12"
+          className="relative z-10 max-w-[900px] mb-10 sm:mb-14"
         >
-          <div className="inline-block font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-bold tracking-widest uppercase mb-3 px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/20">
+          <div className="inline-block font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-bold tracking-widest uppercase mb-3.5 px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/20">
             SERVICES &amp; EXPERTISE
           </div>
-          <h2 className="font-sans font-bold text-[32px] sm:text-[44px] lg:text-[54px] text-white tracking-tight leading-tight mb-3">
+          <h2 className="font-sans font-bold text-[34px] sm:text-[46px] lg:text-[56px] text-white tracking-tight leading-[1.08] mb-4">
             Six disciplines. One direction.
           </h2>
-          <p className="font-mono text-white/80 text-[13px] sm:text-[15px] lg:text-[16px] max-w-[780px] leading-relaxed">
+          <p className="font-mono text-white/75 text-[14px] sm:text-[15px] lg:text-[16px] max-w-[700px] leading-relaxed">
             Different disciplines. One shared purpose — helping ambitious businesses move forward.
           </p>
         </motion.div>
@@ -250,112 +181,66 @@ export default function Approach({ onOpenContact, onNavigate }) {
         {/* 
           ========================================================================
           2. THE SIX CORE DISCIPLINES SHOWCASE (3x2 Desktop, 2x3 Tablet, 1x6 Mobile)
-          Clean 6-card layout with always-visible descriptions and refined motion.
+          Clean, editorial portfolio cards with expressive icons, index, titles, descriptions & directional arrows.
+          No deliverable chips, no repeated buttons, no dashboard widgets.
           ========================================================================
         */}
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch mb-10 sm:mb-16">
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch mb-12 sm:mb-20">
           {servicesList.map((service, index) => {
             const IconComponent = service.icon
 
             return (
               <motion.div
                 key={service.id}
-                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-30px" }}
-                whileHover={shouldReduceMotion ? {} : { y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
-                transition={{ duration: 0.4, delay: index * 0.06, ease: "easeOut" }}
-                className="group relative rounded-2xl sm:rounded-3xl p-6 sm:p-7 bg-[#120D0A]/90 backdrop-blur-md border border-white/[0.08] hover:border-[#FF4D0A]/60 shadow-lg hover:shadow-[0_16px_40px_rgba(255,77,10,0.14)] transition-all duration-300 flex flex-col justify-between"
+                whileHover={shouldReduceMotion ? {} : { y: -4, transition: { duration: 0.22, ease: "easeOut" } }}
+                transition={{ duration: 0.35, delay: index * 0.05, ease: "easeOut" }}
+                onClick={() => onOpenContact && onOpenContact(`Service Inquiry: ${service.title}`)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    onOpenContact && onOpenContact(`Service Inquiry: ${service.title}`)
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                data-cursor="hover"
+                aria-label={`Inquire about ${service.title} service`}
+                className="group relative rounded-2xl sm:rounded-[24px] p-7 sm:p-8 lg:p-9 bg-[#130E0C]/80 border border-white/[0.08] hover:border-[#FF4D0A]/50 hover:bg-[#17100D] transition-all duration-300 flex flex-col justify-between cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A]"
               >
-                <div>
-                  {/* Card Header: Index Pill, Category Tag & Distinctive Icon */}
-                  <div className="flex items-center justify-between gap-3 mb-5">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[12px] sm:text-[13px] font-bold text-[#FF8738] px-2.5 py-0.5 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/20">
-                        {service.index}
-                      </span>
-                      <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase text-white/50 px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.06]">
-                        {service.tag}
-                      </span>
-                    </div>
+                {/* Subtle ambient hover wash */}
+                <div className="absolute inset-0 bg-gradient-to-br from-[#FF4D0A]/[0.04] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-[inherit]" />
 
-                    {/* Service Icon with Distinctive Micro-Interaction */}
-                    <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 group-hover:border-[#FF4D0A]/50 group-hover:bg-[#FF4D0A]/15 flex items-center justify-center transition-all duration-300 text-[#FF8738] group-hover:text-white shadow-inner">
-                      <IconComponent className={`w-5 h-5 transition-transform duration-300 ${service.iconMotion}`} />
-                    </div>
-                  </div>
-
-                  {/* Service Title */}
-                  <h3 className="font-jaro text-[26px] sm:text-[28px] uppercase tracking-wide text-white group-hover:text-white transition-colors leading-tight mb-3">
-                    {service.title}
-                  </h3>
-
-                  {/* Always-Visible Description */}
-                  <p className="font-mono text-[13px] sm:text-[13.5px] text-white/75 leading-relaxed mb-5">
-                    {service.desc}
-                  </p>
-
-                  {/* Key Capabilities / Deliverables Pills */}
-                  <div className="space-y-1.5 mb-6">
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-[#FF8738] font-bold mb-1.5">
-                      Key Deliverables:
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {service.deliverables.map((item, dIdx) => (
-                        <span 
-                          key={dIdx}
-                          className="font-mono text-[10px] sm:text-[11px] text-white/70 bg-white/[0.03] border border-white/[0.08] px-2.5 py-1 rounded-md flex items-center gap-1.5"
-                        >
-                          <span className="w-1 h-1 rounded-full bg-[#FF4D0A]" />
-                          <span>{item}</span>
-                        </span>
-                      ))}
-                    </div>
+                {/* Top Bar: Index + Small Directional Arrow */}
+                <div className="relative z-10 flex items-center justify-between mb-8 sm:mb-10">
+                  <span className="font-mono text-[13px] sm:text-[14px] tracking-widest text-[#FF8738] font-semibold">
+                    {service.index}
+                  </span>
+                  <div className="text-white/30 group-hover:text-[#FF8738] transition-colors duration-300">
+                    <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </div>
 
-                {/* Card Action Footer */}
-                <div className="pt-4 border-t border-white/[0.08] flex items-center gap-2 mt-auto">
-                  <button
-                    type="button"
-                    onClick={() => onOpenContact(`Service Inquiry: ${service.title}`)}
-                    data-cursor="hover"
-                    aria-label={`Start a project with Northup Studio for ${service.title}`}
-                    className="flex-1 py-2.5 px-3 rounded-xl font-mono text-[11px] sm:text-[12px] font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 bg-[#FF4D0A] hover:bg-[#ff6224] text-white shadow-md active:scale-95"
-                  >
-                    <span>Start a Project</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
+                {/* Expressive Unboxed Service Icon */}
+                <div className="relative z-10 mb-7 sm:mb-9 flex items-center justify-start">
+                  <div className="text-white/80 group-hover:text-[#FF8738] transition-colors duration-300">
+                    <IconComponent 
+                      className={`w-10 h-10 sm:w-12 sm:h-12 ${service.iconMotion} transition-transform duration-300`} 
+                      strokeWidth={1.35} 
+                    />
+                  </div>
+                </div>
 
-                  {service.slugRoute ? (
-                    <a
-                      href={service.slugRoute}
-                      onClick={(e) => {
-                        if (onNavigate) {
-                          e.preventDefault()
-                          onNavigate(service.slugRoute)
-                        }
-                      }}
-                      data-cursor="hover"
-                      title="View complete specifications and case studies"
-                      aria-label={`View complete ${service.title} service guide and specifications`}
-                      className="py-2.5 px-3 rounded-xl font-mono text-[11px] sm:text-[12px] font-medium uppercase tracking-wider transition-colors duration-200 bg-white/5 hover:bg-white/10 text-[#FF8A3D] hover:text-white border border-[#FF8A3D]/30 inline-flex items-center gap-1"
-                    >
-                      <span>Guide</span>
-                      <ArrowUpRight className="w-3 h-3" />
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setDetailModalService(service)}
-                      data-cursor="hover"
-                      title="View complete specifications and turnaround"
-                      aria-label={`View detailed specifications for ${service.title}`}
-                      className="py-2.5 px-3 rounded-xl font-mono text-[11px] sm:text-[12px] font-medium uppercase tracking-wider transition-colors duration-200 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10"
-                    >
-                      <span>Specs</span>
-                    </button>
-                  )}
+                {/* Title & Short Description */}
+                <div className="relative z-10 mt-auto">
+                  <h3 className="font-jaro text-[28px] sm:text-[32px] lg:text-[34px] uppercase tracking-wide text-white leading-[1.1] mb-2.5">
+                    {service.title}
+                  </h3>
+                  <p className="font-mono text-[13px] sm:text-[13.5px] text-white/65 group-hover:text-white/85 leading-relaxed transition-colors duration-200">
+                    {service.desc}
+                  </p>
                 </div>
               </motion.div>
             )
