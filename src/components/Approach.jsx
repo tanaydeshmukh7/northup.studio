@@ -101,7 +101,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
     setActiveIndex((prev) => (prev + 1) % disciplines.length)
   }
 
-  // 3D overlapping perspective calculations
+  // 3D overlapping perspective calculations (luxury restrained depth)
   const getCardStyle = (diff, mobile) => {
     if (mobile) {
       if (diff === 0) {
@@ -118,25 +118,25 @@ export default function Approach({ onOpenContact, onNavigate }) {
       }
       if (diff === 1) {
         return {
-          x: '82%',
-          scale: 0.9,
-          rotateY: -8,
+          x: '84%',
+          scale: 0.92,
+          rotateY: -6,
           rotateZ: 1,
           zIndex: 20,
-          opacity: 0.35,
-          filter: 'brightness(75%)',
+          opacity: 0.65,
+          filter: 'brightness(82%)',
           pointerEvents: 'auto',
         }
       }
       if (diff === -1) {
         return {
-          x: '-82%',
-          scale: 0.9,
-          rotateY: 8,
+          x: '-84%',
+          scale: 0.92,
+          rotateY: 6,
           rotateZ: -1,
           zIndex: 20,
-          opacity: 0.35,
-          filter: 'brightness(75%)',
+          opacity: 0.65,
+          filter: 'brightness(82%)',
           pointerEvents: 'auto',
         }
       }
@@ -152,7 +152,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
       }
     }
 
-    // Desktop / Tablet 3D perspective
+    // Desktop / Tablet 3D perspective: subtle, deliberate, highly readable
     switch (diff) {
       case 0:
         return {
@@ -167,57 +167,57 @@ export default function Approach({ onOpenContact, onNavigate }) {
         }
       case 1:
         return {
-          x: '72%',
-          scale: 0.88,
-          rotateY: -14,
-          rotateZ: 2,
+          x: '74%',
+          scale: 0.91,
+          rotateY: -10,
+          rotateZ: 1.5,
           zIndex: 20,
-          opacity: 0.78,
-          filter: 'brightness(82%)',
+          opacity: 0.88,
+          filter: 'brightness(88%)',
           pointerEvents: 'auto',
         }
       case -1:
         return {
-          x: '-72%',
-          scale: 0.88,
-          rotateY: 14,
-          rotateZ: -2,
+          x: '-74%',
+          scale: 0.91,
+          rotateY: 10,
+          rotateZ: -1.5,
           zIndex: 20,
-          opacity: 0.78,
-          filter: 'brightness(82%)',
+          opacity: 0.88,
+          filter: 'brightness(88%)',
           pointerEvents: 'auto',
         }
       case 2:
         return {
-          x: '135%',
-          scale: 0.76,
-          rotateY: -22,
-          rotateZ: 3.5,
+          x: '138%',
+          scale: 0.82,
+          rotateY: -16,
+          rotateZ: 2.5,
           zIndex: 10,
-          opacity: 0.45,
-          filter: 'brightness(60%)',
+          opacity: 0.62,
+          filter: 'brightness(74%)',
           pointerEvents: 'auto',
         }
       case -2:
         return {
-          x: '-135%',
-          scale: 0.76,
-          rotateY: 22,
-          rotateZ: -3.5,
+          x: '-138%',
+          scale: 0.82,
+          rotateY: 16,
+          rotateZ: -2.5,
           zIndex: 10,
-          opacity: 0.45,
-          filter: 'brightness(60%)',
+          opacity: 0.62,
+          filter: 'brightness(74%)',
           pointerEvents: 'auto',
         }
       default:
         return {
           x: '185%',
-          scale: 0.65,
-          rotateY: -30,
-          rotateZ: 5,
+          scale: 0.72,
+          rotateY: -20,
+          rotateZ: 3,
           zIndex: 5,
           opacity: 0,
-          filter: 'brightness(40%)',
+          filter: 'brightness(50%)',
           pointerEvents: 'none',
         }
     }
@@ -283,33 +283,27 @@ export default function Approach({ onOpenContact, onNavigate }) {
         Contains Capabilities Showcase, IDEAS INTO IMPACT, Process Cards, Team & Toolkit
         ========================================================================
       */}
-      <div className="relative rounded-[26px] sm:rounded-[34px] overflow-hidden bg-[#0A0706] border border-white/10 shadow-[0_24px_65px_rgba(0,0,0,0.85)] text-white px-4 sm:px-8 lg:px-12 py-10 sm:py-16 lg:py-20">
+      <div className="relative rounded-[26px] sm:rounded-[34px] overflow-hidden bg-[#0C0A09] border border-white/[0.08] shadow-[0_24px_60px_rgba(0,0,0,0.7)] text-white px-4 sm:px-8 lg:px-12 py-10 sm:py-16 lg:py-20">
         
-        {/* Background Atmosphere Layer: Deep charcoal base, warm gradients & soft orange ambient light */}
+        {/* Background Atmosphere Layer: Deep warm charcoal base, fine physical texture, zero neon gradients */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
           <img 
             src="/assets/bg.png" 
             alt="" 
-            aria-hidden="true"
-            className="w-full h-full object-cover object-center select-none opacity-30 mix-blend-screen"
+            aria-hidden="true" 
+            className="w-full h-full object-cover object-center select-none opacity-15 mix-blend-luminosity"
             loading="lazy"
             decoding="async"
           />
-          {/* Deep charcoal overlay maintaining text legibility while retaining warm amber atmosphere */}
-          <div className="absolute inset-0 bg-[#0A0706]/90" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0706] via-[#0D0907]/60 to-[#0A0706]" />
-          
-          {/* Top ambient radial glow */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/3 w-[900px] lg:w-[1200px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(255,77,10,0.18)_0%,rgba(255,135,56,0.06)_45%,transparent_75%)] blur-[100px]" />
-          
-          {/* Center ambient glow behind active card */}
-          <div className="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] lg:w-[900px] h-[450px] bg-[radial-gradient(circle_at_center,rgba(255,77,10,0.12)_0%,rgba(255,135,56,0.03)_50%,transparent_70%)] blur-[110px]" />
+          {/* Deep charcoal tonal gradient maintaining quiet, immersive editorial atmosphere */}
+          <div className="absolute inset-0 bg-[#0C0A09]/92" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0F0D0B] via-[#0C0A09]/80 to-[#0A0807]" />
         </div>
 
         {/* Dramatic Layered Background Typography Watermark */}
         <div 
           aria-hidden="true" 
-          className="absolute top-4 right-4 sm:right-10 pointer-events-none select-none opacity-[0.03] font-anton text-[clamp(4.5rem,14vw,13rem)] tracking-tight text-white uppercase leading-none overflow-hidden z-0"
+          className="absolute top-4 right-4 sm:right-10 pointer-events-none select-none opacity-[0.02] font-anton text-[clamp(4.5rem,14vw,13rem)] tracking-tight text-white uppercase leading-none overflow-hidden z-0"
         >
           SERVICES
         </div>
@@ -320,27 +314,27 @@ export default function Approach({ onOpenContact, onNavigate }) {
           ========================================================================
         */}
         <motion.div 
-          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 mb-12 sm:mb-16"
         >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-[760px]">
+            <div className="max-w-[740px]">
               <div className="flex items-center gap-2.5 mb-4">
-                <span className="inline-block h-px w-8 bg-[#FF4D0A]" />
-                <span className="font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-bold tracking-widest uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D0A]" />
+                <span className="font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-semibold tracking-[0.18em] uppercase">
                   CAPABILITIES / WHAT WE DO
                 </span>
               </div>
-              <h2 className="font-sans font-bold text-[34px] sm:text-[46px] lg:text-[56px] text-white tracking-tight leading-[1.08]">
+              <h2 className="font-hammer text-[34px] sm:text-[46px] lg:text-[54px] text-[#F5F1ED] tracking-tight leading-[1.06]">
                 Everything we create moves your business forward.
               </h2>
             </div>
             
-            <div className="max-w-[440px] lg:pb-2">
-              <p className="font-mono text-white/75 text-[14px] sm:text-[15px] leading-relaxed">
+            <div className="max-w-[420px] lg:pb-2">
+              <p className="font-mono text-white/70 text-[13.5px] sm:text-[14px] leading-relaxed">
                 Six disciplines. One creative-tech studio. From building your identity to developing digital experiences and intelligent systems.
               </p>
             </div>
@@ -351,7 +345,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
           ========================================================================
           2. INTERACTIVE 3D CAPABILITIES SHOWCASE (Overlapping Perspective Carousel)
           Six horizontally arranged overlapping cards with active center focus,
-          receding perspective on flanks, mouse/touch drag, and fluid spring transitions.
+          receding perspective on flanks, mouse/touch drag, and fluid luxury transitions.
           ========================================================================
         */}
         <div className="relative z-10 mb-14 sm:mb-20">
@@ -361,7 +355,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
             <motion.div
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.2}
+              dragElastic={0.15}
               onDragEnd={(e, info) => {
                 const threshold = 40
                 if (info.offset.x < -threshold) {
@@ -385,7 +379,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
                     transition={
                       shouldReduceMotion 
                         ? { duration: 0 } 
-                        : { type: "spring", stiffness: 260, damping: 26 }
+                        : { duration: 0.52, ease: [0.22, 1, 0.36, 1] }
                     }
                     onClick={() => {
                       if (!isCenter) {
@@ -397,64 +391,60 @@ export default function Approach({ onOpenContact, onNavigate }) {
                     tabIndex={0}
                     role="button"
                     aria-label={`${service.title} discipline. ${isCenter ? 'Active. Click to inquire.' : 'Click to select.'}`}
-                    className={`absolute w-[290px] sm:w-[340px] lg:w-[370px] h-[390px] sm:h-[420px] rounded-2xl sm:rounded-[26px] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] ${
+                    className={`absolute w-[290px] sm:w-[330px] lg:w-[360px] h-[390px] sm:h-[415px] rounded-2xl sm:rounded-[24px] p-6 sm:p-7 lg:p-8 flex flex-col justify-between transition-colors duration-300 outline-none focus-visible:ring-1 focus-visible:ring-white/40 select-none ${
                       isCenter
-                        ? 'bg-[#15100E] border border-[#FF4D0A]/60 shadow-[0_24px_65px_rgba(0,0,0,0.9),0_0_35px_rgba(255,77,10,0.18)] cursor-pointer'
-                        : 'bg-[#110C0A]/90 border border-white/[0.08] hover:border-white/20 shadow-[0_20px_45px_rgba(0,0,0,0.8)] cursor-pointer'
+                        ? 'bg-[#181513] border border-white/[0.14] shadow-[0_20px_45px_rgba(0,0,0,0.65)] cursor-pointer'
+                        : 'bg-[#120F0E]/95 border border-white/[0.07] hover:border-white/15 shadow-[0_16px_36px_rgba(0,0,0,0.5)] cursor-pointer'
                     }`}
                   >
-                    {/* Subtle ambient hover glow */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#FF4D0A]/[0.05] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-[inherit]" />
-
-                    {/* Top Bar: Index + Directional Icon */}
+                    {/* Top Bar: Clean Mono Index + Minimal Directional Arrow */}
                     <div className="relative z-10 flex items-center justify-between">
-                      <span className="font-mono text-[12px] sm:text-[13px] font-bold text-[#FF8738] tracking-widest">
+                      <span className="font-mono text-[11px] sm:text-[12px] font-semibold text-[#FF8738] tracking-widest">
                         {service.number}
                       </span>
-                      <div className="text-white/40 group-hover:text-[#FF8738] transition-colors">
+                      <div className="text-white/30 group-hover:text-white/70 transition-colors">
                         <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </div>
                     </div>
 
-                    {/* Center Icon & Graphic Accent */}
+                    {/* Center Icon: Well-proportioned architectural box */}
                     <div className="relative z-10 my-auto py-2">
                       <div 
-                        className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 ${
+                        className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center transition-colors duration-300 ${
                           isCenter 
-                            ? 'bg-[#FF4D0A]/15 border border-[#FF4D0A]/40 text-[#FF8738] shadow-[0_0_20px_rgba(255,77,10,0.25)]' 
-                            : 'bg-white/[0.04] border border-white/10 text-white/60'
+                            ? 'bg-white/[0.06] border border-white/[0.14] text-[#FF8738]' 
+                            : 'bg-white/[0.03] border border-white/[0.08] text-white/50'
                         }`}
                       >
-                        <IconComponent className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={1.4} />
+                        <IconComponent className="w-5 h-5" strokeWidth={1.4} />
                       </div>
-                      <div className="w-8 h-px bg-[#FF4D0A]/40 mt-4" />
                     </div>
 
-                    {/* Title & Concise Description */}
+                    {/* Title & Description: Editorial Typography */}
                     <div className="relative z-10">
-                      <h3 className="font-jaro text-[28px] sm:text-[32px] lg:text-[34px] uppercase tracking-wide text-white leading-tight mb-2">
+                      <h3 className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] uppercase text-[#F5F1ED] tracking-wide leading-tight mb-2">
                         {service.title}
                       </h3>
-                      <p className="font-mono text-[13px] sm:text-[13.5px] text-white/75 leading-relaxed">
+                      <p className="font-mono text-[12.5px] sm:text-[13px] text-white/70 leading-relaxed font-normal">
                         {service.desc}
                       </p>
                     </div>
 
-                    {/* Bottom Status / Cue Bar */}
+                    {/* Bottom Status / Cue Bar: Refined Hairline Divider */}
                     <div className="relative z-10 pt-3.5 border-t border-white/[0.08] mt-2 flex items-center justify-between font-mono text-[11px]">
                       {isCenter ? (
                         <>
-                          <span className="text-[#FF8738] font-bold uppercase tracking-wider">
+                          <span className="text-[#FF8738] font-medium tracking-wider uppercase">
                             INQUIRE DISCIPLINE
                           </span>
                           <ArrowUpRight className="w-3.5 h-3.5 text-[#FF8738]" />
                         </>
                       ) : (
                         <>
-                          <span className="text-white/40 uppercase tracking-wider">
+                          <span className="text-white/40 tracking-wider uppercase">
                             SELECT DISCIPLINE
                           </span>
-                          <span className="text-white/40 font-bold">
+                          <span className="text-white/30 font-medium">
                             0{index + 1}
                           </span>
                         </>
@@ -470,15 +460,15 @@ export default function Approach({ onOpenContact, onNavigate }) {
           {/* Interactive Navigation Controls & Progress Counter */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6 sm:mt-8 px-2 sm:px-6">
             
-            {/* Left/Right Controls & Progress Dots */}
+            {/* Left/Right Controls & Progress Indicators */}
             <div className="flex items-center gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={prevCard}
                 aria-label="Previous discipline"
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/10 bg-white/[0.03] hover:border-[#FF4D0A]/50 hover:bg-[#FF4D0A]/10 text-white flex items-center justify-center transition-all active:scale-95 outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A]"
+                className="w-10 h-10 rounded-full border border-white/10 bg-white/[0.02] hover:border-white/25 hover:bg-white/[0.06] text-white/80 hover:text-white flex items-center justify-center transition-all active:scale-95 outline-none focus-visible:ring-1 focus-visible:ring-white/40"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeft className="w-4 h-4" />
               </button>
 
               {/* Progress Indicator Pills */}
@@ -489,10 +479,10 @@ export default function Approach({ onOpenContact, onNavigate }) {
                     type="button"
                     onClick={() => setActiveIndex(i)}
                     aria-label={`Go to discipline 0${i + 1} ${d.title}`}
-                    className={`h-2 rounded-full transition-all duration-300 outline-none focus-visible:ring-1 focus-visible:ring-[#FF4D0A] ${
+                    className={`h-1.5 rounded-full transition-all duration-300 outline-none focus-visible:ring-1 focus-visible:ring-white/40 ${
                       activeIndex === i 
-                        ? 'w-8 bg-[#FF4D0A] shadow-[0_0_10px_#FF4D0A]' 
-                        : 'w-2 bg-white/20 hover:bg-white/50'
+                        ? 'w-7 bg-[#FF4D0A]' 
+                        : 'w-1.5 bg-white/20 hover:bg-white/40'
                     }`}
                   />
                 ))}
@@ -502,18 +492,18 @@ export default function Approach({ onOpenContact, onNavigate }) {
                 type="button"
                 onClick={nextCard}
                 aria-label="Next discipline"
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/10 bg-white/[0.03] hover:border-[#FF4D0A]/50 hover:bg-[#FF4D0A]/10 text-white flex items-center justify-center transition-all active:scale-95 outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A]"
+                className="w-10 h-10 rounded-full border border-white/10 bg-white/[0.02] hover:border-white/25 hover:bg-white/[0.06] text-white/80 hover:text-white flex items-center justify-center transition-all active:scale-95 outline-none focus-visible:ring-1 focus-visible:ring-white/40"
               >
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="w-4 h-4" />
               </button>
             </div>
 
             {/* Counter Badge & Drag Instruction Hint */}
             <div className="flex items-center gap-4">
-              <span className="font-mono text-[10px] sm:text-[11px] text-white/40 uppercase tracking-wider hidden sm:inline">
+              <span className="font-mono text-[10px] sm:text-[11px] text-white/40 uppercase tracking-widest hidden sm:inline">
                 Drag, swipe or click to navigate
               </span>
-              <div className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 font-mono text-[12px] sm:text-[13px] text-white/80 font-bold">
+              <div className="px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 font-mono text-[11px] sm:text-[12px] text-white/80 tracking-wider">
                 0{activeIndex + 1} / 06
               </div>
             </div>
