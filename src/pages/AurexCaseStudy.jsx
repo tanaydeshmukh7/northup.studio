@@ -260,6 +260,9 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
               className="font-anton text-[70px] sm:text-[120px] md:text-[160px] lg:text-[210px] xl:text-[250px] font-normal text-[#F2F2EC] tracking-[-0.04em] leading-[0.82] uppercase mb-4"
             >
               AUREX
+              <span className="block font-mono text-[12px] sm:text-[16px] text-[#C6FF00] tracking-widest uppercase font-bold mt-3">
+                Gym &amp; Athletic Fitness Website Design
+              </span>
             </motion.h1>
 
             {/* Category */}
@@ -267,9 +270,23 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.16 }}
-              className="font-mono text-[13px] sm:text-[15px] text-[#C6FF00] uppercase tracking-[0.2em] font-bold mb-6"
+              className="font-mono text-[13px] sm:text-[15px] text-[#C6FF00] uppercase tracking-[0.2em] font-bold mb-6 flex items-center gap-2 flex-wrap"
             >
-              PERFORMANCE CLUB / DIGITAL EXPERIENCE
+              <a
+                href="/services/brand-identity-design"
+                onClick={(e) => { e.preventDefault(); onNavigate('/services/brand-identity-design'); }}
+                className="hover:underline hover:text-white"
+              >
+                FITNESS BRANDING
+              </a>
+              <span>/</span>
+              <a
+                href="/services/web-design-development"
+                onClick={(e) => { e.preventDefault(); onNavigate('/services/web-design-development'); }}
+                className="hover:underline hover:text-white"
+              >
+                DIGITAL STOREFRONT &amp; DEVELOPMENT
+              </a>
             </motion.div>
           </div>
 
@@ -342,15 +359,15 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
               href={AUREX_LIVE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Explore live AUREX website (opens in a new tab)"
+              aria-label="Visit live AUREX website (opens in a new tab)"
               data-cursor="hover"
-              className="group relative w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-4 px-8 py-5 bg-[#C6FF00] hover:bg-[#d8ff33] text-[#090A09] font-mono text-[13px] sm:text-[14px] font-black tracking-widest uppercase shadow-[0_0_35px_rgba(198,255,0,0.3)] hover:shadow-[0_0_55px_rgba(198,255,0,0.5)] transition-all duration-300 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#C6FF00] focus-visible:ring-offset-4 focus-visible:ring-offset-[#090A09]"
+              className="group relative w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-4 px-8 py-5 bg-[#C6FF00] hover:bg-[#FF4D0A] text-[#090A09] hover:text-white font-mono text-[13px] sm:text-[14px] font-black tracking-widest uppercase shadow-[0_0_35px_rgba(198,255,0,0.3)] hover:shadow-[0_0_55px_rgba(255,77,10,0.5)] transition-all duration-300 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-4 focus-visible:ring-offset-[#090A09]"
             >
               <div className="flex items-center gap-3">
-                <span className="w-2.5 h-2.5 bg-[#090A09] animate-pulse" />
-                <span>EXPLORE LIVE WEBSITE ↗</span>
+                <span className="w-2.5 h-2.5 bg-[#090A09] group-hover:bg-white animate-pulse" />
+                <span>Visit Live Website ↗</span>
               </div>
-              <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 text-[#090A09]" />
+              <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 text-[#090A09] group-hover:text-white" />
             </a>
 
             <div className="font-mono text-[11px] text-white/40 tracking-tight">
@@ -936,12 +953,12 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
                 href={AUREX_LIVE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Visit AUREX live website (opens in a new tab)"
+                aria-label="Visit live AUREX website (opens in a new tab)"
                 data-cursor="hover"
-                className="group relative inline-flex items-center justify-center gap-4 px-12 sm:px-16 py-6 bg-[#C6FF00] hover:bg-[#d8ff33] text-[#090A09] font-mono text-[14px] sm:text-[16px] font-black tracking-widest uppercase shadow-[0_0_50px_rgba(198,255,0,0.35)] hover:shadow-[0_0_80px_rgba(198,255,0,0.6)] transition-all duration-300 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#C6FF00]"
+                className="group relative inline-flex items-center justify-center gap-4 px-12 sm:px-16 py-6 bg-[#C6FF00] hover:bg-[#FF4D0A] text-[#090A09] hover:text-white font-mono text-[14px] sm:text-[16px] font-black tracking-widest uppercase shadow-[0_0_50px_rgba(198,255,0,0.35)] hover:shadow-[0_0_80px_rgba(255,77,10,0.6)] transition-all duration-300 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF4D0A]"
               >
-                <span>VISIT AUREX ↗</span>
-                <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 text-[#090A09]" />
+                <span>Visit Live Website ↗</span>
+                <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 text-[#090A09] group-hover:text-white" />
               </a>
             </div>
           </RevealBlock>

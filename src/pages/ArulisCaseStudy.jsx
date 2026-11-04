@@ -32,7 +32,7 @@ import Footer from '../components/Footer'
  * If left empty (""), the UI automatically renders an elegant "COMING SOON" placeholder.
  * =============================================================================
  */
-const ARULIS_LIVE_URL = ""
+const ARULIS_LIVE_URL = "https://aurelis-dental.vercel.app/"
 
 export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
   const shouldReduceMotion = useReducedMotion()
@@ -202,16 +202,19 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
             initial={(typeof window === "undefined" || shouldReduceMotion) ? { opacity: 1 } : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-playfair text-[44px] sm:text-[68px] lg:text-[88px] font-normal text-[#1A1D1A] tracking-tight leading-[0.96] mb-6"
+            className="font-playfair text-[44px] sm:text-[68px] lg:text-[88px] font-normal text-[#1A1D1A] tracking-tight leading-[0.96] mb-4"
           >
             Arulis <span className="italic font-normal text-[#0F3D2E]">Dental Clinic</span>
+            <span className="block font-mono text-[13px] sm:text-[16px] text-[#0F3D2E] tracking-widest uppercase font-medium mt-3">
+              Dental Clinic Branding &amp; Website Design
+            </span>
           </motion.h1>
 
           <motion.p
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.18 }}
-            className="font-playfair text-[20px] sm:text-[28px] lg:text-[34px] italic text-[#4A5568] max-w-[860px] leading-snug mb-6"
+            className="font-playfair text-[20px] sm:text-[28px] lg:text-[34px] italic text-[#4A5568] max-w-[860px] leading-snug mb-5"
           >
             "The Art of a Healthier, More Confident Smile."
           </motion.p>
@@ -220,11 +223,47 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.24 }}
-            className="font-montserrat text-[#4A5568] text-[15px] sm:text-[18px] leading-relaxed max-w-[820px]"
+            className="font-montserrat text-[#4A5568] text-[15px] sm:text-[18px] leading-relaxed max-w-[820px] mb-8"
           >
             A comprehensive brand identity and digital flagship conceived as an architectural sanctuary in Koregaon Park, Pune. 
             Northup Studio designed and engineered the complete ecosystem — bridging classical heraldic safeguarding with a responsive, high-performance web experience.
           </motion.p>
+
+          {/* Prominent Primary Live Website CTA (Initial Viewport) */}
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.28 }}
+            className="pt-2 pb-6"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 flex-wrap">
+              <a
+                href={ARULIS_LIVE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit live Aurelis Dental Clinic website (opens in a new tab)"
+                data-cursor="hover"
+                className="group relative inline-flex items-center justify-between sm:justify-start gap-4 px-8 py-4 sm:py-4.5 rounded-full bg-[#0F3D2E] text-white hover:bg-[#FF4D0A] shadow-[0_12px_32px_rgba(15,61,46,0.25)] hover:shadow-[0_16px_40px_rgba(255,77,10,0.35)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-2 active:scale-[0.98]"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF37]"></span>
+                  </span>
+                  <span className="font-mono text-[12px] sm:text-[13px] font-bold tracking-widest uppercase text-white">
+                    Visit Live Website ↗
+                  </span>
+                </div>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 text-[#D4AF37] group-hover:text-white" />
+              </a>
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-[#718096] font-mono text-[11px] sm:text-[12px]">
+                <span className="italic text-[#4A5568] font-medium">“Quiet luxury meets clinical precision.”</span>
+                <span className="hidden sm:inline text-black/25">&middot;</span>
+                <span className="text-[#0F3D2E] font-medium tracking-tight">aurelis-dental.vercel.app</span>
+              </div>
+            </div>
+          </motion.div>
 
         </div>
 
@@ -314,7 +353,15 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
                     <Shield className="w-4 h-4 text-[#D4AF37]" />
                   </div>
                   <span className="font-mono text-[10px] text-[#A0AEC0] tracking-widest uppercase">DISCIPLINE 01</span>
-                  <h3 className="font-playfair text-[20px] text-[#1A1D1A] mt-1 mb-2">Brand Identity</h3>
+                  <h3 className="font-playfair text-[20px] text-[#1A1D1A] mt-1 mb-2">
+                    <a
+                      href="/services/brand-identity-design"
+                      onClick={(e) => { e.preventDefault(); onNavigate('/services/brand-identity-design'); }}
+                      className="hover:text-[#0F3D2E] hover:underline transition-colors"
+                    >
+                      Brand Identity
+                    </a>
+                  </h3>
                   <p className="font-montserrat text-[13px] text-[#718096] leading-relaxed">
                     Emblem geometry fusing tooth enamel with a protective heraldic crest, tactile stationery, staff badges, and exterior signage.
                   </p>
@@ -328,7 +375,15 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
                     <Monitor className="w-4 h-4 text-[#D4AF37]" />
                   </div>
                   <span className="font-mono text-[10px] text-[#A0AEC0] tracking-widest uppercase">DISCIPLINE 02</span>
-                  <h3 className="font-playfair text-[20px] text-[#1A1D1A] mt-1 mb-2">Website Design</h3>
+                  <h3 className="font-playfair text-[20px] text-[#1A1D1A] mt-1 mb-2">
+                    <a
+                      href="/services/web-design-development"
+                      onClick={(e) => { e.preventDefault(); onNavigate('/services/web-design-development'); }}
+                      className="hover:text-[#0F3D2E] hover:underline transition-colors"
+                    >
+                      Website Design
+                    </a>
+                  </h3>
                   <p className="font-montserrat text-[13px] text-[#718096] leading-relaxed">
                     Custom digital flagship with unhurried typography, transparent treatment pricing, specialist profiles, and patient guide.
                   </p>
@@ -941,10 +996,11 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
                   href={ARULIS_LIVE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Visit live Aurelis Dental Clinic website (opens in a new tab)"
                   data-cursor="hover"
-                  className="px-8 py-4 rounded-full bg-[#0F3D2E] hover:bg-[#155440] text-white font-mono text-[13px] font-semibold tracking-wider uppercase transition-all duration-300 flex items-center gap-3 shadow-md hover:shadow-xl active:scale-95"
+                  className="px-8 py-4 rounded-full bg-[#0F3D2E] hover:bg-[#FF4D0A] text-white font-mono text-[13px] font-semibold tracking-wider uppercase transition-all duration-300 flex items-center gap-3 shadow-md hover:shadow-xl active:scale-95"
                 >
-                  <span>EXPLORE LIVE WEBSITE</span>
+                  <span>Visit Live Website ↗</span>
                   <ExternalLink className="w-4 h-4 text-[#D4AF37]" />
                 </a>
               ) : (
@@ -1125,6 +1181,17 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
                 className="px-6 py-3.5 rounded-full bg-white hover:bg-[#FF8738] text-black hover:text-white font-mono text-[12px] font-bold tracking-wider uppercase transition-all duration-300 shadow-md active:scale-95 inline-flex items-center"
               >
                 ← BACK TO ALL WORK
+              </a>
+
+              <a
+                href={ARULIS_LIVE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit live Aurelis Dental Clinic website (opens in a new tab)"
+                data-cursor="hover"
+                className="px-6 py-3.5 rounded-full bg-[#0F3D2E] hover:bg-[#FF4D0A] text-white font-mono text-[12px] font-bold tracking-wider uppercase transition-all duration-300 shadow-md active:scale-95 flex items-center gap-2"
+              >
+                <span>Visit Live Website ↗</span>
               </a>
 
               <a

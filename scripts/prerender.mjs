@@ -62,6 +62,14 @@ async function prerender() {
       `<meta name="description" content="${page.description}" />`
     )
 
+    // Meta keywords
+    if (page.keywords) {
+      html = html.replace(
+        /<meta\s+name=["']keywords["']\s+content=["'][^"']*["']\s*\/?>/i,
+        `<meta name="keywords" content="${page.keywords}" />`
+      )
+    }
+
     // Open Graph
     html = html.replace(
       /<meta\s+property=["']og:title["']\s+content=["'][^"']*["']\s*\/?>/i,
