@@ -30,6 +30,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
       inquiry: 'Project Inquiry: Atelier',
       cursorText: 'VIEW PROJECT ↗',
       route: '/work/atelier-estates',
+      liveUrl: 'https://atelier-estates-alpha.vercel.app/',
     },
     {
       id: 'posters',
@@ -56,6 +57,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
       inquiry: 'Project Inquiry: Aurelis',
       cursorText: 'VIEW PROJECT ↗',
       route: '/work/arulis-dental-clinic',
+      liveUrl: 'https://aurelis-dental.vercel.app/',
     },
     {
       id: 'cake-studio',
@@ -68,6 +70,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
       inquiry: 'Project Inquiry: Maison de Sucre',
       cursorText: 'VIEW PROJECT ↗',
       route: '/work/maison-de-sucre',
+      liveUrl: 'https://maison-de-sucre.vercel.app/',
     },
     {
       id: 'drop-cult',
@@ -80,6 +83,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
       inquiry: 'Project Inquiry: Drop Cult',
       cursorText: 'VIEW PROJECT ↗',
       route: '/work/drop-cult',
+      liveUrl: 'https://drop-cult-zeta.vercel.app/',
     },
     {
       id: 'aurex',
@@ -92,6 +96,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
       inquiry: 'Project Inquiry: AUREX',
       cursorText: 'VIEW PROJECT ↗',
       route: '/work/aurex-performance-club',
+      liveUrl: 'https://aurex-gym.vercel.app/',
     },
   ]
 
@@ -168,8 +173,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
             
             {/* Atelier Card */}
             {matchesFilter(projects[0]) && (
-              <motion.a 
-                href={projects[0].route}
+              <motion.div 
                 layout
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -177,16 +181,22 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                 transition={{ duration: 0.4 }}
                 onMouseEnter={() => setHoveredId('atelier')}
                 onMouseLeave={() => setHoveredId(null)}
-                onClick={(e) => handleCardClick(projects[0], e)}
-                aria-label="View Atelier Estates case study"
                 data-featured-card="true"
                 data-cursor-text="VIEW PROJECT ↗"
                 className={`${
                   matchesFilter(projects[1]) ? 'lg:col-span-8' : 'lg:col-span-12'
-                } relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/40 transition-all duration-500 group featured-project-card cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-2 focus-visible:ring-offset-black aspect-[16/11] lg:aspect-auto lg:h-[632px] shadow-xl block ${
+                } relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/40 transition-all duration-500 group featured-project-card aspect-[16/11] lg:aspect-auto lg:h-[632px] shadow-xl block ${
                   hoveredId && hoveredId !== 'atelier' ? 'opacity-65 filter brightness-90' : 'opacity-100'
                 }`}
               >
+                {/* Full Card Case Study Overlay Link */}
+                <a
+                  href={projects[0].route}
+                  onClick={(e) => handleCardClick(projects[0], e)}
+                  aria-label="View Atelier Estates case study"
+                  className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-3xl"
+                />
+
                 <img 
                   src="/assets/atelier.jpg" 
                   alt="Atelier Estates architectural residences website design and showcase" 
@@ -196,21 +206,35 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B0908]/90 via-[#0B0908]/20 to-transparent pointer-events-none" />
 
-                {/* Bottom Title & Badge */}
-                <div className="absolute bottom-6 sm:bottom-10 left-6 sm:left-10 flex flex-col items-start gap-3">
-                  <h3 className="font-hammer text-[38px] sm:text-[50px] lg:text-[55px] text-[#F5F1ED] tracking-tight leading-none drop-shadow-md">
-                    Atelier
-                  </h3>
-                  <div className="px-5 py-2 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#F5F1ED] font-hammer text-[14px] sm:text-[18px] lg:text-[21px] tracking-wide">
-                    Webdesign &amp; development
+                {/* Bottom Content Bar: Title & Badge on Left, Visit Site CTA on Right */}
+                <div className="absolute bottom-6 sm:bottom-10 left-6 sm:left-10 right-6 sm:right-10 flex flex-wrap items-end justify-between gap-4 pointer-events-none z-20">
+                  <div className="flex flex-col items-start gap-3 pointer-events-auto">
+                    <h3 className="font-hammer text-[38px] sm:text-[50px] lg:text-[55px] text-[#F5F1ED] tracking-tight leading-none drop-shadow-md">
+                      Atelier
+                    </h3>
+                    <div className="px-5 py-2 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#F5F1ED] font-hammer text-[14px] sm:text-[18px] lg:text-[21px] tracking-wide">
+                      Webdesign &amp; development
+                    </div>
                   </div>
+
+                  <a
+                    href={projects[0].liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label="Visit Atelier Estates live website (opens in new tab)"
+                    className="pointer-events-auto inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#FF4D0A] hover:bg-[#ff6224] text-white font-mono text-[11px] sm:text-[13px] font-bold uppercase tracking-wider transition-all duration-200 shadow-lg hover:shadow-[0_0_20px_rgba(255,77,10,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <span>Visit Site</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
+                  </a>
                 </div>
 
                 {/* Hover top-right action badge */}
-                <div className="absolute top-6 right-6 w-11 h-11 rounded-full bg-[#15100E]/80 backdrop-blur-md border border-white/[0.15] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+                <div className="absolute top-6 right-6 w-11 h-11 rounded-full bg-[#15100E]/80 backdrop-blur-md border border-white/[0.15] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none z-20">
                   <ArrowUpRight className="w-5 h-5 text-[#F5F1ED] group-hover:text-[#FF8738] transition-colors" />
                 </div>
-              </motion.a>
+              </motion.div>
             )}
 
             {/* Poster Design Card */}
@@ -281,8 +305,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
 
         {/* Row 2: Aurelis (Full Width) */}
         {matchesFilter(projects[2]) && (
-          <motion.a 
-            href={projects[2].route}
+          <motion.div 
             layout
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -290,14 +313,20 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
             transition={{ duration: 0.4 }}
             onMouseEnter={() => setHoveredId('aurelis')}
             onMouseLeave={() => setHoveredId(null)}
-            onClick={(e) => handleCardClick(projects[2], e)}
-            aria-label="View Aurelis Dental Clinic case study"
             data-featured-card="true"
             data-cursor-text="VIEW PROJECT ↗"
-            className={`relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/40 transition-all duration-500 group featured-project-card cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-2 focus-visible:ring-offset-black aspect-[16/9] lg:aspect-auto lg:h-[632px] shadow-xl block ${
+            className={`relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/40 transition-all duration-500 group featured-project-card aspect-[16/9] lg:aspect-auto lg:h-[632px] shadow-xl block ${
               hoveredId && hoveredId !== 'aurelis' ? 'opacity-65 filter brightness-90' : 'opacity-100'
             }`}
           >
+            {/* Full Card Case Study Overlay Link */}
+            <a
+              href={projects[2].route}
+              onClick={(e) => handleCardClick(projects[2], e)}
+              aria-label="View Aurelis Dental Clinic case study"
+              className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-3xl"
+            />
+
             <img 
               src="/assets/aurelis.jpg" 
               alt="Aurelis Dental Brand Identity & Web Development" 
@@ -307,20 +336,34 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0B0908]/90 via-[#0B0908]/20 to-transparent pointer-events-none" />
 
-            {/* Bottom-right Title & Pill Badge */}
-            <div className="absolute bottom-6 sm:bottom-10 right-6 sm:right-10 flex flex-col items-end gap-3 text-right">
-              <h3 className="font-hammer text-[38px] sm:text-[50px] lg:text-[55px] text-[#F5F1ED] tracking-tight leading-none drop-shadow-md">
-                Aurelis
-              </h3>
-              <div className="px-6 py-2.5 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#F5F1ED] font-hammer text-[14px] sm:text-[20px] lg:text-[24px] tracking-wide">
-                Brand identity &amp; web development
+            {/* Bottom Content Bar: Visit Site on bottom-left, Title & Badge on bottom-right */}
+            <div className="absolute bottom-6 sm:bottom-10 left-6 sm:left-10 right-6 sm:right-10 flex flex-wrap-reverse sm:flex-row items-end justify-between gap-4 pointer-events-none z-20">
+              <a
+                href={projects[2].liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                aria-label="Visit Aurelis Dental Clinic live website (opens in new tab)"
+                className="pointer-events-auto inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#FF4D0A] hover:bg-[#ff6224] text-white font-mono text-[11px] sm:text-[13px] font-bold uppercase tracking-wider transition-all duration-200 shadow-lg hover:shadow-[0_0_20px_rgba(255,77,10,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <span>Visit Site</span>
+                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
+              </a>
+
+              <div className="flex flex-col items-end gap-3 text-right pointer-events-auto">
+                <h3 className="font-hammer text-[38px] sm:text-[50px] lg:text-[55px] text-[#F5F1ED] tracking-tight leading-none drop-shadow-md">
+                  Aurelis
+                </h3>
+                <div className="px-6 py-2.5 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#F5F1ED] font-hammer text-[14px] sm:text-[20px] lg:text-[24px] tracking-wide">
+                  Brand identity &amp; web development
+                </div>
               </div>
             </div>
 
-            <div className="absolute top-6 right-6 w-11 h-11 rounded-full bg-[#15100E]/80 backdrop-blur-md border border-white/[0.15] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+            <div className="absolute top-6 right-6 w-11 h-11 rounded-full bg-[#15100E]/80 backdrop-blur-md border border-white/[0.15] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none z-20">
               <ArrowUpRight className="w-5 h-5 text-[#F5F1ED] group-hover:text-[#FF8738] transition-colors" />
             </div>
-          </motion.a>
+          </motion.div>
         )}
 
         {/* Row 3: 3-Card Grid (Cake Studio, Drop Cult, AUREX) */}
@@ -331,8 +374,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
               if (!matchesFilter(card)) return null
               const isHovered = hoveredId === card.id
               return (
-                <motion.a 
-                  href={card.route}
+                <motion.div 
                   layout
                   key={card.id}
                   initial={{ opacity: 0, y: 20 }}
@@ -341,14 +383,20 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                   transition={{ duration: 0.4 }}
                   onMouseEnter={() => setHoveredId(card.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  onClick={(e) => handleCardClick(card, e)}
-                  aria-label={`View ${card.title} case study`}
                   data-featured-card="true"
                   data-cursor-text="VIEW PROJECT ↗"
-                  className={`relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/40 transition-all duration-500 group featured-project-card cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-2 focus-visible:ring-offset-black aspect-[452/481] shadow-xl block ${
+                  className={`relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/40 transition-all duration-500 group featured-project-card aspect-[452/481] shadow-xl block ${
                     hoveredId && !isHovered ? 'opacity-65 filter brightness-90' : 'opacity-100'
                   }`}
                 >
+                  {/* Full Card Case Study Overlay Link */}
+                  <a
+                    href={card.route}
+                    onClick={(e) => handleCardClick(card, e)}
+                    aria-label={`View ${card.title} case study`}
+                    className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-3xl"
+                  />
+
                   <img 
                     src={card.image} 
                     alt={card.alt} 
@@ -358,19 +406,34 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B0908]/90 via-transparent to-transparent pointer-events-none" />
 
-                  <div className="absolute bottom-6 left-6 flex flex-col items-start gap-2">
-                    <h4 className="font-hammer text-[18px] sm:text-[20px] text-[#F5F1ED] tracking-wide">
-                      {card.title}
-                    </h4>
-                    <div className="px-4 py-1.5 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#BDB4AE] font-mono text-[12px]">
-                      {card.categoryTag}
+                  {/* Bottom Content Bar: Title & Category on left, Visit Site CTA on right */}
+                  <div className="absolute bottom-5 sm:bottom-6 left-5 sm:left-6 right-5 sm:right-6 flex flex-wrap items-end justify-between gap-2.5 pointer-events-none z-20">
+                    <div className="flex flex-col items-start gap-1.5 pointer-events-auto">
+                      <h4 className="font-hammer text-[18px] sm:text-[20px] text-[#F5F1ED] tracking-wide">
+                        {card.title}
+                      </h4>
+                      <div className="px-3.5 py-1.5 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#BDB4AE] font-mono text-[11px] sm:text-[12px]">
+                        {card.categoryTag}
+                      </div>
                     </div>
+
+                    <a
+                      href={card.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label={`Visit ${card.title} live website (opens in new tab)`}
+                      className="pointer-events-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:py-2 rounded-full bg-[#FF4D0A] hover:bg-[#ff6224] text-white font-mono text-[11px] font-bold uppercase tracking-wider transition-all duration-200 shadow-md hover:shadow-[0_0_16px_rgba(255,77,10,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      <span>Visit Site</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 flex-shrink-0" />
+                    </a>
                   </div>
 
-                  <div className="absolute top-5 right-5 w-10 h-10 rounded-full bg-[#15100E]/80 backdrop-blur-md border border-white/[0.15] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="absolute top-5 right-5 w-10 h-10 rounded-full bg-[#15100E]/80 backdrop-blur-md border border-white/[0.15] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20">
                     <ArrowUpRight className="w-4 h-4 text-[#F5F1ED]" />
                   </div>
-                </motion.a>
+                </motion.div>
               )
             })}
 

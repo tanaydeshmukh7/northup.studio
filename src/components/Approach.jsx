@@ -1,20 +1,19 @@
 import React, { useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, CheckCircle2, ChevronDown } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { 
+  ArrowUpRight, 
+  CheckCircle2, 
+  Fingerprint, 
+  PenTool, 
+  Code2, 
+  Target, 
+  Layers, 
+  Cpu 
+} from 'lucide-react'
 import ServiceModal from './ServiceModal'
 
 export default function Approach({ onOpenContact, onNavigate }) {
   const shouldReduceMotion = useReducedMotion()
-
-  // Desktop active hovered/pinned card state
-  const [hoveredCard, setHoveredCard] = useState(null)
-  const [pinnedCard, setPinnedCard] = useState(null)
-
-  // Mobile single-open accordion state (null = all collapsed, string = opened service id)
-  const [mobileOpenId, setMobileOpenId] = useState(null)
-
-  // Mobile category filter for quick, clutter-free browsing
-  const [mobileCategory, setMobileCategory] = useState('ALL')
 
   // Service Detail Modal state
   const [detailModalService, setDetailModalService] = useState(null)
@@ -23,106 +22,118 @@ export default function Approach({ onOpenContact, onNavigate }) {
     {
       id: "branding",
       index: "01",
-      title: "Brand Identity",
+      title: "Branding",
       group: "BRAND & DESIGN",
-      tag: "STRATEGY & DESIGN",
-      desc: "Distinctive visual systems, brand guidelines, bespoke logotypes, and art direction that command attention and build lasting equity.",
+      tag: "IDENTITY & DIRECTION",
+      icon: Fingerprint,
+      iconMotion: "group-hover:scale-110",
+      desc: "We build distinctive brand identities that give businesses a recognisable voice, personality and direction.",
       fullDesc: "We craft cohesive, high-impact brand identities that cut through market noise. From foundational brand strategy and narrative to bespoke typography, iconography, color systems, and comprehensive brand guidelines, we ensure every touchpoint feels distinct and unforgettable.",
       deliverables: [
         "Visual Identity Systems",
-        "Logo & Iconography Suite",
-        "Brand Style Guides & Rules",
-        "Typography Curation"
+        "Logo Suite & Iconography",
+        "Brand Guidelines & Rules",
+        "Typography & Color Systems"
       ],
       timeline: "2-3 Weeks",
       slugRoute: "/services/brand-identity-design",
       outcomes: "Enduring visual authority, unified brand language across digital and print touchpoints."
     },
     {
-      id: "websites",
+      id: "design",
       index: "02",
-      title: "Websites & Web Apps",
+      title: "Design",
+      group: "BRAND & DESIGN",
+      tag: "CREATIVE & VISUAL",
+      icon: PenTool,
+      iconMotion: "group-hover:-rotate-12 group-hover:scale-110",
+      desc: "From digital visuals to creative campaigns, we turn ideas into thoughtful visual experiences.",
+      fullDesc: "Visually arresting digital and print collaterals that bridge contemporary design with refined studio craft. From promotional campaign visuals and editorial layouts to social asset suites and merchandise design.",
+      deliverables: [
+        "Creative Campaign Visuals",
+        "Editorial & Poster Design",
+        "Social Asset Systems",
+        "Marketing Collateral"
+      ],
+      timeline: "1-2 Weeks",
+      outcomes: "Scroll-stopping visual assets, gallery-grade artwork, and production-ready design systems."
+    },
+    {
+      id: "web-development",
+      index: "03",
+      title: "Web Development",
       group: "WEB & DIGITAL",
-      tag: "DIGITAL EXPERIENCES",
-      desc: "Immersive, motion-driven web experiences built on modern frameworks, engineered for high conversion, speed, and aesthetic excellence.",
+      tag: "PLATFORMS & SITES",
+      icon: Code2,
+      iconMotion: "group-hover:scale-110 group-hover:text-[#FF8738]",
+      desc: "We design and develop high-performance websites and digital experiences that turn visitors into customers.",
       fullDesc: "Modern digital flagships engineered with React, Next.js, and Three.js. We blend cutting-edge creative interaction, smooth kinetic motion, and responsive performance with robust headless architecture to create unforgettable digital destinations.",
       deliverables: [
-        "Custom React/Next.js Sites",
-        "Motion & 3D Web Design",
-        "Headless CMS Integration",
-        "Performance & SEO Tuning"
+        "Custom React & Next.js Sites",
+        "Motion & Interactive Design",
+        "Headless Architecture & CMS",
+        "Speed & Core Web Vitals SEO"
       ],
       timeline: "3-5 Weeks",
       slugRoute: "/services/web-design-development",
       outcomes: "Lightning-fast performance, award-winning aesthetics, and seamless user conversion flows."
     },
     {
-      id: "landing-pages",
-      index: "03",
-      title: "Landing Pages",
-      group: "WEB & DIGITAL",
-      tag: "CONVERSION & LAUNCH",
-      desc: "High-impact storytelling pages designed to convert cold traffic into loyal clients and launch products with maximum authority.",
-      fullDesc: "Targeted, conversion-focused landing experiences that combine persuasive editorial narrative, dynamic micro-interactions, and psychological friction-reduction. Engineered to maximize return on ad spend and launch new products with momentum.",
-      deliverables: [
-        "Product Launch Pages",
-        "SaaS Landing Pages",
-        "High-Conversion Funnels",
-        "A/B Testing Architecture"
-      ],
-      timeline: "1-2 Weeks",
-      outcomes: "High conversion rates, crystal-clear value propositions, and turnkey analytics integration."
-    },
-    {
-      id: "graphic-design",
+      id: "digital-marketing",
       index: "04",
-      title: "Graphic & Poster Design",
-      group: "BRAND & DESIGN",
-      tag: "EDITORIAL & VISUAL ART",
-      desc: "Bold poster series, digital illustrations, marketing collaterals, and print assets crafted with editorial precision and creative grit.",
-      fullDesc: "Visually arresting print and digital collaterals that bridge contemporary brutalist typography with refined studio craft. From promotional poster series and album artwork to social campaign packs and merchandise design.",
+      title: "Digital Marketing",
+      group: "WEB & DIGITAL",
+      tag: "GROWTH & REACH",
+      icon: Target,
+      iconMotion: "group-hover:rotate-45 group-hover:scale-110",
+      desc: "We help brands reach the right audience through strategic digital campaigns and meaningful online presence.",
+      fullDesc: "Data-informed digital campaigns that connect ambitious brands with their highest-value audience. We combine search engine visibility, paid media strategy, funnel conversion optimization, and brand narrative to drive compounding growth.",
       deliverables: [
-        "Poster & Cover Art",
-        "Social Campaign Assets",
-        "Editorial Layouts",
-        "Merchandise & Print Design"
+        "Targeted Campaign Strategy",
+        "Search Engine Optimization",
+        "Conversion Funnel Tuning",
+        "Analytics & Attribution"
       ],
-      timeline: "1-2 Weeks",
-      outcomes: "Scroll-stopping visual assets, gallery-grade artwork, and print-ready production files."
+      timeline: "Ongoing / Sprints",
+      outcomes: "Predictable customer acquisition, improved ROAS, and authoritative search visibility."
     },
     {
-      id: "ecommerce",
+      id: "content-creation",
       index: "05",
-      title: "E-Commerce",
-      group: "WEB & DIGITAL",
-      tag: "REVENUE & SCALE",
-      desc: "Frictionless direct-to-consumer online storefronts designed to elevate brand perception, streamline buying, and increase average order value.",
-      fullDesc: "Bespoke e-commerce architectures tailored for modern consumer brands. We build intuitive product catalogs, storytelling product pages, optimized one-click checkout flows, and automated inventory sync that turn visitors into repeat buyers.",
+      title: "Content Creation",
+      group: "BRAND & DESIGN",
+      tag: "STORY & MEDIA",
+      icon: Layers,
+      iconMotion: "group-hover:-translate-y-1 group-hover:scale-110",
+      desc: "We create purposeful content that captures attention, communicates your story and builds audience connection.",
+      fullDesc: "Strategic content assets crafted to articulate brand positioning and drive genuine engagement. From narrative editorial copy and brand messaging to dynamic social video collaterals and multi-platform media assets.",
       deliverables: [
-        "Shopify & Custom Stores",
-        "Product Showcase Pages",
-        "Checkout Flow Optimization",
-        "Payment & Inventory Flow"
+        "Brand Messaging & Copy",
+        "Editorial & Social Media Assets",
+        "Product Storytelling Content",
+        "Campaign Content Toolkits"
       ],
-      timeline: "3-4 Weeks",
-      outcomes: "Higher checkout completion rates, elevated brand premium, and frictionless payment processing."
+      timeline: "1-3 Weeks",
+      outcomes: "Cohesive brand storytelling, deeper audience loyalty, and multi-channel asset readiness."
     },
     {
-      id: "digital-solutions",
+      id: "ai-automation",
       index: "06",
-      title: "Digital Solutions",
+      title: "AI & Automation",
       group: "WEB & DIGITAL",
-      tag: "TECHNICAL EXECUTION",
-      desc: "Tailored digital infrastructure, custom interactive tools, and automated workflows built to scale your business operations effortlessly.",
-      fullDesc: "Custom web utilities, interactive client portals, internal dashboards, and third-party API integrations designed to eliminate operational bottlenecks and automate client interactions with precision.",
+      tag: "SYSTEMS & AGENTS",
+      icon: Cpu,
+      iconMotion: "group-hover:scale-110 group-hover:rotate-6",
+      desc: "We build intelligent AI-powered systems that automate repetitive work, streamline operations and help businesses work smarter.",
+      fullDesc: "Bespoke automation workflows and generative AI integrations that eliminate operational friction. We connect your digital ecosystem, build intelligent internal tooling, and automate client interactions with precision.",
       deliverables: [
-        "Custom Web Tools & Portals",
-        "Third-party API Integrations",
-        "Interactive Calculators",
-        "Cloud & Domain Deployment"
+        "Custom Workflow Automations",
+        "Intelligent AI Agents & Tools",
+        "API & Webhook Integrations",
+        "Operational Dashboards"
       ],
       timeline: "2-4 Weeks",
-      outcomes: "Automated business workflows, robust data pipelines, and scalable cloud architecture."
+      outcomes: "Eliminated operational bottlenecks, 10x faster response cycles, and scalable automated infrastructure."
     }
   ]
 
@@ -177,22 +188,6 @@ export default function Approach({ onOpenContact, onNavigate }) {
     { name: "Vite", icon: "/assets/icon-vite.png" },
   ]
 
-  // Toggle mobile accordion row (single-open accordion)
-  const toggleMobileRow = (id) => {
-    setMobileOpenId(prev => (prev === id ? null : id))
-  }
-
-  // Toggle desktop pinned state on click / keyboard
-  const toggleDesktopCard = (index) => {
-    setPinnedCard(prev => (prev === index ? null : index))
-  }
-
-  // Filtered services for mobile view
-  const mobileFilteredServices = servicesList.filter(s => {
-    if (mobileCategory === 'ALL') return true
-    return s.group === mobileCategory
-  })
-
   return (
     <section id="services" className="relative py-8 sm:py-12 px-2 sm:px-4 lg:px-6 max-w-[1400px] mx-auto scroll-mt-24 select-none">
       
@@ -204,20 +199,25 @@ export default function Approach({ onOpenContact, onNavigate }) {
       */}
       <div className="relative rounded-[26px] sm:rounded-[32px] overflow-hidden bg-[#0A0706] border border-white/10 shadow-[0_24px_65px_rgba(0,0,0,0.85)] text-white px-4 sm:px-8 lg:px-14 py-8 sm:py-12 lg:py-16">
         
-        {/* Background Atmosphere Layer using user's authentic bg asset */}
+        {/* Background Atmosphere Layer: Deep charcoal base, warm gradients & soft orange ambient light */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
           <img 
             src="/assets/bg.png" 
             alt="" 
             aria-hidden="true"
-            className="w-full h-full object-cover object-center select-none"
+            className="w-full h-full object-cover object-center select-none opacity-40 mix-blend-screen"
             loading="lazy"
             decoding="async"
           />
-          {/* Subtle dark overlay to preserve text readability while retaining fiery atmosphere */}
-          <div className="absolute inset-0 bg-[#0A0706]/85" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0706]/95 via-transparent to-[#0A0706]/95" />
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] lg:w-[1000px] h-[500px] bg-gradient-radial from-[#FF4D0A]/20 via-transparent to-transparent blur-[120px]" />
+          {/* Deep charcoal overlay maintaining text legibility while retaining warm amber atmosphere */}
+          <div className="absolute inset-0 bg-[#0A0706]/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0706] via-[#0D0907]/60 to-[#0A0706]" />
+          
+          {/* Top ambient radial glow */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/3 w-[900px] lg:w-[1200px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(255,77,10,0.18)_0%,rgba(255,135,56,0.06)_45%,transparent_75%)] blur-[100px]" />
+          
+          {/* Center ambient glow behind the service cards */}
+          <div className="absolute top-[38%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] lg:w-[900px] h-[500px] bg-[radial-gradient(circle_at_center,rgba(255,77,10,0.08)_0%,transparent_70%)] blur-[120px]" />
         </div>
 
         {/* Dramatic Layered Background Typography Watermark */}
@@ -228,346 +228,138 @@ export default function Approach({ onOpenContact, onNavigate }) {
           SERVICES
         </div>
 
-        {/* 1. Header: [ SERVICES & EXPERTISE ] + Creative Digital Studio */}
+        {/* 1. Header: [ SERVICES & EXPERTISE ] + Six disciplines. One direction. */}
         <motion.div 
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="relative z-10 max-w-[1100px] mb-6 sm:mb-8"
+          className="relative z-10 max-w-[1100px] mb-8 sm:mb-12"
         >
           <div className="inline-block font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-bold tracking-widest uppercase mb-3 px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/20">
             SERVICES &amp; EXPERTISE
           </div>
-          <h2 className="font-sans font-bold text-[30px] sm:text-[42px] lg:text-[50px] text-white tracking-tight leading-tight mb-2.5">
-            Creative Digital Studio
+          <h2 className="font-sans font-bold text-[32px] sm:text-[44px] lg:text-[54px] text-white tracking-tight leading-tight mb-3">
+            Six disciplines. One direction.
           </h2>
-          <p className="font-mono text-white/80 text-[13px] sm:text-[14px] lg:text-[15px] max-w-[780px] leading-relaxed">
-            We build bold digital experiences, distinctive brand identities, and custom web applications for ambitious businesses across India and worldwide. Based in Pune, we operate nationwide with clients in Mumbai, Bengaluru, Delhi NCR, Hyderabad, and beyond.
+          <p className="font-mono text-white/80 text-[13px] sm:text-[15px] lg:text-[16px] max-w-[780px] leading-relaxed">
+            Different disciplines. One shared purpose — helping ambitious businesses move forward.
           </p>
         </motion.div>
 
         {/* 
           ========================================================================
-          2. DESKTOP — COMPACT HOVER-REVEAL SERVICE CARDS (md+ screens)
-          3-column on wide desktop, 2-column on medium screens.
-          Default state: compact (~110-120px height) showing index, tag, title & indicator.
-          Hover/Pin state: reveals short description, deliverables, and direct actions.
+          2. THE SIX CORE DISCIPLINES SHOWCASE (3x2 Desktop, 2x3 Tablet, 1x6 Mobile)
+          Clean 6-card layout with always-visible descriptions and refined motion.
           ========================================================================
         */}
-        <div className="relative z-10 hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5 items-start mb-8 sm:mb-12">
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch mb-10 sm:mb-16">
           {servicesList.map((service, index) => {
-            const isHovered = hoveredCard === index
-            const isPinned = pinnedCard === index
-            const isExpanded = isHovered || isPinned
+            const IconComponent = service.icon
 
             return (
               <motion.div
                 key={service.id}
-                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-20px" }}
-                transition={{ duration: 0.35, delay: index * 0.05, ease: "easeOut" }}
-                role="button"
-                tabIndex={0}
-                aria-expanded={isExpanded}
-                aria-controls={`service-desc-${service.id}`}
-                onMouseEnter={() => setHoveredCard(index)}
-                onMouseLeave={() => setHoveredCard(null)}
-                onClick={() => toggleDesktopCard(index)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    toggleDesktopCard(index)
-                  }
-                }}
-                data-cursor="hover"
-                className={`group relative rounded-2xl p-5 lg:p-6 transition-colors duration-300 text-left border cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] ${
-                  isExpanded
-                    ? 'bg-[#18110E] border-[#FF4D0A]/70 shadow-[0_12px_36px_rgba(255,77,10,0.18)]'
-                    : 'bg-[#120D0A]/85 border-white/[0.08] hover:border-[#FF4D0A]/40 hover:bg-[#150F0D]'
-                }`}
+                viewport={{ once: true, margin: "-30px" }}
+                whileHover={shouldReduceMotion ? {} : { y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
+                transition={{ duration: 0.4, delay: index * 0.06, ease: "easeOut" }}
+                className="group relative rounded-2xl sm:rounded-3xl p-6 sm:p-7 bg-[#120D0A]/90 backdrop-blur-md border border-white/[0.08] hover:border-[#FF4D0A]/60 shadow-lg hover:shadow-[0_16px_40px_rgba(255,77,10,0.14)] transition-all duration-300 flex flex-col justify-between"
               >
-                {/* Compact Default Header: Index, Tag, Title & Subtle Micro Arrow */}
-                <div className="flex items-center justify-between gap-3 mb-2.5">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[12px] lg:text-[13px] font-bold text-[#FF8738]">
-                      {service.index}
-                    </span>
-                    <span className="font-mono text-[10px] lg:text-[11px] font-semibold tracking-wider uppercase text-white/50 px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.06]">
-                      {service.tag}
-                    </span>
-                  </div>
-
-                  {/* Micro Interaction Arrow Indicator */}
-                  <div 
-                    className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
-                      isExpanded
-                        ? 'bg-[#FF4D0A] text-white rotate-45 scale-110 shadow-[0_0_12px_rgba(255,77,10,0.5)]'
-                        : 'bg-white/5 border border-white/10 text-white/60 group-hover:text-white group-hover:border-white/30'
-                    }`}
-                  >
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-
-                {/* Service Title */}
-                <h3 className={`font-jaro text-[22px] lg:text-[25px] uppercase tracking-wide transition-colors duration-200 leading-tight ${
-                  isExpanded ? 'text-white' : 'text-white/95 group-hover:text-white'
-                }`}>
-                  {service.title}
-                </h3>
-
-                {/* Micro hint in compact state */}
-                {!isExpanded && (
-                  <div className="mt-2.5 flex items-center gap-1.5 font-mono text-[10px] text-white/40 group-hover:text-[#FF8738]/80 transition-colors">
-                    <span>{service.deliverables.length} Key Deliverables · Hover to reveal</span>
-                  </div>
-                )}
-
-                {/* Controlled Smooth Expansion on Hover / Pin */}
-                <motion.div
-                  id={`service-desc-${service.id}`}
-                  initial={false}
-                  animate={{
-                    height: isExpanded ? 'auto' : 0,
-                    opacity: isExpanded ? 1 : 0
-                  }}
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0 }
-                      : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }
-                  }
-                  className="overflow-hidden"
-                >
-                  <div className="pt-3.5 mt-3 border-t border-white/[0.08]">
-                    {/* Short Description */}
-                    <p className="font-mono text-[12px] lg:text-[13px] text-white/80 leading-relaxed mb-3.5">
-                      {service.desc}
-                    </p>
-
-                    {/* Deliverables List */}
-                    <div className="space-y-1.5 mb-4">
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-[#FF8738] font-bold mb-1">
-                        Key Capabilities:
-                      </div>
-                      {service.deliverables.map((item, dIdx) => (
-                        <div key={dIdx} className="flex items-center gap-2 text-white/85 font-mono text-[11px] lg:text-[12px]">
-                          <CheckCircle2 className="w-3 h-3 text-[#FF4D0A] flex-shrink-0" />
-                          <span>{item}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Dual Action Buttons: Primary Start Project & Secondary Full Specs */}
+                <div>
+                  {/* Card Header: Index Pill, Category Tag & Distinctive Icon */}
+                  <div className="flex items-center justify-between gap-3 mb-5">
                     <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          onOpenContact(`Service Inquiry: ${service.title}`)
-                        }}
-                        data-cursor="hover"
-                        className="flex-1 py-2 px-3 rounded-xl font-mono text-[11px] lg:text-[12px] font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 bg-[#FF4D0A] hover:bg-[#ff6224] text-white shadow-md active:scale-95"
-                      >
-                        <span>Start a Project</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </button>
-
-                      {service.slugRoute ? (
-                        <a
-                          href={service.slugRoute}
-                          onClick={(e) => {
-                            if (onNavigate) {
-                              e.preventDefault()
-                              onNavigate(service.slugRoute)
-                            }
-                          }}
-                          data-cursor="hover"
-                          title="View complete specifications and case studies"
-                          aria-label={`View complete ${service.title} service guide and specifications`}
-                          className="py-2 px-3 rounded-xl font-mono text-[11px] lg:text-[12px] font-medium uppercase tracking-wider transition-colors duration-200 bg-white/5 hover:bg-white/10 text-[#FF8A3D] hover:text-white border border-[#FF8A3D]/30 inline-flex items-center gap-1"
-                        >
-                          <span>Guide</span>
-                          <ArrowUpRight className="w-3 h-3" />
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            setDetailModalService(service)
-                          }}
-                          data-cursor="hover"
-                          title="View complete specifications and turnaround"
-                          className="py-2 px-3 rounded-xl font-mono text-[11px] lg:text-[12px] font-medium uppercase tracking-wider transition-colors duration-200 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10"
-                        >
-                          Specs
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </motion.div>
-              </motion.div>
-            )
-          })}
-        </div>
-
-        {/* 
-          ========================================================================
-          3. MOBILE — TOUCH ACCORDION (< md screens)
-          Category filter pills + single-open tap-to-expand list
-          ========================================================================
-        */}
-        <div className="relative z-10 block md:hidden mb-8">
-          
-          {/* Lightweight Filter Header for quick mobile categorization */}
-          <div className="flex items-center gap-1.5 mb-3.5 overflow-x-auto no-scrollbar pb-1">
-            {[
-              { id: 'ALL', label: 'ALL (6)' },
-              { id: 'BRAND & DESIGN', label: 'BRAND & DESIGN (2)' },
-              { id: 'WEB & DIGITAL', label: 'WEB & DIGITAL (4)' },
-            ].map(cat => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setMobileCategory(cat.id)}
-                className={`flex-shrink-0 px-3 py-1.5 rounded-full font-mono text-[10px] font-semibold tracking-wider uppercase transition-colors ${
-                  mobileCategory === cat.id
-                    ? 'bg-[#FF4D0A] text-white shadow-sm'
-                    : 'bg-white/5 text-white/60 border border-white/10 hover:text-white'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Accordion Rows */}
-          <div className="space-y-2">
-            {mobileFilteredServices.map((service) => {
-              const isOpen = mobileOpenId === service.id
-              return (
-                <div
-                  key={service.id}
-                  className={`rounded-2xl transition-all duration-200 border overflow-hidden ${
-                    isOpen
-                      ? 'bg-[#18110E] border-[#FF4D0A]/70 shadow-lg'
-                      : 'bg-[#120D0A]/90 border-white/[0.08]'
-                  }`}
-                >
-                  {/* Full-width Touch-Target Toggle Button */}
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={`mobile-desc-${service.id}`}
-                    onClick={() => toggleMobileRow(service.id)}
-                    className="w-full p-4 flex items-center justify-between text-left gap-3 outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A]"
-                  >
-                    <div className="flex flex-col items-start gap-1">
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-[11px] font-bold text-[#FF8738]">
-                          {service.index}
-                        </span>
-                        <span className="font-mono text-[10px] uppercase text-white/50 tracking-wider">
-                          {service.tag}
-                        </span>
-                      </div>
-                      <span className="font-jaro text-[20px] uppercase tracking-wide text-white leading-tight">
-                        {service.title}
+                      <span className="font-mono text-[12px] sm:text-[13px] font-bold text-[#FF8738] px-2.5 py-0.5 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/20">
+                        {service.index}
+                      </span>
+                      <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase text-white/50 px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.06]">
+                        {service.tag}
                       </span>
                     </div>
 
-                    {/* Rotating Indicator */}
-                    <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
-                        isOpen
-                          ? 'bg-[#FF4D0A] text-white rotate-180'
-                          : 'bg-white/5 border border-white/10 text-white/60'
-                      }`}
-                    >
-                      <ChevronDown className="w-4 h-4" />
+                    {/* Service Icon with Distinctive Micro-Interaction */}
+                    <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 group-hover:border-[#FF4D0A]/50 group-hover:bg-[#FF4D0A]/15 flex items-center justify-center transition-all duration-300 text-[#FF8738] group-hover:text-white shadow-inner">
+                      <IconComponent className={`w-5 h-5 transition-transform duration-300 ${service.iconMotion}`} />
                     </div>
+                  </div>
+
+                  {/* Service Title */}
+                  <h3 className="font-jaro text-[26px] sm:text-[28px] uppercase tracking-wide text-white group-hover:text-white transition-colors leading-tight mb-3">
+                    {service.title}
+                  </h3>
+
+                  {/* Always-Visible Description */}
+                  <p className="font-mono text-[13px] sm:text-[13.5px] text-white/75 leading-relaxed mb-5">
+                    {service.desc}
+                  </p>
+
+                  {/* Key Capabilities / Deliverables Pills */}
+                  <div className="space-y-1.5 mb-6">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-[#FF8738] font-bold mb-1.5">
+                      Key Deliverables:
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {service.deliverables.map((item, dIdx) => (
+                        <span 
+                          key={dIdx}
+                          className="font-mono text-[10px] sm:text-[11px] text-white/70 bg-white/[0.03] border border-white/[0.08] px-2.5 py-1 rounded-md flex items-center gap-1.5"
+                        >
+                          <span className="w-1 h-1 rounded-full bg-[#FF4D0A]" />
+                          <span>{item}</span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Card Action Footer */}
+                <div className="pt-4 border-t border-white/[0.08] flex items-center gap-2 mt-auto">
+                  <button
+                    type="button"
+                    onClick={() => onOpenContact(`Service Inquiry: ${service.title}`)}
+                    data-cursor="hover"
+                    aria-label={`Start a project with Northup Studio for ${service.title}`}
+                    className="flex-1 py-2.5 px-3 rounded-xl font-mono text-[11px] sm:text-[12px] font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 bg-[#FF4D0A] hover:bg-[#ff6224] text-white shadow-md active:scale-95"
+                  >
+                    <span>Start a Project</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
 
-                  {/* Animated Accordion Content */}
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={`mobile-desc-${service.id}`}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={
-                          shouldReduceMotion
-                            ? { duration: 0 }
-                            : { duration: 0.24, ease: [0.16, 1, 0.3, 1] }
+                  {service.slugRoute ? (
+                    <a
+                      href={service.slugRoute}
+                      onClick={(e) => {
+                        if (onNavigate) {
+                          e.preventDefault()
+                          onNavigate(service.slugRoute)
                         }
-                        className="overflow-hidden"
-                      >
-                        <div className="px-4 pb-4 pt-1 border-t border-white/[0.08]">
-                          {/* Short Description */}
-                          <p className="font-mono text-[12px] text-white/80 leading-relaxed mb-3 mt-2">
-                            {service.desc}
-                          </p>
-
-                          {/* Deliverables List */}
-                          <div className="space-y-1.5 mb-4">
-                            <div className="font-mono text-[10px] uppercase tracking-wider text-[#FF8738] font-bold mb-1">
-                              Key Deliverables:
-                            </div>
-                            {service.deliverables.map((item, dIdx) => (
-                              <div key={dIdx} className="flex items-center gap-2 text-white/85 font-mono text-[11px]">
-                                <CheckCircle2 className="w-3 h-3 text-[#FF4D0A] flex-shrink-0" />
-                                <span>{item}</span>
-                              </div>
-                            ))}
-                          </div>
-
-                          {/* Action Buttons */}
-                          <div className="flex flex-col gap-2">
-                            <button
-                              type="button"
-                              onClick={() => onOpenContact(`Service Inquiry: ${service.title}`)}
-                              className="w-full py-2.5 px-4 rounded-xl font-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 bg-[#FF4D0A] text-white shadow-md active:scale-95"
-                            >
-                              <span>Start a Project</span>
-                              <ArrowUpRight className="w-3.5 h-3.5" />
-                            </button>
-
-                            {service.slugRoute && (
-                              <a
-                                href={service.slugRoute}
-                                aria-label={`Read ${service.title} service page`}
-                                onClick={(e) => {
-                                  if (onNavigate) {
-                                    e.preventDefault()
-                                    onNavigate(service.slugRoute)
-                                  }
-                                }}
-                                className="w-full py-2.5 px-3 rounded-xl font-mono text-[11px] font-bold uppercase tracking-wider text-center text-[#FF8A3D] hover:text-white bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 flex items-center justify-center gap-1.5 transition-colors"
-                              >
-                                <span>Read {service.title} Page</span>
-                                <ArrowUpRight className="w-3.5 h-3.5" />
-                              </a>
-                            )}
-
-                            <button
-                              type="button"
-                              onClick={() => setDetailModalService(service)}
-                              className="w-full py-2 px-3 rounded-xl font-mono text-[11px] uppercase tracking-wider text-center text-white/60 hover:text-white bg-white/5 border border-white/10"
-                            >
-                              View Quick Specs
-                            </button>
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                      }}
+                      data-cursor="hover"
+                      title="View complete specifications and case studies"
+                      aria-label={`View complete ${service.title} service guide and specifications`}
+                      className="py-2.5 px-3 rounded-xl font-mono text-[11px] sm:text-[12px] font-medium uppercase tracking-wider transition-colors duration-200 bg-white/5 hover:bg-white/10 text-[#FF8A3D] hover:text-white border border-[#FF8A3D]/30 inline-flex items-center gap-1"
+                    >
+                      <span>Guide</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setDetailModalService(service)}
+                      data-cursor="hover"
+                      title="View complete specifications and turnaround"
+                      aria-label={`View detailed specifications for ${service.title}`}
+                      className="py-2.5 px-3 rounded-xl font-mono text-[11px] sm:text-[12px] font-medium uppercase tracking-wider transition-colors duration-200 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10"
+                    >
+                      <span>Specs</span>
+                    </button>
+                  )}
                 </div>
-              )
-            })}
-          </div>
+              </motion.div>
+            )
+          })}
         </div>
 
         {/* 3. Monumental Typography Artwork: IDEAS INTO IMPACT */}
