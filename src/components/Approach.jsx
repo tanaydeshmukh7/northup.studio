@@ -6,6 +6,7 @@ import {
   ChevronRight 
 } from 'lucide-react'
 import ServiceModal from './ServiceModal'
+import ImpactStorytelling from './ImpactStorytelling'
 
 export default function Approach({ onOpenContact, onNavigate }) {
   const shouldReduceMotion = useReducedMotion()
@@ -517,13 +518,8 @@ export default function Approach({ onOpenContact, onNavigate }) {
 
         </div>
 
-        {/* 3. Monumental Typography Artwork: IDEAS INTO IMPACT */}
-        <div className="relative z-10 my-4 sm:my-8 select-none overflow-hidden">
-          <h2 className="font-anton text-[clamp(3.6rem,8.8vw,8rem)] leading-[0.88] uppercase tracking-wide text-white drop-shadow-[0_8px_45px_rgba(0,0,0,0.95)]">
-            IDEAS<br />
-            INTO IMPACT
-          </h2>
-        </div>
+        {/* 3. Pinned Scroll-Driven Storytelling Narrative (GSAP ScrollTrigger) */}
+        <ImpactStorytelling />
 
         {/* 4. Methodology & Process Grid: 3 Stats Badges + [01] OUR APPROACH + [02] HOW WE WORK */}
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch mb-10 sm:mb-14">
