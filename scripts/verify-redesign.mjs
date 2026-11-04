@@ -3,7 +3,6 @@ import http from 'http'
 import fs from 'fs'
 import path from 'path'
 
-// Helper to serve dist directory
 function createStaticServer(distDir, port) {
   const mimeTypes = {
     '.html': 'text/html',
@@ -58,7 +57,7 @@ async function runAudit() {
     fs.mkdirSync(screenshotsDir, { recursive: true })
   }
 
-  const port = 4178
+  const port = 4182
   console.log(`Starting static server on port ${port}...`)
   const server = await createStaticServer(distDir, port)
   const baseUrl = `http://localhost:${port}`
@@ -69,6 +68,7 @@ async function runAudit() {
   const results = {
     visitButtons: [],
     serviceCards: [],
+    flipInteraction: null,
     consoleErrors: [],
     responsiveChecks: {}
   }
@@ -90,7 +90,7 @@ async function runAudit() {
       }
     })
 
-    // Abort external fonts to guarantee fast, deterministic load
+    // Abort external fonts to guarantee fast, deterministic local load
     await pageDesktop.route('**fonts.googleapis.com/**', route => route.abort())
     await pageDesktop.route('**fonts.gstatic.com/**', route => route.abort())
 
@@ -202,12 +202,38 @@ async function runAudit() {
       })
     }
 
-    // Take Desktop Services screenshot
+    // Take Desktop Services screenshot (Front Face)
     await pageDesktop.screenshot({
       path: path.join(screenshotsDir, 'services-desktop.png'),
       animations: 'disabled'
     })
     console.log('  ✓ Saved screenshot: services-desktop.png')
+
+    // Test 3D Flip Card Interaction
+    console.log('\nTesting 3D Flip Card Interaction on Branding & Web Dev cards...')
+    const brandingCard = servicesSection.locator('[aria-label*="Branding discipline card"]').first()
+    await brandingCard.click()
+    await pageDesktop.waitForTimeout(600)
+
+    const deliverablesHeader = await servicesSection.locator('text=Branding // DELIVERABLES').first().isVisible()
+    console.log(`  ✓ Flipped Branding card. Deliverables header visible: ${deliverablesHeader}`)
+    results.flipInteraction = deliverablesHeader
+
+    // Flip Web Dev card as well for dual inspection screenshot
+    const webDevCard = servicesSection.locator('[aria-label*="Web Development discipline card"]').first()
+    await webDevCard.click()
+    await pageDesktop.waitForTimeout(600)
+
+    await pageDesktop.screenshot({
+      path: path.join(screenshotsDir, 'services-desktop-flipped.png'),
+      animations: 'disabled'
+    })
+    console.log('  ✓ Saved screenshot: services-desktop-flipped.png')
+
+    // Flip back
+    await brandingCard.click()
+    await webDevCard.click()
+    await pageDesktop.waitForTimeout(500)
 
     await contextDesktop.close()
 
@@ -229,7 +255,6 @@ async function runAudit() {
     await tabletServices.scrollIntoViewIfNeeded()
     await pageTablet.waitForTimeout(500)
 
-    // Check for horizontal overflow
     const tabletOverflow = await pageTablet.evaluate(() => {
       return document.documentElement.scrollWidth > window.innerWidth
     })
@@ -273,7 +298,6 @@ async function runAudit() {
     await mobileServices.scrollIntoViewIfNeeded()
     await pageMobile.waitForTimeout(500)
 
-    // Check descriptions are visible without any interaction
     const mobileFirstDesc = await pageMobile.locator(`text=${expectedDisciplines[0].desc}`).first().isVisible()
     console.log(`  Mobile discipline description always visible without hover: ${mobileFirstDesc}`)
     results.responsiveChecks.mobileDescAlwaysVisible = mobileFirstDesc
@@ -303,13 +327,12 @@ async function runAudit() {
   console.log('AUDIT SUMMARY:')
   console.log(`Visit Site CTAs Verified: ${results.visitButtons.filter(b => b.found).length} / 5`)
   console.log(`Service Cards Verified: ${results.serviceCards.filter(c => c.titleVisible && c.descVisible).length} / 6`)
+  console.log(`3D Flip Interaction: ${results.flipInteraction ? 'SUCCESS' : 'FAILED'}`)
   console.log(`Console Errors: ${results.consoleErrors.length}`)
   console.log(`Tablet Overflow: ${results.responsiveChecks.tabletOverflow}`)
   console.log(`Mobile Overflow: ${results.responsiveChecks.mobileOverflow}`)
   console.log(`Mobile Always Visible: ${results.responsiveChecks.mobileDescAlwaysVisible}`)
   console.log('========================================\n')
-
-  fs.writeFileSync('scripts/audit-results.json', JSON.stringify(results, null, 2))
 }
 
 runAudit().catch(err => {

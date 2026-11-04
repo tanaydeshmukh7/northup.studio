@@ -1,72 +1,344 @@
 import React, { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { 
-  ArrowUpRight, 
-  Fingerprint, 
-  PenTool, 
-  Code2, 
-  Target, 
-  Layers, 
-  Cpu 
-} from 'lucide-react'
+import { ArrowUpRight, RotateCcw, Sparkles } from 'lucide-react'
 import ServiceModal from './ServiceModal'
 
 export default function Approach({ onOpenContact, onNavigate }) {
   const shouldReduceMotion = useReducedMotion()
 
+  // Track which card is currently flipped on user interaction (null = none)
+  const [flippedCards, setFlippedCards] = useState({})
+
+  // Toggle card flip state on click or keypress
+  const toggleFlip = (id) => {
+    setFlippedCards(prev => ({
+      ...prev,
+      [id]: !prev[id]
+    }))
+  }
+
   // Service Detail Modal state (preserved for backward compatibility)
   const [detailModalService, setDetailModalService] = useState(null)
 
-  const servicesList = [
+  const disciplines = [
     {
       id: "branding",
       index: "01",
+      number: "01 / 06",
+      tag: "IDENTITY & DIRECTION",
       title: "Branding",
-      icon: Fingerprint,
-      iconMotion: "group-hover:scale-105",
       desc: "We build distinctive brand identities that give businesses a recognisable voice, personality and direction.",
+      colSpan: "lg:col-span-7",
+      minHeight: "min-h-[480px] sm:min-h-[500px]",
+      outcomes: [
+        "Visual identity systems & usage architecture",
+        "Primary & secondary logotype suites (vector & SVG)",
+        "Editorial brand guidelines & typography curation",
+        "Production-ready digital & print master assets"
+      ]
     },
     {
       id: "design",
       index: "02",
+      number: "02 / 06",
+      tag: "CREATIVE & ART DIRECTION",
       title: "Design",
-      icon: PenTool,
-      iconMotion: "group-hover:-rotate-6 group-hover:scale-105",
       desc: "From digital visuals to creative campaigns, we turn ideas into thoughtful visual experiences.",
+      colSpan: "lg:col-span-5",
+      minHeight: "min-h-[480px] sm:min-h-[500px]",
+      outcomes: [
+        "Digital visual communication & campaign art direction",
+        "Editorial poster layouts, collaterals & merchandise",
+        "Kinetic motion graphic assets for digital channels",
+        "Comprehensive design tokens & visual components"
+      ]
     },
     {
       id: "web-development",
       index: "03",
+      number: "03 / 06",
+      tag: "DIGITAL EXPERIENCES",
       title: "Web Development",
-      icon: Code2,
-      iconMotion: "group-hover:scale-105 group-hover:text-[#FF8738]",
       desc: "We design and develop high-performance websites and digital experiences that turn visitors into customers.",
+      colSpan: "lg:col-span-7",
+      minHeight: "min-h-[480px] sm:min-h-[500px]",
+      outcomes: [
+        "Custom React, Next.js & Three.js digital platforms",
+        "Sub-second speed & Core Web Vitals performance tuning",
+        "Headless CMS architecture & turnkey client editing",
+        "Responsive kinetic motion & interactive web design"
+      ]
     },
     {
       id: "digital-marketing",
       index: "04",
+      number: "04 / 06",
+      tag: "GROWTH & REACH",
       title: "Digital Marketing",
-      icon: Target,
-      iconMotion: "group-hover:rotate-12 group-hover:scale-105",
       desc: "We help brands reach the right audience through strategic digital campaigns and meaningful online presence.",
+      colSpan: "lg:col-span-5",
+      minHeight: "min-h-[480px] sm:min-h-[500px]",
+      outcomes: [
+        "Audience targeting & multi-channel campaign strategy",
+        "Search engine visibility (SEO) & domain compounding",
+        "Conversion funnel optimization & friction reduction",
+        "Attribution modeling & weekly performance analytics"
+      ]
     },
     {
       id: "content-creation",
       index: "05",
+      number: "05 / 06",
+      tag: "STORY & MEDIA",
       title: "Content Creation",
-      icon: Layers,
-      iconMotion: "group-hover:-translate-y-1 group-hover:scale-105",
       desc: "We create purposeful content that captures attention, communicates your story and builds audience connection.",
+      colSpan: "lg:col-span-6",
+      minHeight: "min-h-[480px] sm:min-h-[500px]",
+      outcomes: [
+        "Brand narrative, editorial copywriting & positioning",
+        "High-impact photography & visual campaign packs",
+        "Multi-platform social video & motion storytelling",
+        "Production-ready digital asset libraries"
+      ]
     },
     {
       id: "ai-automation",
       index: "06",
+      number: "06 / 06",
+      tag: "SYSTEMS & INTELLIGENCE",
       title: "AI & Automation",
-      icon: Cpu,
-      iconMotion: "group-hover:scale-105 group-hover:rotate-6",
       desc: "We build intelligent AI-powered systems that automate repetitive work, streamline operations and help businesses work smarter.",
+      colSpan: "lg:col-span-6",
+      minHeight: "min-h-[480px] sm:min-h-[500px]",
+      outcomes: [
+        "Custom process automation & repetitive work elimination",
+        "Intelligent AI agent workflows & internal copilots",
+        "Third-party API, webhook & CRM synchronization",
+        "Real-time operational data pipelines & dashboards"
+      ]
     }
   ]
+
+  // Render bespoke visual graphics for each discipline
+  const renderVisual = (id) => {
+    switch (id) {
+      case 'branding':
+        return (
+          <div className="relative w-full h-[180px] sm:h-[210px] rounded-xl overflow-hidden bg-black/40 border border-white/[0.06] p-4 flex items-center justify-center select-none group-hover:border-[#FF4D0A]/30 transition-colors">
+            {/* Identity Geometry Grid */}
+            <svg className="absolute inset-0 w-full h-full opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="branding-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="0.5" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#branding-grid)" />
+            </svg>
+            
+            {/* Monogram Construction Mark */}
+            <div className="relative flex items-center justify-center">
+              {/* Outer guide circle */}
+              <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-full border border-dashed border-[#FF4D0A]/40 flex items-center justify-center animate-[spin_40s_linear_infinite]" />
+              {/* Secondary angle axis */}
+              <div className="absolute w-40 h-px bg-white/20 rotate-45" />
+              <div className="absolute w-40 h-px bg-white/20 -rotate-45" />
+              
+              {/* Central Geometric Emblem */}
+              <div className="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#1C1310] to-[#0A0706] border border-[#FF4D0A]/60 flex items-center justify-center shadow-[0_0_30px_rgba(255,77,10,0.2)] group-hover:scale-105 transition-transform duration-500">
+                <span className="font-anton text-[32px] sm:text-[38px] text-[#F5F1ED] tracking-wider">
+                  N<span className="text-[#FF4D0A]">/</span>S
+                </span>
+              </div>
+            </div>
+
+            {/* Corner Caliper Labels */}
+            <div className="absolute top-2.5 left-3 font-mono text-[9px] uppercase tracking-widest text-white/40">
+              AXIS // 45.00°
+            </div>
+            <div className="absolute bottom-2.5 right-3 font-mono text-[9px] uppercase tracking-widest text-[#FF8738]">
+              GRID // SYSTEM-01
+            </div>
+          </div>
+        )
+
+      case 'design':
+        return (
+          <div className="relative w-full h-[180px] sm:h-[210px] rounded-xl overflow-hidden bg-black/40 border border-white/[0.06] p-4 flex flex-col justify-between select-none group-hover:border-[#FF4D0A]/30 transition-colors">
+            {/* Typographic Poster Layout Form */}
+            <div className="flex items-start justify-between">
+              <span className="font-mono text-[10px] text-white/40 tracking-widest uppercase">
+                FORM // SCALE
+              </span>
+              <span className="w-2 h-2 rounded-full bg-[#FF4D0A]" />
+            </div>
+
+            <div className="relative z-10 my-auto text-left">
+              <div className="font-anton text-[36px] sm:text-[44px] leading-[0.88] text-white/90 uppercase tracking-tight">
+                TYPE<br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FF8738] to-[#FF4D0A]">
+                  &amp; CRAFT
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-2 border-t border-white/[0.08] font-mono text-[9px] text-white/50 tracking-wider">
+              <span>EDITORIAL 02</span>
+              <span>100% VECTOR</span>
+            </div>
+          </div>
+        )
+
+      case 'web-development':
+        return (
+          <div className="relative w-full h-[180px] sm:h-[210px] rounded-xl overflow-hidden bg-black/50 border border-white/[0.08] p-3.5 flex flex-col justify-between select-none group-hover:border-[#FF4D0A]/30 transition-colors">
+            {/* Dark Studio Browser Chrome */}
+            <div className="flex items-center justify-between pb-2.5 border-b border-white/[0.08]">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]/80" />
+              </div>
+              <div className="px-3 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[10px] text-white/60">
+                northup.studio/engine
+              </div>
+              <div className="w-2 h-2 rounded-full bg-[#27C93F] animate-pulse" />
+            </div>
+
+            {/* Code / Visual Blueprint Simulation */}
+            <div className="font-mono text-[11px] sm:text-[11.5px] leading-relaxed text-left text-white/70 py-1 space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="text-[#FF8738]">const</span>
+                <span className="text-white">experience</span>
+                <span className="text-white/40">=</span>
+                <span className="text-[#FF4D0A]">new</span>
+                <span className="text-white">FlagshipEngine()</span>
+              </div>
+              <div className="flex items-center gap-2 pl-3 text-white/50">
+                <span>await experience.render3D({'{'} fps: 60 {'}'})</span>
+              </div>
+              <div className="flex items-center gap-2 text-white/40 text-[10px]">
+                <span className="text-[#27C93F]">✓</span> Core Web Vitals: 100/100 · 0ms CLS
+              </div>
+            </div>
+
+            {/* Viewport Meta Bar */}
+            <div className="flex items-center justify-between pt-2 border-t border-white/[0.06] font-mono text-[9px] text-[#FF8738]">
+              <span>REACT 18 · THREE.JS · TAILWIND</span>
+              <span>DEPLOYED ↗</span>
+            </div>
+          </div>
+        )
+
+      case 'digital-marketing':
+        return (
+          <div className="relative w-full h-[180px] sm:h-[210px] rounded-xl overflow-hidden bg-black/40 border border-white/[0.06] p-4 flex flex-col justify-between select-none group-hover:border-[#FF4D0A]/30 transition-colors">
+            {/* Signal Sweep & Growth Reticle */}
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[10px] text-white/40 tracking-widest uppercase">
+                RADAR // COMPOUNDING
+              </span>
+              <span className="font-mono text-[10px] text-[#27C93F] font-bold">
+                +280% ROAS
+              </span>
+            </div>
+
+            {/* Dynamic Sweep Visualization */}
+            <div className="relative flex items-center justify-center my-auto">
+              <div className="w-24 h-24 rounded-full border border-white/10 flex items-center justify-center">
+                <div className="w-16 h-16 rounded-full border border-[#FF4D0A]/30 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full bg-[#FF4D0A]/20 flex items-center justify-center">
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#FF4D0A]" />
+                  </div>
+                </div>
+              </div>
+              {/* Crosshair lines */}
+              <div className="absolute w-32 h-px bg-white/10" />
+              <div className="absolute h-32 w-px bg-white/10" />
+            </div>
+
+            <div className="flex items-center justify-between pt-2 border-t border-white/[0.08] font-mono text-[9px] text-white/50 tracking-wider">
+              <span>SEO · PERFORMANCE ADS</span>
+              <span>MEASURED</span>
+            </div>
+          </div>
+        )
+
+      case 'content-creation':
+        return (
+          <div className="relative w-full h-[180px] sm:h-[210px] rounded-xl overflow-hidden bg-black/40 border border-white/[0.06] p-4 flex flex-col justify-between select-none group-hover:border-[#FF4D0A]/30 transition-colors">
+            {/* Cinematic Film Frame Marks */}
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[10px] text-white/40 tracking-widest uppercase">
+                CINEMATIC // 16:9
+              </span>
+              <span className="font-mono text-[10px] text-[#FF8738]">
+                24 FPS
+              </span>
+            </div>
+
+            {/* Layered Media Plates */}
+            <div className="relative w-full h-16 my-auto flex items-center justify-center">
+              <div className="absolute w-44 h-12 rounded-lg bg-white/[0.03] border border-white/10 -rotate-3" />
+              <div className="absolute w-48 h-14 rounded-lg bg-white/[0.04] border border-white/15 rotate-1" />
+              <div className="relative z-10 px-4 py-2 rounded-lg bg-[#15100E] border border-[#FF4D0A]/40 shadow-lg flex items-center gap-3">
+                <div className="w-3 h-3 rounded-full bg-[#FF4D0A] animate-ping" />
+                <span className="font-mono text-[11px] text-[#F5F1ED] font-bold uppercase tracking-wider">
+                  STORY IN MOTION
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-2 border-t border-white/[0.08] font-mono text-[9px] text-white/50 tracking-wider">
+              <span>COPY · PHOTO · VIDEO</span>
+              <span>CURATED</span>
+            </div>
+          </div>
+        )
+
+      case 'ai-automation':
+        return (
+          <div className="relative w-full h-[180px] sm:h-[210px] rounded-xl overflow-hidden bg-black/40 border border-white/[0.06] p-4 flex flex-col justify-between select-none group-hover:border-[#FF4D0A]/30 transition-colors">
+            {/* Neural Workflow Graph */}
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[10px] text-white/40 tracking-widest uppercase">
+                WORKFLOW // AGENTS
+              </span>
+              <div className="flex items-center gap-1.5 font-mono text-[9px] text-[#27C93F]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#27C93F]" />
+                PIPELINE ACTIVE
+              </div>
+            </div>
+
+            {/* Connected Nodes Visual */}
+            <div className="relative flex items-center justify-between px-6 my-auto">
+              <div className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/15 flex items-center justify-center font-mono text-[10px] text-white">
+                IN
+              </div>
+              <div className="flex-1 h-px bg-gradient-to-r from-white/20 via-[#FF4D0A] to-white/20 relative">
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#FF4D0A] shadow-[0_0_10px_#FF4D0A]" />
+              </div>
+              <div className="w-12 h-12 rounded-xl bg-[#1C120E] border border-[#FF4D0A]/60 flex items-center justify-center font-mono text-[10px] text-[#FF8738] font-bold shadow-lg">
+                AI
+              </div>
+              <div className="flex-1 h-px bg-gradient-to-r from-white/20 via-[#FF4D0A] to-white/20 relative">
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#FF4D0A] shadow-[0_0_10px_#FF4D0A]" />
+              </div>
+              <div className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/15 flex items-center justify-center font-mono text-[10px] text-white">
+                OUT
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-2 border-t border-white/[0.08] font-mono text-[9px] text-white/50 tracking-wider">
+              <span>ZERO MANUAL BOTTLENECKS</span>
+              <span>10X VELOCITY</span>
+            </div>
+          </div>
+        )
+
+      default:
+        return null
+    }
+  }
 
   const stats = [
     { value: "03", label: "Creative minds" },
@@ -128,7 +400,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
         Contains Services & Capabilities, IDEAS INTO IMPACT, Process Cards, Team & Toolkit
         ========================================================================
       */}
-      <div className="relative rounded-[26px] sm:rounded-[32px] overflow-hidden bg-[#0A0706] border border-white/10 shadow-[0_24px_65px_rgba(0,0,0,0.85)] text-white px-5 sm:px-10 lg:px-16 py-10 sm:py-16 lg:py-20">
+      <div className="relative rounded-[26px] sm:rounded-[34px] overflow-hidden bg-[#0A0706] border border-white/10 shadow-[0_24px_65px_rgba(0,0,0,0.85)] text-white px-5 sm:px-10 lg:px-14 py-10 sm:py-16 lg:py-20">
         
         {/* Background Atmosphere Layer: Deep charcoal base, warm gradients & soft orange ambient light */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -165,84 +437,179 @@ export default function Approach({ onOpenContact, onNavigate }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="relative z-10 max-w-[900px] mb-10 sm:mb-14"
+          className="relative z-10 max-w-[960px] mb-10 sm:mb-16"
         >
-          <div className="inline-block font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-bold tracking-widest uppercase mb-3.5 px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/20">
-            SERVICES &amp; EXPERTISE
+          <div className="flex items-center gap-2.5 mb-4">
+            <span className="inline-block h-px w-8 bg-[#FF4D0A]" />
+            <span className="font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-bold tracking-widest uppercase">
+              SERVICES &amp; EXPERTISE
+            </span>
           </div>
+
           <h2 className="font-sans font-bold text-[34px] sm:text-[46px] lg:text-[56px] text-white tracking-tight leading-[1.08] mb-4">
             Six disciplines. One direction.
           </h2>
-          <p className="font-mono text-white/75 text-[14px] sm:text-[15px] lg:text-[16px] max-w-[700px] leading-relaxed">
-            Different disciplines. One shared purpose — helping ambitious businesses move forward.
-          </p>
+          
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="font-mono text-white/75 text-[14px] sm:text-[15px] lg:text-[16px] max-w-[650px] leading-relaxed">
+              Different disciplines. One shared purpose — helping ambitious businesses move forward.
+            </p>
+            
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-[12px] text-[#FF8738]/80 bg-[#FF4D0A]/10 border border-[#FF4D0A]/20 px-3 py-1.5 rounded-full self-start sm:self-auto">
+              <Sparkles className="w-3.5 h-3.5 text-[#FF8738]" />
+              <span>Tap or hover to inspect deliverables</span>
+            </div>
+          </div>
         </motion.div>
 
         {/* 
           ========================================================================
-          2. THE SIX CORE DISCIPLINES SHOWCASE (3x2 Desktop, 2x3 Tablet, 1x6 Mobile)
-          Clean, editorial portfolio cards with expressive icons, index, titles, descriptions & directional arrows.
-          No deliverable chips, no repeated buttons, no dashboard widgets.
+          2. THE SIX CORE DISCIPLINES SHOWCASE (Art-Directed Editorial Composition)
+          Varied card proportions (7+5, 7+5, 6+6) with bespoke visual graphics and 
+          tactile 3D flip card interaction (Front: Artwork & Narrative / Back: Tangible Deliverables).
           ========================================================================
         */}
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch mb-12 sm:mb-20">
-          {servicesList.map((service, index) => {
-            const IconComponent = service.icon
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch mb-14 sm:mb-24">
+          {disciplines.map((service, index) => {
+            const isFlipped = Boolean(flippedCards[service.id])
 
             return (
-              <motion.div
+              <div
                 key={service.id}
-                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-30px" }}
-                whileHover={shouldReduceMotion ? {} : { y: -4, transition: { duration: 0.22, ease: "easeOut" } }}
-                transition={{ duration: 0.35, delay: index * 0.05, ease: "easeOut" }}
-                onClick={() => onOpenContact && onOpenContact(`Service Inquiry: ${service.title}`)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    onOpenContact && onOpenContact(`Service Inquiry: ${service.title}`)
-                  }
-                }}
-                role="button"
-                tabIndex={0}
-                data-cursor="hover"
-                aria-label={`Inquire about ${service.title} service`}
-                className="group relative rounded-2xl sm:rounded-[24px] p-7 sm:p-8 lg:p-9 bg-[#130E0C]/80 border border-white/[0.08] hover:border-[#FF4D0A]/50 hover:bg-[#17100D] transition-all duration-300 flex flex-col justify-between cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A]"
+                className={`${service.colSpan} ${service.minHeight} relative [perspective:1400px] select-none`}
               >
-                {/* Subtle ambient hover wash */}
-                <div className="absolute inset-0 bg-gradient-to-br from-[#FF4D0A]/[0.04] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-[inherit]" />
+                <div
+                  onClick={() => toggleFlip(service.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      toggleFlip(service.id)
+                    }
+                  }}
+                  tabIndex={0}
+                  role="button"
+                  aria-expanded={isFlipped}
+                  aria-label={`${service.title} discipline card. Click to flip and inspect deliverables.`}
+                  data-cursor="hover"
+                  className={`group relative w-full h-full rounded-2xl sm:rounded-[26px] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] transition-transform duration-[750ms] [transform-style:preserve-3d] ${
+                    isFlipped ? '[transform:rotateY(180deg)]' : ''
+                  }`}
+                  style={{
+                    transitionTimingFunction: 'cubic-bezier(0.76, 0, 0.24, 1)'
+                  }}
+                >
+                  {/* 
+                    --------------------------------------------------------------
+                    FRONT FACE: Bespoke Visual Artwork + Typography + Short Narrative
+                    --------------------------------------------------------------
+                  */}
+                  <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-[inherit] bg-[#120D0A]/85 backdrop-blur-md border border-white/[0.08] group-hover:border-[#FF4D0A]/50 p-6 sm:p-8 lg:p-9 flex flex-col justify-between shadow-[0_24px_50px_rgba(0,0,0,0.85)] group-hover:shadow-[0_28px_60px_rgba(255,77,10,0.14)] transition-all duration-300">
+                    
+                    {/* Top Header Bar */}
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-mono text-[12px] sm:text-[13px] font-bold text-[#FF8738] tracking-widest">
+                          {service.number}
+                        </span>
+                        <span className="w-1 h-1 rounded-full bg-white/20" />
+                        <span className="font-mono text-[10px] sm:text-[11px] font-medium tracking-wider uppercase text-white/50">
+                          {service.tag}
+                        </span>
+                      </div>
 
-                {/* Top Bar: Index + Small Directional Arrow */}
-                <div className="relative z-10 flex items-center justify-between mb-8 sm:mb-10">
-                  <span className="font-mono text-[13px] sm:text-[14px] tracking-widest text-[#FF8738] font-semibold">
-                    {service.index}
-                  </span>
-                  <div className="text-white/30 group-hover:text-[#FF8738] transition-colors duration-300">
-                    <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <div className="flex items-center gap-1.5 font-mono text-[11px] text-white/40 group-hover:text-[#FF8738] transition-colors">
+                        <span className="hidden sm:inline">WHAT WE DELIVER</span>
+                        <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </div>
+                    </div>
+
+                    {/* Bespoke Visual Graphic Area */}
+                    <div className="my-auto py-2">
+                      {renderVisual(service.id)}
+                    </div>
+
+                    {/* Title & Short Description */}
+                    <div className="pt-4 border-t border-white/[0.06]">
+                      <h3 className="font-jaro text-[30px] sm:text-[34px] lg:text-[38px] uppercase tracking-wide text-white leading-[1.05] mb-2.5">
+                        {service.title}
+                      </h3>
+                      <p className="font-mono text-[13px] sm:text-[14px] text-white/70 group-hover:text-white/85 leading-relaxed transition-colors duration-200">
+                        {service.desc}
+                      </p>
+                    </div>
+
                   </div>
-                </div>
 
-                {/* Expressive Unboxed Service Icon */}
-                <div className="relative z-10 mb-7 sm:mb-9 flex items-center justify-start">
-                  <div className="text-white/80 group-hover:text-[#FF8738] transition-colors duration-300">
-                    <IconComponent 
-                      className={`w-10 h-10 sm:w-12 sm:h-12 ${service.iconMotion} transition-transform duration-300`} 
-                      strokeWidth={1.35} 
-                    />
+                  {/* 
+                    --------------------------------------------------------------
+                    BACK FACE (THE REVEAL): Tangible Outcomes & Direct Consultation Action
+                    --------------------------------------------------------------
+                  */}
+                  <div 
+                    className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-[inherit] bg-[#17100D] border border-[#FF4D0A]/60 p-6 sm:p-8 lg:p-9 flex flex-col justify-between shadow-[0_30px_70px_rgba(0,0,0,0.95)]"
+                  >
+                    {/* Back Header */}
+                    <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
+                      <div>
+                        <span className="font-mono text-[11px] text-[#FF8738] font-bold tracking-widest uppercase">
+                          {service.title} // DELIVERABLES
+                        </span>
+                        <h4 className="font-jaro text-[22px] sm:text-[24px] uppercase text-white tracking-wide mt-0.5">
+                          What We Deliver
+                        </h4>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          toggleFlip(service.id)
+                        }}
+                        aria-label="Flip back to front"
+                        className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/60 hover:text-white transition-colors"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+
+                    {/* Clean Outcomes with Hairline Dividers */}
+                    <div className="my-auto py-3 space-y-0 divide-y divide-white/[0.08]">
+                      {service.outcomes.map((item, oIdx) => (
+                        <div 
+                          key={oIdx} 
+                          className="py-3 flex items-start gap-3 text-left font-mono text-[12px] sm:text-[13px] text-white/85"
+                        >
+                          <span className="text-[#FF4D0A] font-bold text-[14px] leading-none pt-0.5">
+                            0{oIdx + 1}
+                          </span>
+                          <span className="leading-snug">{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Back Direct Consultation Prompt */}
+                    <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          onOpenContact && onOpenContact(`Service Inquiry: ${service.title}`)
+                        }}
+                        className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-[12px] font-bold uppercase tracking-wider text-[#FF8738] hover:text-white transition-colors group/btn"
+                      >
+                        <span>Start project inquiry</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                      </button>
+
+                      <span className="font-mono text-[10px] text-white/40 uppercase">
+                        TAP TO FLIP BACK
+                      </span>
+                    </div>
+
                   </div>
-                </div>
 
-                {/* Title & Short Description */}
-                <div className="relative z-10 mt-auto">
-                  <h3 className="font-jaro text-[28px] sm:text-[32px] lg:text-[34px] uppercase tracking-wide text-white leading-[1.1] mb-2.5">
-                    {service.title}
-                  </h3>
-                  <p className="font-mono text-[13px] sm:text-[13.5px] text-white/65 group-hover:text-white/85 leading-relaxed transition-colors duration-200">
-                    {service.desc}
-                  </p>
                 </div>
-              </motion.div>
+              </div>
             )
           })}
         </div>
