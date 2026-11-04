@@ -97,7 +97,7 @@ try {
   }
 
   console.log('\n--- 3. TEST SCROLL PINNING & STAGES ---')
-  const storyTrigger = page.locator('text=STUDIO MANIFESTO').first()
+  const storyTrigger = page.locator('span:has-text("everywhere.")').first()
   await storyTrigger.scrollIntoViewIfNeeded()
   await page.waitForTimeout(600)
 
