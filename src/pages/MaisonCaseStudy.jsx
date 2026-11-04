@@ -277,6 +277,9 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
             className="font-playfair text-[44px] sm:text-[68px] lg:text-[88px] font-normal text-[#252321] tracking-tight leading-[0.96] mb-5"
           >
             Maison de <span className="italic font-normal text-[#B87F83]">Sucre</span>
+            <span className="block font-mono text-[13px] sm:text-[16px] text-[#B87F83] tracking-widest uppercase font-medium mt-3">
+              Artisan Bakery &amp; Patisserie Website Design
+            </span>
           </motion.h1>
 
           {/* Project Category Tag */}
@@ -286,12 +289,18 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
             transition={{ duration: 0.5, delay: 0.14 }}
             className="font-mono text-[11px] sm:text-[13px] text-[#7A6E6A] uppercase tracking-widest font-semibold mb-6 flex items-center gap-2 flex-wrap"
           >
-            <span>ARTISAN CAKE STUDIO</span>
+            <a
+              href="/services/brand-identity-design"
+              onClick={(e) => { e.preventDefault(); onNavigate('/services/brand-identity-design'); }}
+              className="hover:underline hover:text-[#B87F83]"
+            >
+              ARTISAN BRANDING
+            </a>
             <span>/</span>
             <a
               href="/services/web-design-development"
               onClick={(e) => { e.preventDefault(); onNavigate('/services/web-design-development'); }}
-              className="hover:underline hover:text-[#252321]"
+              className="hover:underline hover:text-[#B87F83]"
             >
               WEBSITE DESIGN &amp; DEVELOPMENT
             </a>
@@ -339,9 +348,9 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
                 href={MAISON_LIVE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Explore live Maison de Sucre website (opens in a new tab)"
+                aria-label="Visit live Maison de Sucre website (opens in a new tab)"
                 data-cursor="hover"
-                className="group relative inline-flex items-center justify-between sm:justify-start gap-4 px-8 py-4 sm:py-4.5 rounded-full bg-[#392A27] text-[#F7F3EC] hover:bg-[#B87F83] shadow-[0_12px_32px_rgba(57,42,39,0.22)] hover:shadow-[0_16px_40px_rgba(184,127,131,0.35)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B87F83] focus-visible:ring-offset-2 active:scale-[0.98]"
+                className="group relative inline-flex items-center justify-between sm:justify-start gap-4 px-8 py-4 sm:py-4.5 rounded-full bg-[#392A27] text-[#F7F3EC] hover:bg-[#FF4D0A] shadow-[0_12px_32px_rgba(57,42,39,0.22)] hover:shadow-[0_16px_40px_rgba(255,77,10,0.35)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-2 active:scale-[0.98]"
               >
                 <div className="flex items-center gap-3">
                   {/* Live pulsating beacon */}
@@ -352,7 +361,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
                   
                   {/* Exact CTA Text */}
                   <span className="font-mono text-[12px] sm:text-[13px] font-bold tracking-widest uppercase text-white">
-                    EXPLORE LIVE WEBSITE ↗
+                    Visit Live Website ↗
                   </span>
                 </div>
 
@@ -1075,9 +1084,9 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
                 rel="noopener noreferrer"
                 aria-label="Visit live Maison de Sucre website (opens in a new tab)"
                 data-cursor="hover"
-                className="group inline-flex items-center justify-center gap-3 px-8 py-4.5 rounded-full bg-[#E8C9C8] hover:bg-white text-[#392A27] font-mono text-[12px] sm:text-[13px] font-bold tracking-widest uppercase transition-all duration-300 shadow-xl active:scale-95"
+                className="group inline-flex items-center justify-center gap-3 px-8 py-4.5 rounded-full bg-[#E8C9C8] hover:bg-[#FF4D0A] text-[#392A27] hover:text-white font-mono text-[12px] sm:text-[13px] font-bold tracking-widest uppercase transition-all duration-300 shadow-xl active:scale-95"
               >
-                <span>VISIT MAISON DE SUCRE ↗</span>
+                <span>Visit Live Website ↗</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </a>
 

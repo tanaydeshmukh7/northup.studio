@@ -274,6 +274,9 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
             <div className="relative">
               <h1 className="font-anton text-[68px] sm:text-[110px] md:text-[150px] lg:text-[195px] leading-[0.88] tracking-tight text-[#F1EFE8] uppercase select-none">
                 DROP CULT
+                <span className="block font-mono text-[12px] sm:text-[16px] text-[#D8FF00] tracking-widest uppercase font-bold mt-2">
+                  Streetwear Brand Website Design &amp; Digital Lookbook
+                </span>
               </h1>
               {/* Offset Print Mark Overlay */}
               <div className="hidden lg:flex absolute right-0 top-3 flex-col items-end text-right font-mono text-[10px] text-[#C9C7BF] leading-relaxed">
@@ -307,15 +310,15 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="hover"
-                    aria-label="Explore live DROP CULT website (opens in a new tab)"
-                    className="group relative inline-flex items-center justify-between sm:justify-center gap-4 px-8 py-4 sm:py-5 bg-[#D8FF00] text-[#242522] font-mono font-bold text-[13px] sm:text-[15px] uppercase tracking-wider transition-all duration-300 hover:bg-[#F1EFE8] hover:shadow-[0_0_30px_rgba(216,255,0,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-[#242522]"
+                    aria-label="Visit live Drop Cult website (opens in a new tab)"
+                    className="group relative inline-flex items-center justify-between sm:justify-center gap-4 px-8 py-4 sm:py-5 bg-[#D8FF00] hover:bg-[#FF4D0A] text-[#242522] hover:text-white font-mono font-bold text-[13px] sm:text-[15px] uppercase tracking-wider transition-all duration-300 hover:shadow-[0_0_35px_rgba(255,77,10,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-4 focus-visible:ring-offset-[#242522]"
                   >
-                    <span className="tracking-widest">EXPLORE LIVE WEBSITE</span>
+                    <span className="tracking-widest">Visit Live Website ↗</span>
                     <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                     
                     {/* Corner Accent Marks */}
-                    <span className="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-[#D8FF00]" />
-                    <span className="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-[#D8FF00]" />
+                    <span className="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-[#D8FF00] group-hover:border-[#FF4D0A]" />
+                    <span className="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-[#D8FF00] group-hover:border-[#FF4D0A]" />
                   </a>
 
                   <div className="flex items-center gap-2 text-white/50 font-mono text-[11px] px-2">
@@ -1267,16 +1270,16 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
           <RevealBlock delay={0.2}>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               
-              {/* PRIMARY CTA: VISIT DROP CULT ↗ */}
+              {/* PRIMARY CTA: Visit Live Website ↗ */}
               <a
                 href={DROP_CULT_LIVE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="hover"
-                aria-label="Visit DROP CULT live website (opens in a new window)"
-                className="group relative inline-flex items-center justify-center gap-4 px-10 py-5 bg-[#D8FF00] text-[#242522] font-mono font-bold text-[15px] uppercase tracking-wider transition-all duration-300 hover:bg-[#F1EFE8] hover:shadow-[0_0_35px_rgba(216,255,0,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-[#181917]"
+                aria-label="Visit live Drop Cult website (opens in a new window)"
+                className="group relative inline-flex items-center justify-center gap-4 px-10 py-5 bg-[#D8FF00] hover:bg-[#FF4D0A] text-[#242522] hover:text-white font-mono font-bold text-[15px] uppercase tracking-wider transition-all duration-300 hover:shadow-[0_0_35px_rgba(255,77,10,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-4 focus-visible:ring-offset-[#181917]"
               >
-                <span className="tracking-widest">VISIT DROP CULT ↗</span>
+                <span className="tracking-widest">Visit Live Website ↗</span>
                 <ExternalLink className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </a>
 

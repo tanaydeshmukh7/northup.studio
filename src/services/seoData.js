@@ -22,66 +22,111 @@ export const SEO_PAGES = {
   '/work/atelier-estates': {
     path: '/work/atelier-estates',
     canonical: `${BASE_PRODUCTION_URL}/work/atelier-estates`,
-    title: 'Atelier Estates — Luxury Architectural Web Experience | Northup Studio',
+    title: 'Atelier Estates — Luxury Real Estate Website Design & Architectural Branding | Northup Studio',
     description:
-      'Atelier Estates case study by Northup Studio. Editorial web design, private architectural advisory digital flagship, and high-conversion client intake.',
+      'Explore the Atelier Estates case study by Northup Studio: bespoke luxury real estate website design, architectural monograph art direction, and private property advisory platform.',
     ogImage: `${BASE_PRODUCTION_URL}/assets/atelier.jpg`,
     ogType: 'article',
-    ogImageAlt: 'Atelier Estates Digital Experience by Northup Studio',
+    ogImageAlt: 'Atelier Estates Luxury Real Estate Web Design by Northup Studio',
     projectName: 'Atelier Estates',
-    category: 'Web Design & Development',
+    category: 'Luxury Real Estate Website Design & Architectural Branding',
+    primaryKeyword: 'Luxury real estate website design',
+    secondaryKeywords: [
+      'architectural branding',
+      'private real estate advisory digital experience',
+      'high-end property web development',
+      'bespoke architectural portfolio design',
+    ],
+    keywords:
+      'luxury real estate website design, architectural branding, private real estate advisory digital experience, high-end property web development, bespoke architectural portfolio design, editorial UI UX design',
     caseStudyDate: '2026-10-31',
   },
   '/work/arulis-dental-clinic': {
     path: '/work/arulis-dental-clinic',
     canonical: `${BASE_PRODUCTION_URL}/work/arulis-dental-clinic`,
-    title: 'Aurelis Dental Clinic — Aesthetic Practice Brand & Web Platform | Northup Studio',
+    title: 'Arulis Dental Clinic — Dental Clinic Branding & Web Design | Northup Studio',
     description:
-      'Aurelis case study by Northup Studio. Brand identity, patient intake UI/UX, and editorial digital platform for high-end aesthetic dental healthcare in India and worldwide.',
+      'Case study of Arulis Dental Clinic by Northup Studio: comprehensive healthcare brand identity, tactile stationery design, and serene patient-first website development.',
     ogImage: `${BASE_PRODUCTION_URL}/assets/aurelis.jpg`,
     ogType: 'article',
-    ogImageAlt: 'Aurelis Dental Clinic Brand Platform by Northup Studio',
-    projectName: 'Aurelis Dental Clinic',
-    category: 'Brand Identity & Web Development',
+    ogImageAlt: 'Arulis Dental Clinic Healthcare Brand Identity and Web Design by Northup Studio',
+    projectName: 'Arulis Dental Clinic',
+    category: 'Dental Clinic Branding & Website Design',
+    primaryKeyword: 'Dental clinic branding and website design',
+    secondaryKeywords: [
+      'aesthetic dental practice web development',
+      'healthcare brand identity design',
+      'luxury dental clinic digital experience',
+      'private medical practice UI UX',
+    ],
+    keywords:
+      'dental clinic branding and website design, aesthetic dental practice web development, healthcare brand identity design, luxury dental clinic digital experience, private medical practice UI UX, clinic booking platform',
     caseStudyDate: '2026-10-30',
   },
   '/work/maison-de-sucre': {
     path: '/work/maison-de-sucre',
     canonical: `${BASE_PRODUCTION_URL}/work/maison-de-sucre`,
-    title: 'Maison de Sucre — Artisan Cake Studio Web Platform | Northup Studio',
+    title: 'Maison de Sucre — Artisan Bakery & Patisserie Website Design | Northup Studio',
     description:
-      'Maison de Sucre case study by Northup Studio. Parisian editorial aesthetics, artisanal cake showcase, and high-conversion direct-ordering platform design.',
+      'Discover how Northup Studio designed and engineered the Maison de Sucre digital experience: Parisian pastry aesthetic, bespoke cake showcases, and direct order UX.',
     ogImage: `${BASE_PRODUCTION_URL}/assets/cake-studio.jpg`,
     ogType: 'article',
-    ogImageAlt: 'Maison de Sucre Artisan Cake Studio by Northup Studio',
+    ogImageAlt: 'Maison de Sucre Artisan Cake Studio Website Design by Northup Studio',
     projectName: 'Maison de Sucre',
-    category: 'Web Design & Development',
+    category: 'Artisan Bakery & Patisserie Website Design',
+    primaryKeyword: 'Bakery and patisserie website design',
+    secondaryKeywords: [
+      'artisan cake studio branding',
+      'editorial bakery digital experience',
+      'boutique confectionery web design',
+      'pastry shop ordering interface',
+    ],
+    keywords:
+      'bakery and patisserie website design, artisan cake studio branding, editorial bakery digital experience, boutique confectionery web design, pastry shop ordering interface, gourmet cake portfolio',
     caseStudyDate: '2026-10-31',
   },
   '/work/aurex-performance-club': {
     path: '/work/aurex-performance-club',
     canonical: `${BASE_PRODUCTION_URL}/work/aurex-performance-club`,
-    title: 'AUREX Performance Club — Kinetic Fitness Digital Storefront | Northup Studio',
+    title: 'AUREX Performance Club — Gym & Athletic Fitness Website Design | Northup Studio',
     description:
-      'AUREX case study by Northup Studio. Kinetic typography, brutalist dark aesthetics, and high-intensity digital storefront for athletic conditioning.',
+      'Case study of AUREX Performance Club by Northup Studio: brutalist dark aesthetic, kinetic typography, and high-impact digital storefront for athletic conditioning.',
     ogImage: `${BASE_PRODUCTION_URL}/assets/aurex.jpg`,
     ogType: 'article',
-    ogImageAlt: 'AUREX Performance Club Digital Experience by Northup Studio',
+    ogImageAlt: 'AUREX Performance Club Gym and Fitness Web Design by Northup Studio',
     projectName: 'AUREX Performance Club',
-    category: 'Kinetic Web Experience & Development',
+    category: 'Gym & Athletic Fitness Website Design',
+    primaryKeyword: 'Gym and fitness website design',
+    secondaryKeywords: [
+      'athletic performance web development',
+      'brutalist fitness branding',
+      'high-intensity training studio digital experience',
+      'kinetic typography gym web design',
+    ],
+    keywords:
+      'gym and fitness website design, athletic performance web development, brutalist fitness branding, high-intensity training studio digital experience, kinetic typography gym web design, fitness club digital storefront',
     caseStudyDate: '2026-11-01',
   },
   '/work/drop-cult': {
     path: '/work/drop-cult',
     canonical: `${BASE_PRODUCTION_URL}/work/drop-cult`,
-    title: 'Drop Cult — Streetwear Digital Storefront & Lookbook | Northup Studio',
+    title: 'Drop Cult — Streetwear Brand Website Design & Digital Lookbook | Northup Studio',
     description:
-      'Drop Cult case study by Northup Studio. Underground streetwear digital experience featuring limited edition drops, responsive lookbook, and bold typography.',
+      'Inside Drop Cult by Northup Studio: underground streetwear digital storefront, editorial lookbook layout, and high-energy limited edition drop experience.',
     ogImage: `${BASE_PRODUCTION_URL}/assets/drop-cult.jpg`,
     ogType: 'article',
-    ogImageAlt: 'Drop Cult Digital Storefront & Lookbook by Northup Studio',
+    ogImageAlt: 'Drop Cult Streetwear Brand Website Design and Lookbook by Northup Studio',
     projectName: 'Drop Cult',
-    category: 'Streetwear Digital Storefront & Lookbook',
+    category: 'Streetwear Brand Website Design & Digital Lookbook',
+    primaryKeyword: 'Streetwear brand website design',
+    secondaryKeywords: [
+      'underground fashion ecommerce UI UX',
+      'streetwear lookbook web development',
+      'limited edition drop digital experience',
+      'apparel brand digital design',
+    ],
+    keywords:
+      'streetwear brand website design, underground fashion ecommerce UI UX, streetwear lookbook web development, limited edition drop digital experience, apparel brand digital design, streetwear digital storefront',
     caseStudyDate: '2026-11-01',
   },
   '/services/web-design-development': {
@@ -257,10 +302,26 @@ export function getPageJsonLd(routeKey) {
     }
   }
 
-  // Case Study Schema (CreativeWork + Breadcrumbs)
+  // Case Study Schema (WebPage + CreativeWork + BreadcrumbList)
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${page.canonical}#webpage`,
+        url: page.canonical,
+        name: page.title,
+        description: page.description,
+        isPartOf: {
+          '@id': `${BASE_PRODUCTION_URL}/#website`,
+        },
+        breadcrumb: {
+          '@id': `${page.canonical}#breadcrumb`,
+        },
+        mainEntity: {
+          '@id': `${page.canonical}#work`,
+        },
+      },
       {
         '@type': 'CreativeWork',
         '@id': `${page.canonical}#work`,
@@ -271,6 +332,7 @@ export function getPageJsonLd(routeKey) {
         image: page.ogImage,
         datePublished: page.caseStudyDate || '2026-10-31',
         inLanguage: 'en-US',
+        keywords: page.keywords,
         creator: {
           '@type': 'Organization',
           name: 'Northup Studio',

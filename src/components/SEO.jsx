@@ -25,6 +25,9 @@ export default function SEO({ route = '/' }) {
     // 2. Primary Metadata
     setMetaTag('name', 'title', page.title)
     setMetaTag('name', 'description', page.description)
+    if (page.keywords) {
+      setMetaTag('name', 'keywords', page.keywords)
+    }
     if (page.noindex) {
       setMetaTag('name', 'robots', 'noindex, nofollow')
     } else {

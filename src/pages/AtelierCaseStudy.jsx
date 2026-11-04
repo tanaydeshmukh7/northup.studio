@@ -219,6 +219,9 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
             className="font-playfair text-[44px] sm:text-[68px] lg:text-[88px] font-normal text-[#1E1B18] tracking-tight leading-[0.96] mb-5"
           >
             Atelier <span className="italic font-normal text-[#9B5D3E]">Estates</span>
+            <span className="block font-mono text-[13px] sm:text-[16px] text-[#9B5D3E] tracking-widest uppercase font-medium mt-3">
+              Luxury Real Estate Website Design &amp; Architectural Branding
+            </span>
           </motion.h1>
 
           <motion.p
@@ -262,9 +265,9 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
                 href={ATELIER_LIVE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Explore live Atelier Estates website (opens in a new tab)"
+                aria-label="Visit live Atelier Estates website (opens in a new tab)"
                 data-cursor="hover"
-                className="group relative inline-flex items-center justify-between sm:justify-start gap-4 px-8 py-4 sm:py-4.5 rounded-full bg-[#1E1B18] text-[#F6F2EA] hover:bg-[#9B5D3E] shadow-[0_12px_32px_rgba(30,27,24,0.22)] hover:shadow-[0_16px_40px_rgba(155,93,62,0.35)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B5D3E] focus-visible:ring-offset-2 active:scale-[0.98]"
+                className="group relative inline-flex items-center justify-between sm:justify-start gap-4 px-8 py-4 sm:py-4.5 rounded-full bg-[#1E1B18] text-[#F6F2EA] hover:bg-[#FF4D0A] shadow-[0_12px_32px_rgba(30,27,24,0.22)] hover:shadow-[0_16px_40px_rgba(255,77,10,0.35)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-2 active:scale-[0.98]"
               >
                 <div className="flex items-center gap-3">
                   {/* Live pulsating green beacon */}
@@ -275,7 +278,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
                   
                   {/* Exact CTA Text */}
                   <span className="font-mono text-[12px] sm:text-[13px] font-bold tracking-widest uppercase text-white">
-                    EXPLORE LIVE WEBSITE ↗
+                    Visit Live Website ↗
                   </span>
                 </div>
 
@@ -433,7 +436,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
               <div className="relative w-full h-full">
                 <img
                   src="/assets/atelier.jpg"
-                  alt="Atelier Estates Flagship Digital Experience on iMac"
+                  alt="Atelier Estates luxury real estate digital platform showcase on desktop display"
                   className="w-full h-auto object-cover max-h-[820px]"
                   loading="eager"
                 />
@@ -665,7 +668,15 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
                     <Building2 className="w-4 h-4 text-[#9B5D3E]" />
                   </div>
                   <span className="font-mono text-[10px] text-[#A0AEC0] tracking-widest uppercase">DISCIPLINE 01</span>
-                  <h3 className="font-playfair text-[20px] text-[#1E1B18] mt-1 mb-2">Editorial Identity</h3>
+                  <h3 className="font-playfair text-[20px] text-[#1E1B18] mt-1 mb-2">
+                    <a
+                      href="/services/brand-identity-design"
+                      onClick={(e) => { e.preventDefault(); onNavigate('/services/brand-identity-design'); }}
+                      className="hover:text-[#FF4D0A] hover:underline transition-colors"
+                    >
+                      Editorial Identity
+                    </a>
+                  </h3>
                   <p className="font-montserrat text-[13px] text-[#718096] leading-relaxed">
                     Bespoke typographic rhythm, warm travertine tones, and restrained bronze accents creating spatial serenity.
                   </p>
@@ -678,7 +689,15 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
                     <Monitor className="w-4 h-4 text-[#9B5D3E]" />
                   </div>
                   <span className="font-mono text-[10px] text-[#A0AEC0] tracking-widest uppercase">DISCIPLINE 02</span>
-                  <h3 className="font-playfair text-[20px] text-[#1E1B18] mt-1 mb-2">Web Design &amp; UI</h3>
+                  <h3 className="font-playfair text-[20px] text-[#1E1B18] mt-1 mb-2">
+                    <a
+                      href="/services/web-design-development"
+                      onClick={(e) => { e.preventDefault(); onNavigate('/services/web-design-development'); }}
+                      className="hover:text-[#FF4D0A] hover:underline transition-colors"
+                    >
+                      Web Design &amp; UI
+                    </a>
+                  </h3>
                   <p className="font-montserrat text-[13px] text-[#718096] leading-relaxed">
                     Procedural material studies, architectural layering, and full-bleed high-definition photography.
                   </p>
@@ -827,7 +846,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
               <div className="relative w-full max-w-[340px] rounded-[32px] overflow-hidden bg-white border border-black/10 shadow-xl p-2">
                 <img
                   src="/assets/atelier/point-of-view.png"
-                  alt="Atelier Estates Point of View Figma Mobile View"
+                  alt="Atelier Estates point of view architectural mobile editorial layout"
                   className="w-full h-auto rounded-[24px] object-cover"
                   loading="lazy"
                 />
@@ -890,7 +909,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
             <div className="lg:col-span-7 rounded-2xl overflow-hidden bg-[#ECE7DE] border border-black/10 shadow-inner">
               <img
                 src="/assets/atelier/material-study.png"
-                alt="The Geometry of Sanctuary - Procedural Study in Travertine and Timber"
+                alt="The Geometry of Sanctuary architectural material study in travertine, timber, and acoustic glass"
                 className="w-full h-auto object-cover max-h-[640px]"
                 loading="lazy"
               />
@@ -1124,7 +1143,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
             <div className="relative w-full max-w-[340px] rounded-[32px] overflow-hidden bg-white border border-black/10 shadow-xl p-2">
               <img
                 src="/assets/atelier/advisory-form.png"
-                alt="Atelier Estates Enquiry Form Figma Specimen"
+                alt="Atelier Estates private property advisory client intake form specimen"
                 className="w-full h-auto rounded-[24px] object-cover"
                 loading="lazy"
               />
@@ -1235,10 +1254,11 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
                 href={ATELIER_LIVE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Visit live Atelier Estates website (opens in a new tab)"
                 data-cursor="hover"
-                className="px-8 py-4 rounded-xl bg-white hover:bg-[#D8CDBC] text-[#171514] font-mono text-[12px] font-bold tracking-wider uppercase transition-all duration-300 shadow-md active:scale-95 inline-flex items-center gap-2"
+                className="px-8 py-4 rounded-xl bg-white hover:bg-[#FF4D0A] text-[#171514] hover:text-white font-mono text-[12px] font-bold tracking-wider uppercase transition-all duration-300 shadow-md active:scale-95 inline-flex items-center gap-2"
               >
-                <span>EXPLORE LIVE WEBSITE ↗</span>
+                <span>Visit Live Website ↗</span>
               </a>
 
               <button
@@ -1311,9 +1331,9 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
                   href={ATELIER_LIVE_URL} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-white font-bold hover:text-[#9B5D3E] underline decoration-[#9B5D3E] underline-offset-4 transition-colors"
+                  className="text-white font-bold hover:text-[#FF4D0A] underline decoration-[#FF4D0A] underline-offset-4 transition-colors"
                 >
-                  EXPLORE LIVE WEBSITE ↗
+                  Visit Live Website ↗
                 </a>
               </div>
             </div>
@@ -1335,10 +1355,11 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
                 href={ATELIER_LIVE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Visit live Atelier Estates website (opens in a new tab)"
                 data-cursor="hover"
-                className="px-7 py-3.5 rounded-full bg-[#9B5D3E] hover:bg-[#B36E49] text-white font-mono text-[12px] font-bold tracking-wider uppercase transition-all duration-300 shadow-md active:scale-95 flex items-center gap-2"
+                className="px-7 py-3.5 rounded-full bg-[#1E1B18] hover:bg-[#FF4D0A] text-white font-mono text-[12px] font-bold tracking-wider uppercase transition-all duration-300 shadow-md active:scale-95 flex items-center gap-2"
               >
-                <span>EXPLORE LIVE WEBSITE ↗</span>
+                <span>Visit Live Website ↗</span>
               </a>
 
               <a
