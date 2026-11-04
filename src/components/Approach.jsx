@@ -1,5 +1,11 @@
-import React, { useState, useEffect } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import React, { useState, useEffect, useRef } from 'react'
+import { 
+  motion, 
+  useReducedMotion, 
+  useScroll, 
+  useTransform, 
+  useMotionValueEvent 
+} from 'framer-motion'
 import { 
   ArrowUpRight, 
   ChevronLeft, 
@@ -13,6 +19,37 @@ export default function Approach({ onOpenContact, onNavigate }) {
   // Active discipline card index (0 to 5)
   const [activeIndex, setActiveIndex] = useState(0)
   const [isMobile, setIsMobile] = useState(false)
+
+  // Cinematic Scroll Storytelling state & refs
+  const storyContainerRef = useRef(null)
+  const [activeStoryStage, setActiveStoryStage] = useState(1)
+
+  const { scrollYProgress: storyScrollProgress } = useScroll({
+    target: storyContainerRef,
+    offset: ["start start", "end end"]
+  })
+
+  useMotionValueEvent(storyScrollProgress, "change", (latest) => {
+    if (latest < 0.33) {
+      setActiveStoryStage(1)
+    } else if (latest < 0.66) {
+      setActiveStoryStage(2)
+    } else {
+      setActiveStoryStage(3)
+    }
+  })
+
+  // Stage 1: Active 0.0 -> 0.33 (peak around 0.12)
+  const opacity1 = useTransform(storyScrollProgress, [0.0, 0.05, 0.25, 0.33], [0.3, 1, 1, 0])
+  const y1 = useTransform(storyScrollProgress, [0.0, 0.05, 0.25, 0.33], [20, 0, 0, -20])
+
+  // Stage 2: Active 0.33 -> 0.66 (peak around 0.48)
+  const opacity2 = useTransform(storyScrollProgress, [0.33, 0.41, 0.58, 0.66], [0, 1, 1, 0])
+  const y2 = useTransform(storyScrollProgress, [0.33, 0.41, 0.58, 0.66], [20, 0, 0, -20])
+
+  // Stage 3: Active 0.66 -> 1.0 (peak around 0.82)
+  const opacity3 = useTransform(storyScrollProgress, [0.66, 0.74, 0.90, 0.98], [0, 1, 1, 0])
+  const y3 = useTransform(storyScrollProgress, [0.66, 0.74, 0.90, 0.98], [20, 0, 0, -20])
 
   // Service Detail Modal state (preserved for backward compatibility)
   const [detailModalService, setDetailModalService] = useState(null)
@@ -223,23 +260,57 @@ export default function Approach({ onOpenContact, onNavigate }) {
     }
   }
 
-  const stats = [
-    { value: "03", label: "Creative minds" },
-    { value: "03", label: "Shared Vision" },
-    { value: "∞", label: "Ideas to Explore" },
+  // Cinematic Scroll Storytelling 3-Stage Narrative
+  const storyStages = [
+    {
+      stage: "01",
+      tag: "THE PROMISE",
+      headlineLead: "YOUR BRAND'S ",
+      headlineAccent: "NEXT ERA",
+      headlineTrail: " STARTS HERE.",
+      supporting: "You bring the vision. We bring the thinking, creativity and execution to make it real."
+    },
+    {
+      stage: "02",
+      tag: "THE APPROACH",
+      headlineLead: "GOOD TASTE. ",
+      headlineAccent: "SOLID STRATEGY.",
+      headlineTrail: " ZERO SHORTCUTS.",
+      supporting: "We believe great work comes from understanding the problem, challenging ordinary ideas and caring about every detail."
+    },
+    {
+      stage: "03",
+      tag: "THE OUTCOME",
+      headlineLead: "NOT JUST MADE TO LOOK GOOD. ",
+      headlineAccent: "BUILT TO WORK.",
+      headlineTrail: "",
+      supporting: "From distinctive identities to digital experiences and intelligent systems, we create things that move businesses forward."
+    }
   ]
 
-  const approachPillars = [
-    { title: "RESEARCH & INSIGHTS", desc: "Understanding market dynamics and audience behavior." },
-    { title: "DESIGN & IDENTITY", desc: "Distinctive visual systems that build lasting brand equity." },
-    { title: "BUILD WITH PURPOSE", desc: "Engineered for speed, conversion, and effortless scale." }
-  ]
-
-  const steps = [
-    { num: "01", title: "UNDERSTAND", desc: "Discover your business, audience, and requirements." },
-    { num: "02", title: "PLAN", desc: "Define architecture, visual style, and roadmap." },
-    { num: "03", title: "CREATE", desc: "Design and build, refining with your feedback." },
-    { num: "04", title: "DELIVER", desc: "Launch the final asset and prepare for scale." },
+  // Three Sequential Information Cards (Revealed after Story Sequence)
+  const infoCards = [
+    {
+      num: "01",
+      tag: "[ 01 ] OUR APPROACH",
+      titleLead: "Your vision.",
+      titleAccent: "Our execution.",
+      desc: "We take time to understand your business, audience and goals before creating a direction."
+    },
+    {
+      num: "02",
+      tag: "[ 02 ] HOW WE WORK",
+      titleLead: "A clear process.",
+      titleAccent: "From idea to launch.",
+      desc: "Every project moves through thoughtful planning, creative execution and careful delivery."
+    },
+    {
+      num: "03",
+      tag: "[ 03 ] WHAT YOU GET",
+      titleLead: "Work that",
+      titleAccent: "keeps working.",
+      desc: "We build brands, websites and digital systems designed to create lasting value."
+    }
   ]
 
   const teamMembers = [
@@ -517,114 +588,192 @@ export default function Approach({ onOpenContact, onNavigate }) {
 
         </div>
 
-        {/* 3. Monumental Typography Artwork: IDEAS INTO IMPACT */}
-        <div className="relative z-10 my-4 sm:my-8 select-none overflow-hidden">
-          <h2 className="font-anton text-[clamp(3.6rem,8.8vw,8rem)] leading-[0.88] uppercase tracking-wide text-white drop-shadow-[0_8px_45px_rgba(0,0,0,0.95)]">
-            IDEAS<br />
-            INTO IMPACT
-          </h2>
-        </div>
-
-        {/* 4. Methodology & Process Grid: 3 Stats Badges + [01] OUR APPROACH + [02] HOW WE WORK */}
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch mb-10 sm:mb-14">
-          
-          {/* Left Column: 3 Stacked Badges (03, 03, ∞) */}
-          <div className="lg:col-span-3 flex flex-row lg:flex-col gap-3.5 sm:gap-4 justify-between">
-            {stats.map((s, idx) => (
-              <div 
-                key={idx}
-                className="flex-1 p-4 sm:p-5 rounded-2xl bg-[#11100F] border border-white/[0.06] hover:border-white/15 flex flex-col justify-center items-center text-center shadow-lg transition-colors group"
+        {/* 
+          ========================================================================
+          3. CINEMATIC SCROLL STORYTELLING SEQUENCE
+          Three distinct stages pinned and progressing with scroll:
+          Stage 01: YOUR BRAND'S NEXT ERA STARTS HERE.
+          Stage 02: GOOD TASTE. SOLID STRATEGY. ZERO SHORTCUTS.
+          Stage 03: NOT JUST MADE TO LOOK GOOD. BUILT TO WORK.
+          ========================================================================
+        */}
+        {isMobile ? (
+          /* Mobile Viewport: Natural, comfortable vertical editorial sequence */
+          <div className="relative z-10 my-10 sm:my-14 space-y-14">
+            {storyStages.map((stage) => (
+              <motion.div
+                key={stage.stage}
+                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className="flex flex-col gap-3.5 pb-10 border-b border-white/[0.06] last:border-b-0"
               >
-                <div className="font-mono text-[32px] sm:text-[40px] lg:text-[46px] font-normal text-white group-hover:text-[#FF8738] transition-colors leading-none mb-1">
-                  {s.value}
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D0A]" />
+                  <span className="font-mono text-[#FF8738] text-[11px] font-semibold tracking-[0.2em] uppercase">
+                    STAGE {stage.stage} — {stage.tag}
+                  </span>
                 </div>
-                <div className="font-mono text-[11px] sm:text-[12px] text-white/70 tracking-wide">
-                  {s.label}
-                </div>
-              </div>
+                <h3 className="font-anton text-[clamp(2.4rem,8.5vw,3.8rem)] leading-[0.92] uppercase tracking-wide text-[#F5F1ED]">
+                  {stage.headlineLead}
+                  <span className="text-[#FF8738]">{stage.headlineAccent}</span>
+                  {stage.headlineTrail}
+                </h3>
+                <p className="font-mono text-white/70 text-[13.5px] leading-relaxed max-w-[520px]">
+                  {stage.supporting}
+                </p>
+              </motion.div>
             ))}
           </div>
-
-          {/* Center Card: [ 01 ] OUR APPROACH (lg:col-span-4) */}
-          <div className="lg:col-span-4 relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 bg-[#11100F] border border-white/[0.06] hover:border-white/15 shadow-xl flex flex-col justify-between transition-colors">
-            <div>
-              <div className="inline-block px-3 py-1 rounded-md bg-white/[0.04] text-[#FF8738] font-mono text-[11px] sm:text-[12px] tracking-wider mb-3.5 border border-white/[0.08]">
-                [ 01 ] OUR APPROACH
-              </div>
-
-              <h3 className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] leading-tight text-white mb-2 uppercase">
-                Your vision.<br />
-                <span className="text-[#FF8738]">Our execution.</span>
-              </h3>
-
-              <div className="w-8 h-px bg-[#FF4D0A] my-3" />
-
-              <p className="font-mono text-[12px] sm:text-[13px] text-white/70 leading-relaxed mb-5">
-                We take the time to understand your business, audience, and goals before shaping a digital experience around them. Collaborating seamlessly with founders and teams across India through structured remote sprints.
-              </p>
-            </div>
-
-            {/* Approach Pillars */}
-            <div className="space-y-2">
-              {approachPillars.map((pillar, i) => (
-                <div 
-                  key={i}
-                  className="p-2.5 sm:p-3 rounded-xl bg-black/40 border border-white/[0.05] hover:border-white/15 transition-all text-left"
-                >
-                  <div className="flex items-center gap-2 text-white font-mono text-[11px] sm:text-[12px] font-bold tracking-wider">
-                    <span className="text-[#FF4D0A]">|</span>
-                    <span>{pillar.title}</span>
-                  </div>
-                  <p className="font-mono text-[10px] sm:text-[11px] text-white/60 mt-0.5 pl-3 leading-snug">
-                    {pillar.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Card: [ 02 ] HOW WE WORK (lg:col-span-5) */}
-          <div className="lg:col-span-5 relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 bg-[#11100F] border border-white/[0.06] hover:border-white/15 shadow-xl flex flex-col justify-between transition-colors">
-            <div>
-              <div className="inline-block px-3 py-1 rounded-md bg-white/[0.04] text-[#FF8738] font-mono text-[11px] sm:text-[12px] tracking-wider mb-3.5 border border-white/[0.08]">
-                [ 02 ] HOW WE WORK
-              </div>
-
-              <h3 className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] leading-tight text-white mb-2 uppercase">
-                A clear process.<br />
-                <span className="text-[#FF8738]">From idea to launch.</span>
-              </h3>
-
-              <div className="w-8 h-px bg-[#FF4D0A] my-3" />
-
-              <p className="font-mono text-[12px] sm:text-[13px] text-white/70 leading-relaxed mb-4">
-                Four step, structured, iterative, and clear at every step.
-              </p>
-            </div>
-
-            {/* Steps List */}
-            <div className="space-y-2">
-              {steps.map((st, i) => (
-                <div 
-                  key={i}
-                  className="p-2.5 sm:p-3 rounded-xl bg-black/40 border border-white/[0.05] hover:border-white/15 transition-all flex items-start gap-3"
-                >
-                  <span className="font-mono text-[#FF8738] font-bold text-[12px] sm:text-[13px] pt-0.5">
-                    {st.num}
+        ) : (
+          /* Desktop & Tablet: Pinned cinematic scroll track */
+          <div ref={storyContainerRef} className="relative z-10 h-[260vh] -mx-4 sm:-mx-8 lg:-mx-12 px-4 sm:px-8 lg:px-12">
+            <div className="sticky top-12 sm:top-16 lg:top-20 h-[80vh] min-h-[500px] flex flex-col justify-between py-6 sm:py-8 select-none">
+              
+              {/* Pinned Stage Header / Progress tracker */}
+              <div className="flex items-center justify-between pb-5 border-b border-white/[0.06]">
+                <div className="flex items-center gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D0A]" />
+                  <span className="font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-semibold tracking-[0.22em] uppercase">
+                    EDITORIAL STORY SEQUENCE
                   </span>
-                  <div>
-                    <h4 className="font-mono text-[11px] sm:text-[12px] font-bold text-white tracking-wide">
-                      {st.title}
-                    </h4>
-                    <p className="font-mono text-[10px] sm:text-[11px] text-white/60 mt-0.5 leading-snug">
-                      {st.desc}
-                    </p>
-                  </div>
                 </div>
-              ))}
+                
+                {/* Stage indicator badges */}
+                <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-2">
+                    {[1, 2, 3].map((s) => (
+                      <div
+                        key={s}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          activeStoryStage === s 
+                            ? 'w-8 bg-[#FF4D0A]' 
+                            : 'w-2 bg-white/20'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="font-mono text-[11px] sm:text-[12px] text-white/60 tracking-wider">
+                    0{activeStoryStage} / 03
+                  </span>
+                </div>
+              </div>
+
+              {/* Central Dynamic Stage Canvas */}
+              <div className="relative w-full h-[380px] sm:h-[420px] flex items-center">
+                
+                {/* Stage 01 */}
+                <motion.div
+                  style={{ opacity: opacity1, y: y1, pointerEvents: activeStoryStage === 1 ? 'auto' : 'none' }}
+                  className="absolute inset-x-0 flex flex-col justify-center"
+                >
+                  <div className="flex items-center gap-2 font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-semibold tracking-[0.22em] uppercase mb-4">
+                    <span className="w-4 h-px bg-[#FF4D0A]" />
+                    <span>STAGE 01 — THE PROMISE</span>
+                  </div>
+                  <h3 className="font-anton text-[clamp(2.8rem,6.8vw,6.4rem)] leading-[0.92] uppercase tracking-wide text-[#F5F1ED] drop-shadow-sm mb-6 max-w-[1100px]">
+                    YOUR BRAND'S <span className="text-[#FF8738]">NEXT ERA</span> STARTS HERE.
+                  </h3>
+                  <p className="font-mono text-white/70 text-[14px] sm:text-[16px] lg:text-[18px] leading-relaxed max-w-[640px]">
+                    You bring the vision. We bring the thinking, creativity and execution to make it real.
+                  </p>
+                </motion.div>
+
+                {/* Stage 02 */}
+                <motion.div
+                  style={{ opacity: opacity2, y: y2, pointerEvents: activeStoryStage === 2 ? 'auto' : 'none' }}
+                  className="absolute inset-x-0 flex flex-col justify-center"
+                >
+                  <div className="flex items-center gap-2 font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-semibold tracking-[0.22em] uppercase mb-4">
+                    <span className="w-4 h-px bg-[#FF4D0A]" />
+                    <span>STAGE 02 — THE APPROACH</span>
+                  </div>
+                  <h3 className="font-anton text-[clamp(2.8rem,6.8vw,6.4rem)] leading-[0.92] uppercase tracking-wide text-[#F5F1ED] drop-shadow-sm mb-6 max-w-[1100px]">
+                    GOOD TASTE. <span className="text-[#FF8738]">SOLID STRATEGY.</span> ZERO SHORTCUTS.
+                  </h3>
+                  <p className="font-mono text-white/70 text-[14px] sm:text-[16px] lg:text-[18px] leading-relaxed max-w-[640px]">
+                    We believe great work comes from understanding the problem, challenging ordinary ideas and caring about every detail.
+                  </p>
+                </motion.div>
+
+                {/* Stage 03 */}
+                <motion.div
+                  style={{ opacity: opacity3, y: y3, pointerEvents: activeStoryStage === 3 ? 'auto' : 'none' }}
+                  className="absolute inset-x-0 flex flex-col justify-center"
+                >
+                  <div className="flex items-center gap-2 font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-semibold tracking-[0.22em] uppercase mb-4">
+                    <span className="w-4 h-px bg-[#FF4D0A]" />
+                    <span>STAGE 03 — THE OUTCOME</span>
+                  </div>
+                  <h3 className="font-anton text-[clamp(2.8rem,6.8vw,6.4rem)] leading-[0.92] uppercase tracking-wide text-[#F5F1ED] drop-shadow-sm mb-6 max-w-[1100px]">
+                    NOT JUST MADE TO LOOK GOOD. <span className="text-[#FF8738]">BUILT TO WORK.</span>
+                  </h3>
+                  <p className="font-mono text-white/70 text-[14px] sm:text-[16px] lg:text-[18px] leading-relaxed max-w-[640px]">
+                    From distinctive identities to digital experiences and intelligent systems, we create things that move businesses forward.
+                  </p>
+                </motion.div>
+
+              </div>
+
+              {/* Bottom Scroll Cue */}
+              <div className="flex items-center justify-between pt-4 border-t border-white/[0.05] font-mono text-[11px] text-white/40">
+                <span className="uppercase tracking-widest">SCROLL TO ADVANCE NARRATIVE</span>
+                <span className="text-[#FF8738] uppercase tracking-wider">STAGE 0{activeStoryStage}</span>
+              </div>
+
             </div>
           </div>
+        )}
 
+        {/* 
+          ========================================================================
+          4. Three Information Cards: Revealed after storytelling sequence
+          01 — OUR APPROACH | 02 — HOW WE WORK | 03 — WHAT YOU GET
+          ========================================================================
+        */}
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-12 sm:mb-16">
+          {infoCards.map((card, idx) => (
+            <motion.div
+              key={card.num}
+              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ 
+                duration: 0.52, 
+                delay: idx * 0.14, 
+                ease: [0.22, 1, 0.36, 1] 
+              }}
+              className="relative rounded-2xl sm:rounded-3xl p-6 sm:p-8 bg-[#11100F] border border-white/[0.06] hover:border-white/15 shadow-xl flex flex-col justify-between transition-colors group"
+            >
+              <div>
+                {/* Header Tag */}
+                <div className="inline-block px-3 py-1 rounded-md bg-white/[0.04] text-[#FF8738] font-mono text-[11px] sm:text-[12px] tracking-wider mb-4 border border-white/[0.08]">
+                  {card.tag}
+                </div>
+
+                {/* Headline */}
+                <h3 className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] leading-tight text-white mb-2 uppercase">
+                  {card.titleLead}<br />
+                  <span className="text-[#FF8738]">{card.titleAccent}</span>
+                </h3>
+
+                {/* Refined Orange Separator */}
+                <div className="w-8 h-px bg-[#FF4D0A] my-4" />
+
+                {/* Description */}
+                <p className="font-mono text-[12.5px] sm:text-[13.5px] text-white/70 leading-relaxed">
+                  {card.desc}
+                </p>
+              </div>
+
+              {/* Bottom Card Index */}
+              <div className="pt-4 border-t border-white/[0.05] mt-6 flex items-center justify-between font-mono text-[11px] text-white/35">
+                <span className="uppercase tracking-wider">NORTHUP STUDIO</span>
+                <span className="font-bold text-[#FF8738]">{card.num} / 03</span>
+              </div>
+            </motion.div>
+          ))}
         </div>
 
         {/* 
