@@ -8,7 +8,7 @@ console.log('=================================================================')
 console.log('NORTHUP STUDIO — IMPACT STORYTELLING GSAP & FLUX LINES AUDIT')
 console.log('=================================================================\n')
 
-const PORT = 5211
+const PORT = 5202
 const distDir = path.resolve('dist')
 const screenshotsDir = path.resolve('public/screenshots')
 const artifactScreenshotsDir = path.resolve('C:/Users/tanay/.gemini/antigravity-cli/brain/31afb185-81de-4436-97f4-526ef898c650/screenshots')
