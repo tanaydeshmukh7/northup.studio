@@ -276,7 +276,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
   ]
 
   return (
-    <section id="services" className="relative py-8 sm:py-16 px-2 sm:px-4 lg:px-6 max-w-[1400px] mx-auto scroll-mt-28 select-none">
+    <section id="services" className="relative py-8 sm:py-16 px-2 sm:px-4 lg:px-6 max-w-[1400px] mx-auto scroll-mt-28 select-none bg-[#080808]" style={{ backgroundColor: '#080808' }}>
       
       {/* 
         ========================================================================
@@ -284,7 +284,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
         Contains Capabilities Showcase, IDEAS INTO IMPACT, Process Cards, Team & Toolkit
         ========================================================================
       */}
-      <div className="relative rounded-[26px] sm:rounded-[34px] overflow-hidden bg-[#080808] border border-white/[0.06] shadow-[0_24px_60px_rgba(0,0,0,0.95)] text-[#F5F1ED] px-4 sm:px-8 lg:px-12 py-10 sm:py-16 lg:py-20">
+      <div className="relative rounded-[26px] sm:rounded-[34px] overflow-hidden bg-[#080808] border border-white/[0.06] shadow-[0_24px_60px_rgba(0,0,0,0.95)] text-[#F5F1ED] px-4 sm:px-8 lg:px-12 py-10 sm:py-16 lg:py-20" style={{ backgroundColor: '#080808' }}>
         
         {/* Pure deep near-black luxury atmosphere with subtle tonal variation — zero radial glows */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-[#080808]">
