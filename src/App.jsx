@@ -5,6 +5,8 @@ import Hero from './components/Hero'
 import Ticker from './components/Ticker'
 import FeaturedWork from './components/FeaturedWork'
 import Approach from './components/Approach'
+import BrandPromise from './components/BrandPromise'
+import FAQSection from './components/FAQSection'
 import CTASection from './components/CTASection'
 import Footer from './components/Footer'
 import ContactModal from './components/ContactModal'
@@ -340,6 +342,12 @@ export default function App({ initialRoute = '' } = {}) {
 
             {/* Unified Frame 7: Services, IDEAS INTO IMPACT, Methodology, Team & Everyday Toolkit */}
             <Approach onOpenContact={handleOpenContact} onNavigate={handleNavigate} />
+
+            {/* Brand Promise Statement */}
+            <BrandPromise />
+
+            {/* Editorial FAQ Section */}
+            <FAQSection onOpenContact={handleOpenContact} />
 
             {/* Let's Make It Happen CTA */}
             <CTASection onOpenContact={handleOpenContact} />

@@ -527,9 +527,13 @@ export default function Approach({ onOpenContact, onNavigate }) {
           {/* Left Column: 3 Stacked Badges (03, 03, ∞) */}
           <div className="lg:col-span-3 flex flex-row lg:flex-col gap-3.5 sm:gap-4 justify-between">
             {stats.map((s, idx) => (
-              <div 
+              <motion.div 
                 key={idx}
-                className="flex-1 p-4 sm:p-5 rounded-2xl bg-[#11100F] border border-white/[0.06] hover:border-white/15 flex flex-col justify-center items-center text-center shadow-lg transition-colors group"
+                initial={shouldReduceMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 35, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.65, delay: shouldReduceMotion ? 0 : idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className="flex-1 p-4 sm:p-5 rounded-2xl bg-[#11100F] border border-white/[0.06] hover:border-white/20 hover:-translate-y-1.5 flex flex-col justify-center items-center text-center shadow-lg hover:shadow-[0_16px_36px_rgba(0,0,0,0.8)] transition-all duration-300 group"
               >
                 <div className="font-mono text-[32px] sm:text-[40px] lg:text-[46px] font-normal text-white group-hover:text-[#FF8738] transition-colors leading-none mb-1">
                   {s.value}
@@ -537,12 +541,18 @@ export default function Approach({ onOpenContact, onNavigate }) {
                 <div className="font-mono text-[11px] sm:text-[12px] text-white/70 tracking-wide">
                   {s.label}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
           {/* Center Card: [ 01 ] OUR APPROACH (lg:col-span-4) */}
-          <div className="lg:col-span-4 relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 bg-[#11100F] border border-white/[0.06] hover:border-white/15 shadow-xl flex flex-col justify-between transition-colors">
+          <motion.div 
+            initial={shouldReduceMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.985 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.75, delay: shouldReduceMotion ? 0 : 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-4 relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 bg-[#11100F] border border-white/[0.06] hover:border-white/20 hover:-translate-y-1.5 shadow-xl hover:shadow-[0_24px_50px_rgba(0,0,0,0.85)] flex flex-col justify-between transition-all duration-300"
+          >
             <div>
               <div className="inline-block px-3 py-1 rounded-md bg-white/[0.04] text-[#FF8738] font-mono text-[11px] sm:text-[12px] tracking-wider mb-3.5 border border-white/[0.08]">
                 [ 01 ] OUR APPROACH
@@ -577,10 +587,16 @@ export default function Approach({ onOpenContact, onNavigate }) {
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Card: [ 02 ] HOW WE WORK (lg:col-span-5) */}
-          <div className="lg:col-span-5 relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 bg-[#11100F] border border-white/[0.06] hover:border-white/15 shadow-xl flex flex-col justify-between transition-colors">
+          <motion.div 
+            initial={shouldReduceMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.985 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.75, delay: shouldReduceMotion ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 bg-[#11100F] border border-white/[0.06] hover:border-white/20 hover:-translate-y-1.5 shadow-xl hover:shadow-[0_24px_50px_rgba(0,0,0,0.85)] flex flex-col justify-between transition-all duration-300"
+          >
             <div>
               <div className="inline-block px-3 py-1 rounded-md bg-white/[0.04] text-[#FF8738] font-mono text-[11px] sm:text-[12px] tracking-wider mb-3.5 border border-white/[0.08]">
                 [ 02 ] HOW WE WORK
@@ -619,7 +635,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
 
         </div>
 
@@ -633,9 +649,13 @@ export default function Approach({ onOpenContact, onNavigate }) {
           {/* 3 Team Member Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-10 sm:mb-12">
             {teamMembers.map((member, idx) => (
-              <div
+              <motion.div
                 key={idx}
-                className="group relative rounded-2xl overflow-hidden bg-black/50 border border-white/[0.08] hover:border-[#FF4D0A]/40 shadow-xl transition-all duration-300 flex flex-col"
+                initial={shouldReduceMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 45, scale: 0.985 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.75, delay: shouldReduceMotion ? 0 : idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                className="group relative rounded-2xl overflow-hidden bg-black/50 border border-white/[0.08] hover:border-[#FF4D0A]/50 hover:-translate-y-2 shadow-xl hover:shadow-[0_24px_50px_rgba(0,0,0,0.9)] transition-all duration-500 flex flex-col"
               >
                 {/* Portrait with glowing orange ambiance */}
                 <div className="relative aspect-[4/5] overflow-hidden bg-black">
@@ -662,7 +682,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
                     {member.role}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
@@ -680,7 +700,13 @@ export default function Approach({ onOpenContact, onNavigate }) {
           </div>
 
           {/* Everyday Toolkit Bar matching Figma Group 9 with Infinite Scrolling Marquee */}
-          <div className="relative rounded-2xl p-5 sm:p-6 bg-black/60 border border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 shadow-lg overflow-hidden">
+          <motion.div 
+            initial={shouldReduceMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 35, scale: 0.99 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="relative rounded-2xl p-5 sm:p-6 bg-black/60 border border-white/[0.08] hover:border-white/18 hover:-translate-y-1 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 shadow-lg hover:shadow-[0_20px_45px_rgba(0,0,0,0.85)] transition-all duration-300 overflow-hidden"
+          >
             <div className="flex-shrink-0 lg:max-w-[340px]">
               <h4 className="font-mono text-[16px] sm:text-[18px] font-bold text-white">
                 Our Everyday Toolkit
@@ -740,7 +766,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
         </div>
 

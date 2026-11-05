@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, ArrowDown } from 'lucide-react'
 import PosterModal from './PosterModal'
 import FeaturedWorkCursor from './FeaturedWorkCursor'
@@ -9,6 +9,8 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
   const [posterModalOpen, setPosterModalOpen] = useState(false)
   const [activeFilter, setActiveFilter] = useState('ALL')
   const [hoveredId, setHoveredId] = useState(null)
+  const shouldReduceMotion = useReducedMotion()
+  const cardEase = [0.16, 1, 0.3, 1]
 
   const categories = [
     { id: 'ALL', label: 'ALL WORK' },
@@ -185,7 +187,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                 data-cursor-text="VIEW PROJECT ↗"
                 className={`${
                   matchesFilter(projects[1]) ? 'lg:col-span-8' : 'lg:col-span-12'
-                } relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/40 transition-all duration-500 group featured-project-card aspect-[16/11] lg:aspect-auto lg:h-[632px] shadow-xl block ${
+                } relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/50 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_rgba(0,0,0,0.95)] transition-all duration-500 group featured-project-card aspect-[16/11] lg:aspect-auto lg:h-[632px] shadow-xl block ${
                   hoveredId && hoveredId !== 'atelier' ? 'opacity-65 filter brightness-90' : 'opacity-100'
                 }`}
               >
@@ -261,7 +263,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                 data-cursor-text="VIEW PROJECT ↗"
                 className={`${
                   matchesFilter(projects[0]) ? 'lg:col-span-4' : 'lg:col-span-12'
-                } relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/40 transition-all duration-500 group featured-project-card cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-2 focus-visible:ring-offset-black aspect-[3/4] lg:aspect-auto lg:h-[632px] shadow-xl ${
+                } relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/50 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_rgba(0,0,0,0.95)] transition-all duration-500 group featured-project-card cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-2 focus-visible:ring-offset-black aspect-[3/4] lg:aspect-auto lg:h-[632px] shadow-xl ${
                   hoveredId && hoveredId !== 'posters' ? 'opacity-65 filter brightness-90' : 'opacity-100'
                 }`}
               >
@@ -315,7 +317,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
             onMouseLeave={() => setHoveredId(null)}
             data-featured-card="true"
             data-cursor-text="VIEW PROJECT ↗"
-            className={`relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/40 transition-all duration-500 group featured-project-card aspect-[16/9] lg:aspect-auto lg:h-[632px] shadow-xl block ${
+            className={`relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/50 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_rgba(0,0,0,0.95)] transition-all duration-500 group featured-project-card aspect-[16/9] lg:aspect-auto lg:h-[632px] shadow-xl block ${
               hoveredId && hoveredId !== 'aurelis' ? 'opacity-65 filter brightness-90' : 'opacity-100'
             }`}
           >
@@ -385,7 +387,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                   onMouseLeave={() => setHoveredId(null)}
                   data-featured-card="true"
                   data-cursor-text="VIEW PROJECT ↗"
-                  className={`relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/40 transition-all duration-500 group featured-project-card aspect-[452/481] shadow-xl block ${
+                  className={`relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/50 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_rgba(0,0,0,0.95)] transition-all duration-500 group featured-project-card aspect-[452/481] shadow-xl block ${
                     hoveredId && !isHovered ? 'opacity-65 filter brightness-90' : 'opacity-100'
                   }`}
                 >
