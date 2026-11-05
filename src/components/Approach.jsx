@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import ServiceModal from './ServiceModal'
 import ImpactStorytelling from './ImpactStorytelling'
+import FluxLines from './FluxLines'
 
 export default function Approach({ onOpenContact, onNavigate }) {
   const shouldReduceMotion = useReducedMotion()
@@ -380,12 +381,27 @@ export default function Approach({ onOpenContact, onNavigate }) {
                     tabIndex={0}
                     role="button"
                     aria-label={`${service.title} discipline. ${isCenter ? 'Active. Click to inquire.' : 'Click to select.'}`}
-                    className={`absolute w-[290px] sm:w-[340px] lg:w-[375px] h-[410px] sm:h-[440px] rounded-2xl sm:rounded-[24px] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 outline-none focus-visible:ring-1 focus-visible:ring-white/40 select-none ${
+                    className={`absolute w-[290px] sm:w-[340px] lg:w-[375px] h-[410px] sm:h-[440px] rounded-2xl sm:rounded-[24px] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 outline-none focus-visible:ring-1 focus-visible:ring-white/40 select-none overflow-hidden ${
                       isCenter
                         ? 'bg-[#151311] border border-white/[0.12] hover:border-white/20 shadow-[0_24px_50px_rgba(0,0,0,0.85)] cursor-pointer'
                         : 'bg-[#11100F] border border-white/[0.05] hover:border-white/12 shadow-[0_16px_36px_rgba(0,0,0,0.6)] cursor-pointer'
                     }`}
                   >
+                    {/* Background FluxLines WebGL canvas layer (React Bits) */}
+                    <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+                      <FluxLines
+                        colors={['#ffffff', '#ffffff', '#ffffff']}
+                        glow={2}
+                        rimWidth={0.2}
+                        lineWidth={1}
+                        flowDirection="down"
+                        mouseInteraction={isCenter}
+                        clickSwirl={isCenter}
+                        transparent={true}
+                        opacity={isCenter ? 0.45 : 0.22}
+                      />
+                    </div>
+
                     {/* Top Bar: Editorial Discipline Index & Subtle Compass Bearing Coordinate */}
                     <div className="relative z-10 flex items-center justify-between pb-3 border-b border-white/[0.05]">
                       <span className={`font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase ${
