@@ -72,9 +72,6 @@ uniform int uColorCount;
 uniform vec4 uMagnet;
 uniform vec4 uSwirl;
 uniform float uReveal;
-uniform float uLight;
-uniform float uOpaque;
-uniform vec3 uBackground;
 uniform float uOpacity;
 out vec4 outColor;
 ${FIELD}
@@ -134,19 +131,35 @@ void main() {
   float h = clamp(0.5 + (peaks - peaks2) * 0.8, 0.0, 1.0);
   vec3 tint = palette(h);
 
-  if (uLight > 0.5) {
-    float chroma = max(tint.r, max(tint.g, tint.b)) - min(tint.r, min(tint.g, tint.b));
-    vec3 ink = mix(vec3(0.07, 0.07, 0.08), tint * 0.55, clamp(chroma * 1.6, 0.0, 1.0));
-    float cover = energy * uOpacity;
-    outColor = uOpaque > 0.5 ? vec4(mix(uBackground, ink, cover), 1.0) : vec4(ink * cover, cover);
-    return;
-  }
-
-  vec3 light = tint * energy * uOpacity;
-  outColor = uOpaque > 0.5 ? vec4(uBackground + light, 1.0) : vec4(light, max(light.r, max(light.g, light.b)));
+  // STRICT ALPHA TRANSPARENCY:
+  // Non-line areas are 100% transparent alpha (0.0).
+  // Glowing lines render in premultiplied alpha over the #080808 solid black base layer.
+  // Never paint an opaque background surface or white frame.
+  float alpha = clamp(energy * uOpacity, 0.0, 1.0);
+  outColor = vec4(tint * alpha, alpha);
 }`;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+// Pure RGB hex color parser (no DOM canvas probe needed)
+const parseColor = (str, fallback = [1.0, 0.353, 0.122]) => {
+  if (!str) return fallback;
+  if (Array.isArray(str) && str.length === 3) return str;
+  const hex = String(str).replace('#', '').trim();
+  if (hex.length === 3) {
+    const r = parseInt(hex[0] + hex[0], 16) / 255;
+    const g = parseInt(hex[1] + hex[1], 16) / 255;
+    const b = parseInt(hex[2] + hex[2], 16) / 255;
+    return isNaN(r) ? fallback : [r, g, b];
+  }
+  if (hex.length === 6) {
+    const r = parseInt(hex.slice(0, 2), 16) / 255;
+    const g = parseInt(hex.slice(2, 4), 16) / 255;
+    const b = parseInt(hex.slice(4, 6), 16) / 255;
+    return isNaN(r) ? fallback : [r, g, b];
+  }
+  return fallback;
+};
 
 const compile = (gl, type, source) => {
   const shader = gl.createShader(type);
@@ -183,30 +196,26 @@ const link = gl => {
 };
 
 const FluxLines = ({
-  colors = ['#ffffff', '#ffffff', '#ffffff'],
-  speed = 0.5,
-  scale = 1.6,
-  turbulence = 1,
-  fluidity = 0.1,
+  colors = ['#FF5A1F', '#FF7A3D', '#E04A15', '#8C2B05'],
+  speed = 0.25,
+  scale = 1.8,
+  turbulence = 0.75,
+  fluidity = 0.12,
   rimWidth = 0.2,
   sharpness = 2.5,
-  shimmer = 1.5,
-  glow = 2,
-  lineWidth = 1,
+  shimmer = 0.9,
+  glow = 1.2,
+  lineWidth = 0.9,
   flowDirection = 'down',
-  opacity = 1,
+  opacity = 0.8,
   mouseInteraction = true,
-  mouseStrength = 1,
-  mouseRadius = 0.35,
-  mouseDampening = 0.15,
-  clickSwirl = true,
+  mouseStrength = 0.7,
+  mouseRadius = 0.32,
+  mouseDampening = 0.2,
+  clickSwirl = false,
   intro = true,
-  lightMode = false,
-  transparent = true,
-  backgroundColor,
   paused = false,
   dpr,
-  mixBlendMode,
   className = '',
   style,
   ...rest
@@ -214,8 +223,9 @@ const FluxLines = ({
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const wakeRef = useRef(null);
+
   const settings = {
-    colors: Array.isArray(colors) && colors.length ? colors.slice(0, MAX_COLORS) : ['#ffffff'],
+    colors: Array.isArray(colors) && colors.length ? colors.slice(0, MAX_COLORS) : ['#FF5A1F'],
     speed,
     scale: Math.max(0.05, scale),
     turbulence,
@@ -233,9 +243,6 @@ const FluxLines = ({
     mouseDampening: Math.max(0, mouseDampening),
     clickSwirl,
     intro,
-    lightMode,
-    transparent,
-    backgroundColor,
     paused,
     dpr
   };
@@ -245,14 +252,16 @@ const FluxLines = ({
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    const gl = canvas?.getContext('webgl2', {
+    if (!container || !canvas) return undefined;
+
+    const gl = canvas.getContext('webgl2', {
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
       depth: false,
       stencil: false
     });
-    if (!container || !canvas || !gl) return undefined;
+    if (!gl) return undefined;
 
     const program = link(gl);
     if (!program) return undefined;
@@ -266,32 +275,19 @@ const FluxLines = ({
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
-    const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-    const cache = new Map();
-    const parse = (value, fallback) => {
-      if (!value) return fallback;
-      const key = String(value);
-      if (cache.has(key)) return cache.get(key);
-      let rgb = fallback;
-      if (probe) {
-        probe.clearRect(0, 0, 1, 1);
-        probe.fillStyle = '#000000';
-        probe.fillStyle = key;
-        probe.fillRect(0, 0, 1, 1);
-        const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
-        rgb = [r / 255, g / 255, b / 255];
-      }
-      cache.set(key, rgb);
-      return rgb;
-    };
+    // Alpha blending with premultiplied alpha
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
     const palette = new Float32Array(MAX_COLORS * 3);
 
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const isTouchDevice =
       typeof window !== 'undefined' &&
       (window.matchMedia?.('(hover: none)').matches ||
         'ontouchstart' in window ||
         navigator.maxTouchPoints > 0);
+
     const pointer = { x: 0, y: 0, inside: false };
     const magnet = { x: 0, y: 0, active: 0 };
     const swirl = { x: 0, y: 0, age: 10 };
@@ -304,9 +300,16 @@ const FluxLines = ({
     const render = () => {
       const s = settingsRef.current;
       const ratio = canvas.width / Math.max(1, container.clientWidth);
-      s.colors.forEach((value, index) => palette.set(parse(value, [1, 1, 1]), index * 3));
-      const intro = Math.min(1, reveal);
+      s.colors.forEach((value, index) => {
+        const rgb = parseColor(value, [1.0, 0.353, 0.122]);
+        palette.set(rgb, index * 3);
+      });
+      const introVal = Math.min(1, reveal);
+
       gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0.0, 0.0, 0.0, 0.0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+
       gl.useProgram(program.program);
       gl.bindVertexArray(vao);
       gl.uniform2f(u.uResolution, canvas.width, canvas.height);
@@ -325,13 +328,11 @@ const FluxLines = ({
       gl.uniform3fv(u.uColors, palette);
       gl.uniform1i(u.uColorCount, s.colors.length);
       gl.uniform4f(u.uMagnet, magnet.x, magnet.y, magnet.active * s.mouseStrength, s.mouseRadius);
+
       const age = swirl.age;
       const twist = 1.9 * Math.min(1, age / 0.23) * Math.exp(-Math.max(0, age - 0.23) * 1.1);
       gl.uniform4f(u.uSwirl, swirl.x, swirl.y, canvas.height * 0.22 * (1 + age * 0.5), age < 6 ? twist : 0);
-      gl.uniform1f(u.uReveal, intro * intro * (3 - 2 * intro));
-      gl.uniform1f(u.uLight, s.lightMode ? 1 : 0);
-      gl.uniform1f(u.uOpaque, s.transparent ? 0 : 1);
-      gl.uniform3fv(u.uBackground, parse(s.backgroundColor, s.lightMode ? [1, 1, 1] : [0.0706, 0.0588, 0.0902]));
+      gl.uniform1f(u.uReveal, introVal * introVal * (3 - 2 * introVal));
       gl.uniform1f(u.uOpacity, s.opacity);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
@@ -478,11 +479,16 @@ const FluxLines = ({
   return (
     <div
       ref={containerRef}
-      className={['relative h-full w-full overflow-hidden', className].filter(Boolean).join(' ')}
-      style={mixBlendMode ? { ...style, mixBlendMode } : style}
+      className={['relative h-full w-full overflow-hidden bg-transparent', className].filter(Boolean).join(' ')}
+      style={{ backgroundColor: 'transparent', ...style }}
       {...rest}
     >
-      <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" aria-hidden="true" />
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 block h-full w-full bg-transparent"
+        style={{ backgroundColor: 'transparent' }}
+        aria-hidden="true"
+      />
     </div>
   );
 };
