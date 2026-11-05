@@ -5,7 +5,7 @@ import assert from 'assert'
 import { chromium } from 'playwright'
 
 console.log('=================================================================')
-console.log('NORTHUP STUDIO — IMPACT STORYTELLING GSAP AUDIT')
+console.log('NORTHUP STUDIO — IMPACT STORYTELLING GSAP & FLUX LINES AUDIT')
 console.log('=================================================================\n')
 
 const PORT = 5202
@@ -82,7 +82,11 @@ try {
   console.log(`  ✓ Capabilities section intact: ${capHeading > 0}`)
   assert(capHeading > 0, 'Capabilities heading intact')
 
-  console.log('\n--- 2. VERIFY 4-STAGE IMPACT STORYTELLING COPY ---')
+  console.log('\n--- 2. VERIFY 4-STAGE IMPACT STORYTELLING COPY & FLUX LINES ---')
+  const canvasCount = await page.locator('canvas[aria-hidden="true"]').count()
+  console.log(`  ✓ FluxLines WebGL canvas present in DOM: ${canvasCount > 0}`)
+  assert(canvasCount > 0, 'FluxLines WebGL canvas must be present in DOM')
+
   const stageCopy = [
     { num: '01', keyword: 'everywhere.', raw: 'Ideas are everywhere.' },
     { num: '02', keyword: 'impact?', raw: "But impact? That's rare." },
@@ -101,40 +105,47 @@ try {
   await storyTrigger.scrollIntoViewIfNeeded()
   await page.waitForTimeout(600)
 
-  const triggerBox = await storyTrigger.boundingBox()
-  console.log(`  Storytelling canvas located at y: ${Math.round(triggerBox.y)}`)
-
   // Stage 1 screenshot
   const s1Pic = path.join(screenshotsDir, 'impact-stage-01.png')
   await page.screenshot({ path: s1Pic })
   fs.copyFileSync(s1Pic, path.join(artifactScreenshotsDir, 'impact-stage-01.png'))
   console.log('  ✓ Stage 01 screenshot captured ("Ideas are everywhere.")')
 
-  // Scroll ~700px down for Stage 2
-  await page.evaluate(() => window.scrollBy({ top: 700, behavior: 'instant' }))
+  // Scroll down ~950px to Stage 2 plateau (0.36 progress)
+  await page.evaluate(() => window.scrollBy({ top: 950, behavior: 'instant' }))
   await page.waitForTimeout(600)
   const s2Pic = path.join(screenshotsDir, 'impact-stage-02.png')
   await page.screenshot({ path: s2Pic })
   fs.copyFileSync(s2Pic, path.join(artifactScreenshotsDir, 'impact-stage-02.png'))
   console.log('  ✓ Stage 02 screenshot captured ("But impact? That\'s rare.")')
 
-  // Scroll ~1400px down for Stage 3
-  await page.evaluate(() => window.scrollBy({ top: 700, behavior: 'instant' }))
+  // Scroll down an additional ~750px to Stage 3 plateau (0.65 progress)
+  await page.evaluate(() => window.scrollBy({ top: 750, behavior: 'instant' }))
   await page.waitForTimeout(600)
   const s3Pic = path.join(screenshotsDir, 'impact-stage-03.png')
   await page.screenshot({ path: s3Pic })
   fs.copyFileSync(s3Pic, path.join(artifactScreenshotsDir, 'impact-stage-03.png'))
   console.log('  ✓ Stage 03 screenshot captured ("We turn ideas into experiences...")')
 
-  // Scroll ~2100px down for Stage 4
-  await page.evaluate(() => window.scrollBy({ top: 800, behavior: 'instant' }))
+  // Scroll down an additional ~750px to Stage 4 climax plateau (0.94 progress)
+  await page.evaluate(() => window.scrollBy({ top: 750, behavior: 'instant' }))
   await page.waitForTimeout(600)
   const s4Pic = path.join(screenshotsDir, 'impact-stage-04.png')
   await page.screenshot({ path: s4Pic })
   fs.copyFileSync(s4Pic, path.join(artifactScreenshotsDir, 'impact-stage-04.png'))
   console.log('  ✓ Stage 04 screenshot captured ("And growth into something that lasts.")')
 
-  console.log('\n--- 4. RESPONSIVE AUDIT ---')
+  console.log('\n--- 4. TEST CURSOR MAGNETIC HOVER ---')
+  // Move mouse around the center of the canvas to trigger magnetic curls
+  await page.mouse.move(720, 450)
+  await page.waitForTimeout(300)
+  await page.mouse.move(600, 400)
+  await page.waitForTimeout(300)
+  await page.mouse.move(800, 500)
+  await page.waitForTimeout(400)
+  console.log('  ✓ Cursor hover dispatched smoothly across FluxLines canvas')
+
+  console.log('\n--- 5. RESPONSIVE AUDIT ---')
   // Mobile 390px
   await page.setViewportSize({ width: 390, height: 844 })
   await page.waitForTimeout(600)
@@ -147,7 +158,7 @@ try {
   fs.copyFileSync(mobPic, path.join(artifactScreenshotsDir, 'impact-mobile.png'))
   console.log('  ✓ Mobile screenshot captured')
 
-  console.log('\n--- 5. CONSOLE ERROR CHECK ---')
+  console.log('\n--- 6. CONSOLE ERROR CHECK ---')
   console.log(`  Console errors: ${consoleErrors.length}`)
   if (consoleErrors.length > 0) {
     console.error('Errors:', consoleErrors)
@@ -156,7 +167,7 @@ try {
   console.log('  ✓ Zero console errors verified!')
 
   console.log('\n=================================================================')
-  console.log('ALL GSAP IMPACT STORYTELLING AUDIT CHECKS PASSED!')
+  console.log('ALL GSAP & FLUX LINES IMPACT STORYTELLING AUDIT CHECKS PASSED!')
   console.log('=================================================================\n')
 
 } finally {

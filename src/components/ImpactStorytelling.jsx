@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import FluxLines from './FluxLines'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
@@ -82,20 +83,25 @@ export default function ImpactStorytelling() {
       })
 
       // =========================================================================
-      // Chapter 1 -> 2 Transition (0.20 -> 0.35)
+      // Chapter 1 -> 2 Transition (0.15 -> 0.24)
+      // Strictly sequential: Chapter 1 fully disappears BEFORE Chapter 2 appears.
+      // Zero text overlap or layer bleeding at any scroll progress.
       // =========================================================================
-      // Enable Chapter 2 Layer
-      tl.set(stage2Layer, { autoAlpha: 1, zIndex: 10 }, 0.20)
-
       // Chapter 1 Blur & Fade Out upward
       tl.to([s1Base, s1Accent], {
         opacity: 0,
         y: -26,
-        filter: 'blur(10px)',
-        stagger: 0.015,
-        duration: 0.11,
-        ease: 'power2.inOut',
-      }, 0.20)
+        filter: 'blur(8px)',
+        stagger: 0.01,
+        duration: 0.07,
+        ease: 'power2.in',
+      }, 0.15)
+
+      // Fully hide Chapter 1 from render tree before Chapter 2 begins
+      tl.set(stage1Layer, { autoAlpha: 0, zIndex: 1 }, 0.22)
+
+      // Enable Chapter 2 Layer cleanly
+      tl.set(stage2Layer, { autoAlpha: 1, zIndex: 10 }, 0.24)
 
       // Chapter 2 BlurText / SplitText Reveal:
       // 1. Lead word ("But") enters blur-to-sharp
@@ -103,47 +109,48 @@ export default function ImpactStorytelling() {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        duration: 0.12,
+        duration: 0.08,
         ease: 'power2.out',
-      }, 0.23)
+      }, 0.24)
 
       // 2. Orange accent ("impact?") reveals with purposeful delay
       tl.to(s2Accent, {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        duration: 0.13,
+        duration: 0.09,
         ease: 'power2.out',
-      }, 0.25)
+      }, 0.26)
 
       // 3. Trail words ("That's rare.") resolve smoothly
       tl.to(s2Trail, {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        stagger: 0.02,
-        duration: 0.12,
+        stagger: 0.015,
+        duration: 0.08,
         ease: 'power2.out',
-      }, 0.27)
-
-      // Fully hide Chapter 1 from render tree
-      tl.set(stage1Layer, { autoAlpha: 0, zIndex: 1 }, 0.35)
+      }, 0.28)
 
       // =========================================================================
-      // Chapter 2 -> 3 Transition (0.48 -> 0.63)
+      // Chapter 2 -> 3 Transition (0.44 -> 0.52)
+      // Strictly sequential: Chapter 2 fully disappears BEFORE Chapter 3 appears.
       // =========================================================================
-      // Enable Chapter 3 Layer
-      tl.set(stage3Layer, { autoAlpha: 1, zIndex: 10 }, 0.48)
-
       // Chapter 2 Blur & Fade Out upward
       tl.to([s2Base, s2Accent, s2Trail], {
         opacity: 0,
         y: -26,
-        filter: 'blur(10px)',
-        stagger: 0.015,
-        duration: 0.11,
-        ease: 'power2.inOut',
-      }, 0.48)
+        filter: 'blur(8px)',
+        stagger: 0.01,
+        duration: 0.06,
+        ease: 'power2.in',
+      }, 0.44)
+
+      // Fully hide Chapter 2 from render tree before Chapter 3 begins
+      tl.set(stage2Layer, { autoAlpha: 0, zIndex: 1 }, 0.50)
+
+      // Enable Chapter 3 Layer cleanly
+      tl.set(stage3Layer, { autoAlpha: 1, zIndex: 10 }, 0.52)
 
       // Chapter 3 BlurText Reveal:
       // Line 1: "We turn ideas into"
@@ -151,57 +158,58 @@ export default function ImpactStorytelling() {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        stagger: 0.02,
-        duration: 0.12,
+        stagger: 0.015,
+        duration: 0.08,
         ease: 'power2.out',
-      }, 0.51)
+      }, 0.52)
 
       // Line 1 Accent: "experiences." (delayed reveal)
       tl.to(s3Accent1, {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        duration: 0.13,
+        duration: 0.09,
         ease: 'power2.out',
-      }, 0.53)
+      }, 0.55)
 
       // Line 2: "Experiences into"
       tl.to(s3Base2, {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        stagger: 0.02,
-        duration: 0.12,
+        stagger: 0.015,
+        duration: 0.08,
         ease: 'power2.out',
-      }, 0.55)
+      }, 0.57)
 
       // Line 2 Accent: "growth." (delayed reveal)
       tl.to(s3Accent2, {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        duration: 0.13,
+        duration: 0.09,
         ease: 'power2.out',
-      }, 0.57)
-
-      // Fully hide Chapter 2 from render tree
-      tl.set(stage2Layer, { autoAlpha: 0, zIndex: 1 }, 0.63)
+      }, 0.60)
 
       // =========================================================================
-      // Chapter 3 -> 4 Transition (0.74 -> 0.89)
+      // Chapter 3 -> 4 Transition (0.72 -> 0.80)
+      // Strictly sequential: Chapter 3 fully disappears BEFORE Chapter 4 appears.
       // =========================================================================
-      // Enable Chapter 4 Layer
-      tl.set(stage4Layer, { autoAlpha: 1, zIndex: 10 }, 0.74)
-
       // Chapter 3 Blur & Fade Out upward
       tl.to([s3Base1, s3Accent1, s3Base2, s3Accent2], {
         opacity: 0,
         y: -26,
-        filter: 'blur(10px)',
-        stagger: 0.015,
-        duration: 0.11,
-        ease: 'power2.inOut',
-      }, 0.74)
+        filter: 'blur(8px)',
+        stagger: 0.01,
+        duration: 0.06,
+        ease: 'power2.in',
+      }, 0.72)
+
+      // Fully hide Chapter 3 from render tree before Chapter 4 begins
+      tl.set(stage3Layer, { autoAlpha: 0, zIndex: 1 }, 0.78)
+
+      // Enable Chapter 4 Layer cleanly
+      tl.set(stage4Layer, { autoAlpha: 1, zIndex: 10 }, 0.80)
 
       // Chapter 4 Climax BlurText Reveal:
       // "And growth into something"
@@ -209,25 +217,22 @@ export default function ImpactStorytelling() {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        stagger: 0.025,
-        duration: 0.14,
+        stagger: 0.018,
+        duration: 0.09,
         ease: 'power2.out',
-      }, 0.77)
+      }, 0.80)
 
       // Climax Orange Accent: "that lasts." (delayed reveal with visual punch)
       tl.to(s4Accent, {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        stagger: 0.025,
-        duration: 0.16,
+        stagger: 0.02,
+        duration: 0.11,
         ease: 'power2.out',
-      }, 0.80)
+      }, 0.83)
 
-      // Fully hide Chapter 3 from render tree
-      tl.set(stage3Layer, { autoAlpha: 0, zIndex: 1 }, 0.89)
-
-      // Chapter 4 remains visible with commanding presence through 1.00 until unpinning
+      // Chapter 4 remains locked and visible with commanding presence through 1.00 until unpinning
     }, container)
 
     // =========================================================================
@@ -296,21 +301,46 @@ export default function ImpactStorytelling() {
   return (
     <div
       ref={containerRef}
-      className="relative z-10 w-full select-none"
+      className="relative z-10 w-full select-none bg-[#080808] overflow-hidden"
     >
       {/* Pinned Stage Canvas: Full viewport height, pure negative space, zero chrome */}
       <div
         ref={pinRef}
-        className="w-full h-screen min-h-[550px] max-h-[1080px] flex items-center justify-center px-4 sm:px-8 lg:px-12"
+        className="relative w-full h-screen min-h-[550px] max-h-[1080px] flex items-center justify-center px-4 sm:px-8 lg:px-12 overflow-hidden bg-[#080808]"
       >
+        {/* Layer 2: Animated Flux Lines background (Official React Bits component) */}
+        <div className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+          <FluxLines
+            colors={['#FF5A1F', '#FF7A3D', '#E04A15', '#8C2B05']}
+            backgroundColor="#080808"
+            speed={0.25}
+            scale={1.8}
+            lineWidth={0.9}
+            glow={1.2}
+            sharpness={2.5}
+            shimmer={0.9}
+            turbulence={0.75}
+            fluidity={0.12}
+            flowDirection="down"
+            opacity={0.8}
+            mouseInteraction={true}
+            mouseStrength={0.7}
+            mouseRadius={0.32}
+            mouseDampening={0.2}
+            clickSwirl={false}
+            transparent={false}
+          />
+        </div>
+
         {/*
+          Layer 3: Main manifesto headline
           TextPressure Interactive Transform Wrapper (Desktop only)
           GSAP transforms this parent element for cursor proximity response
           while the word spans inside are scrubbed by ScrollTrigger
         */}
         <div
           ref={pressureRef}
-          className="relative w-full max-w-[1240px] flex items-center justify-center text-center overflow-hidden min-h-[260px] sm:min-h-[360px] lg:min-h-[420px]"
+          className="relative z-10 w-full max-w-[1240px] flex items-center justify-center text-center overflow-hidden min-h-[260px] sm:min-h-[360px] lg:min-h-[420px]"
           style={{ willChange: 'transform' }}
         >
           {/* Chapter 01: Ideas are everywhere. */}
