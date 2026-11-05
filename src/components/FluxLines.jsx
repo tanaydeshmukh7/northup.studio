@@ -196,7 +196,7 @@ const link = gl => {
 };
 
 const FluxLines = ({
-  colors = ['#FF5A1F', '#FF7A3D', '#E04A15', '#8C2B05'],
+  colors = ['#FF5A1F', '#FF7A36', '#FFB07A'],
   speed = 0.25,
   scale = 1.8,
   turbulence = 0.75,
@@ -207,13 +207,15 @@ const FluxLines = ({
   glow = 1.2,
   lineWidth = 0.9,
   flowDirection = 'down',
-  opacity = 0.8,
+  opacity = 0.65,
   mouseInteraction = true,
   mouseStrength = 0.7,
   mouseRadius = 0.32,
   mouseDampening = 0.2,
   clickSwirl = false,
   intro = true,
+  lightMode = false,
+  transparent = true,
   paused = false,
   dpr,
   className = '',
@@ -243,6 +245,8 @@ const FluxLines = ({
     mouseDampening: Math.max(0, mouseDampening),
     clickSwirl,
     intro,
+    lightMode,
+    transparent,
     paused,
     dpr
   };

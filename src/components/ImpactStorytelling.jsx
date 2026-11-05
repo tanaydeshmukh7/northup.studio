@@ -307,7 +307,7 @@ export default function ImpactStorytelling() {
       {/* Pinned Stage Canvas: Full viewport height, pure negative space, zero chrome */}
       <div
         ref={pinRef}
-        className="relative w-full h-screen min-h-[550px] max-h-[1080px] flex items-center justify-center px-4 sm:px-8 lg:px-12 overflow-hidden bg-[#080808]"
+        className="relative w-full h-screen min-h-[100svh] flex items-center justify-center px-4 sm:px-8 lg:px-12 overflow-hidden bg-[#080808]"
         style={{ backgroundColor: '#080808' }}
       >
         {/* Layer 2: Animated Flux Lines background (Transparent Canvas) */}
@@ -317,21 +317,11 @@ export default function ImpactStorytelling() {
           aria-hidden="true"
         >
           <FluxLines
-            colors={['#FF5A1F', '#FF7A3D', '#E04A15', '#8C2B05']}
-            speed={0.25}
-            scale={1.8}
-            lineWidth={0.9}
-            glow={1.2}
-            sharpness={2.5}
-            shimmer={0.9}
-            turbulence={0.75}
-            fluidity={0.12}
-            flowDirection="down"
-            opacity={0.85}
+            transparent={true}
+            lightMode={false}
+            colors={['#FF5A1F', '#FF7A36', '#FFB07A']}
+            opacity={0.65}
             mouseInteraction={true}
-            mouseStrength={0.7}
-            mouseRadius={0.32}
-            mouseDampening={0.2}
             clickSwirl={false}
           />
         </div>
@@ -344,8 +334,8 @@ export default function ImpactStorytelling() {
         */}
         <div
           ref={pressureRef}
-          className="relative z-10 w-full max-w-[1240px] flex items-center justify-center text-center overflow-hidden min-h-[260px] sm:min-h-[360px] lg:min-h-[420px]"
-          style={{ willChange: 'transform' }}
+          className="relative z-[1] w-full max-w-[1240px] flex items-center justify-center text-center overflow-hidden min-h-[260px] sm:min-h-[360px] lg:min-h-[420px] bg-transparent"
+          style={{ willChange: 'transform', backgroundColor: 'transparent' }}
         >
           {/* Chapter 01: Ideas are everywhere. */}
           <div className="stage-layer-1 absolute inset-0 flex flex-col items-center justify-center text-center">
@@ -355,7 +345,7 @@ export default function ImpactStorytelling() {
                 <span className="s1-base inline-block">are</span>
               </span>
               <span className="block">
-                <span className="s1-accent inline-block text-[#FF641A]">everywhere.</span>
+                <span className="s1-accent inline-block text-[#FF5A1F]">everywhere.</span>
               </span>
             </h2>
           </div>
@@ -365,7 +355,7 @@ export default function ImpactStorytelling() {
             <h2 className="font-anton text-[clamp(3.2rem,8.4vw,7.6rem)] leading-[0.90] uppercase tracking-tight text-[#F3F0EB]">
               <span className="block mb-1 sm:mb-2">
                 <span className="s2-base inline-block mr-[0.24em]">But</span>
-                <span className="s2-accent inline-block text-[#FF641A]">impact?</span>
+                <span className="s2-accent inline-block text-[#FF5A1F]">impact?</span>
               </span>
               <span className="block">
                 <span className="s2-trail inline-block mr-[0.24em]">That's</span>
@@ -382,12 +372,12 @@ export default function ImpactStorytelling() {
                 <span className="s3-base-1 inline-block mr-[0.22em]">turn</span>
                 <span className="s3-base-1 inline-block mr-[0.22em]">ideas</span>
                 <span className="s3-base-1 inline-block mr-[0.22em]">into</span>
-                <span className="s3-accent-1 inline-block text-[#FF641A]">experiences.</span>
+                <span className="s3-accent-1 inline-block text-[#FF5A1F]">experiences.</span>
               </span>
               <span className="block">
                 <span className="s3-base-2 inline-block mr-[0.22em]">Experiences</span>
                 <span className="s3-base-2 inline-block mr-[0.22em]">into</span>
-                <span className="s3-accent-2 inline-block text-[#FF641A]">growth.</span>
+                <span className="s3-accent-2 inline-block text-[#FF5A1F]">growth.</span>
               </span>
             </h2>
           </div>
@@ -402,8 +392,8 @@ export default function ImpactStorytelling() {
                 <span className="s4-base inline-block mr-[0.22em]">something</span>
               </span>
               <span className="block">
-                <span className="s4-accent inline-block mr-[0.22em] text-[#FF641A]">that</span>
-                <span className="s4-accent inline-block text-[#FF641A]">lasts.</span>
+                <span className="s4-accent inline-block mr-[0.22em] text-[#FF5A1F]">that</span>
+                <span className="s4-accent inline-block text-[#FF5A1F]">lasts.</span>
               </span>
             </h2>
           </div>
