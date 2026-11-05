@@ -312,7 +312,7 @@ export default function ImpactStorytelling() {
       >
         {/* Layer 2: Animated Flux Lines background (Official React Bits component) */}
         <div
-          className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden bg-transparent"
+          className="absolute inset-0 w-full h-full z-0 overflow-hidden bg-transparent"
           style={{ backgroundColor: 'transparent' }}
           aria-hidden="true"
         >
@@ -324,6 +324,8 @@ export default function ImpactStorytelling() {
             flowDirection="down"
             mouseInteraction
             clickSwirl
+            transparent
+            backgroundColor="#080808"
           />
         </div>
 
@@ -335,12 +337,12 @@ export default function ImpactStorytelling() {
         */}
         <div
           ref={pressureRef}
-          className="relative z-[1] w-full max-w-[1240px] flex items-center justify-center text-center overflow-hidden min-h-[260px] sm:min-h-[360px] lg:min-h-[420px] bg-transparent"
+          className="relative z-[2] w-full max-w-[1240px] flex items-center justify-center text-center overflow-hidden min-h-[260px] sm:min-h-[360px] lg:min-h-[420px] bg-transparent pointer-events-none"
           style={{ willChange: 'transform', backgroundColor: 'transparent' }}
         >
           {/* Chapter 01: Ideas are everywhere. */}
           <div className="stage-layer-1 absolute inset-0 flex flex-col items-center justify-center text-center">
-            <h2 className="font-anton text-[clamp(3.2rem,8.4vw,7.6rem)] leading-[0.90] uppercase tracking-tight text-[#F3F0EB]">
+            <h2 className="font-anton pointer-events-auto text-[clamp(3.2rem,8.4vw,7.6rem)] leading-[0.90] uppercase tracking-tight text-[#F3F0EB]">
               <span className="block mb-1 sm:mb-2">
                 <span className="s1-base inline-block mr-[0.24em]">Ideas</span>
                 <span className="s1-base inline-block">are</span>
@@ -353,7 +355,7 @@ export default function ImpactStorytelling() {
 
           {/* Chapter 02: But impact? That's rare. */}
           <div className="stage-layer-2 absolute inset-0 flex flex-col items-center justify-center text-center">
-            <h2 className="font-anton text-[clamp(3.2rem,8.4vw,7.6rem)] leading-[0.90] uppercase tracking-tight text-[#F3F0EB]">
+            <h2 className="font-anton pointer-events-auto text-[clamp(3.2rem,8.4vw,7.6rem)] leading-[0.90] uppercase tracking-tight text-[#F3F0EB]">
               <span className="block mb-1 sm:mb-2">
                 <span className="s2-base inline-block mr-[0.24em]">But</span>
                 <span className="s2-accent inline-block text-[#FF5A1F]">impact?</span>
@@ -367,7 +369,7 @@ export default function ImpactStorytelling() {
 
           {/* Chapter 03: We turn ideas into experiences. Experiences into growth. */}
           <div className="stage-layer-3 absolute inset-0 flex flex-col items-center justify-center text-center">
-            <h2 className="font-anton text-[clamp(2.5rem,6.0vw,5.6rem)] leading-[0.94] uppercase tracking-tight text-[#F3F0EB]">
+            <h2 className="font-anton pointer-events-auto text-[clamp(2.5rem,6.0vw,5.6rem)] leading-[0.94] uppercase tracking-tight text-[#F3F0EB]">
               <span className="block mb-2 sm:mb-3">
                 <span className="s3-base-1 inline-block mr-[0.22em]">We</span>
                 <span className="s3-base-1 inline-block mr-[0.22em]">turn</span>
@@ -385,7 +387,7 @@ export default function ImpactStorytelling() {
 
           {/* Chapter 04: And growth into something that lasts. (Climax) */}
           <div className="stage-layer-4 absolute inset-0 flex flex-col items-center justify-center text-center">
-            <h2 className="font-anton text-[clamp(3.5rem,9.0vw,8.4rem)] leading-[0.88] uppercase tracking-tight text-[#F3F0EB]">
+            <h2 className="font-anton pointer-events-auto text-[clamp(3.5rem,9.0vw,8.4rem)] leading-[0.88] uppercase tracking-tight text-[#F3F0EB]">
               <span className="block mb-1 sm:mb-2">
                 <span className="s4-base inline-block mr-[0.22em]">And</span>
                 <span className="s4-base inline-block mr-[0.22em]">growth</span>
