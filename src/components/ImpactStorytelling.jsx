@@ -307,22 +307,23 @@ export default function ImpactStorytelling() {
       {/* Pinned Stage Canvas: Full viewport height, pure negative space, zero chrome */}
       <div
         ref={pinRef}
-        className="relative w-full h-screen min-h-[100svh] flex items-center justify-center px-4 sm:px-8 lg:px-12 overflow-hidden bg-[#080808]"
+        className="relative w-full h-screen min-h-[100svh] flex items-center justify-center px-4 sm:px-8 lg:px-12 overflow-hidden bg-[#080808] [isolation:isolate]"
         style={{ backgroundColor: '#080808' }}
       >
-        {/* Layer 2: Animated Flux Lines background (Transparent Canvas) */}
+        {/* Layer 2: Animated Flux Lines background (Official React Bits component) */}
         <div
           className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden bg-transparent"
           style={{ backgroundColor: 'transparent' }}
           aria-hidden="true"
         >
           <FluxLines
-            transparent={true}
-            lightMode={false}
-            colors={['#FF5A1F', '#FF7A36', '#FFB07A']}
-            opacity={0.65}
-            mouseInteraction={true}
-            clickSwirl={false}
+            colors={['#ffffff', '#ffffff', '#ffffff']}
+            glow={2}
+            rimWidth={0.2}
+            lineWidth={1}
+            flowDirection="down"
+            mouseInteraction
+            clickSwirl
           />
         </div>
 
