@@ -299,10 +299,8 @@ export default function ImpactStorytelling() {
   }, [])
 
   return (
-    <section
-      id="manifesto"
+    <div
       ref={containerRef}
-      aria-label="Studio Manifesto"
       className="relative z-10 w-full select-none bg-[#080808] overflow-hidden"
       style={{ backgroundColor: '#080808' }}
     >
@@ -343,7 +341,7 @@ export default function ImpactStorytelling() {
           style={{ willChange: 'transform', backgroundColor: 'transparent' }}
         >
           {/* Chapter 01: Ideas are everywhere. */}
-          <div className="stage-layer-1 absolute inset-0 flex flex-col items-center justify-center text-center bg-transparent">
+          <div className="stage-layer-1 absolute inset-0 flex flex-col items-center justify-center text-center">
             <h2 className="font-anton pointer-events-auto text-[clamp(3.2rem,8.4vw,7.6rem)] leading-[0.90] uppercase tracking-tight text-[#F3F0EB]">
               <span className="block mb-1 sm:mb-2">
                 <span className="s1-base inline-block mr-[0.24em]">Ideas</span>
@@ -356,7 +354,7 @@ export default function ImpactStorytelling() {
           </div>
 
           {/* Chapter 02: But impact? That's rare. */}
-          <div className="stage-layer-2 absolute inset-0 flex flex-col items-center justify-center text-center bg-transparent">
+          <div className="stage-layer-2 absolute inset-0 flex flex-col items-center justify-center text-center">
             <h2 className="font-anton pointer-events-auto text-[clamp(3.2rem,8.4vw,7.6rem)] leading-[0.90] uppercase tracking-tight text-[#F3F0EB]">
               <span className="block mb-1 sm:mb-2">
                 <span className="s2-base inline-block mr-[0.24em]">But</span>
@@ -370,7 +368,7 @@ export default function ImpactStorytelling() {
           </div>
 
           {/* Chapter 03: We turn ideas into experiences. Experiences into growth. */}
-          <div className="stage-layer-3 absolute inset-0 flex flex-col items-center justify-center text-center bg-transparent">
+          <div className="stage-layer-3 absolute inset-0 flex flex-col items-center justify-center text-center">
             <h2 className="font-anton pointer-events-auto text-[clamp(2.5rem,6.0vw,5.6rem)] leading-[0.94] uppercase tracking-tight text-[#F3F0EB]">
               <span className="block mb-2 sm:mb-3">
                 <span className="s3-base-1 inline-block mr-[0.22em]">We</span>
@@ -388,7 +386,7 @@ export default function ImpactStorytelling() {
           </div>
 
           {/* Chapter 04: And growth into something that lasts. (Climax) */}
-          <div className="stage-layer-4 absolute inset-0 flex flex-col items-center justify-center text-center bg-transparent">
+          <div className="stage-layer-4 absolute inset-0 flex flex-col items-center justify-center text-center">
             <h2 className="font-anton pointer-events-auto text-[clamp(3.5rem,9.0vw,8.4rem)] leading-[0.88] uppercase tracking-tight text-[#F3F0EB]">
               <span className="block mb-1 sm:mb-2">
                 <span className="s4-base inline-block mr-[0.22em]">And</span>
@@ -406,6 +404,6 @@ export default function ImpactStorytelling() {
         </div>
 
       </div>
-    </section>
+    </div>
   )
 }
