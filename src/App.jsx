@@ -252,7 +252,7 @@ export default function App({ initialRoute = '' } = {}) {
     currentRoute.startsWith('/admin')
 
   return (
-    <div className="relative min-h-screen bg-[#080808] text-[#F5F1EB] selection:bg-[#FF4D0A] selection:text-white">
+    <div className="relative min-h-screen bg-white text-black selection:bg-[#FF4D0A] selection:text-white">
       {/* Desktop Custom Cursor */}
       <SEO route={currentRoute} />
       {!isAdminRoute && <CustomCursor />}

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import FluxLines from './FluxLines'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
@@ -83,25 +82,20 @@ export default function ImpactStorytelling() {
       })
 
       // =========================================================================
-      // Chapter 1 -> 2 Transition (0.15 -> 0.24)
-      // Strictly sequential: Chapter 1 fully disappears BEFORE Chapter 2 appears.
-      // Zero text overlap or layer bleeding at any scroll progress.
+      // Chapter 1 -> 2 Transition (0.20 -> 0.35)
       // =========================================================================
+      // Enable Chapter 2 Layer
+      tl.set(stage2Layer, { autoAlpha: 1, zIndex: 10 }, 0.20)
+
       // Chapter 1 Blur & Fade Out upward
       tl.to([s1Base, s1Accent], {
         opacity: 0,
         y: -26,
-        filter: 'blur(8px)',
-        stagger: 0.01,
-        duration: 0.07,
-        ease: 'power2.in',
-      }, 0.15)
-
-      // Fully hide Chapter 1 from render tree before Chapter 2 begins
-      tl.set(stage1Layer, { autoAlpha: 0, zIndex: 1 }, 0.22)
-
-      // Enable Chapter 2 Layer cleanly
-      tl.set(stage2Layer, { autoAlpha: 1, zIndex: 10 }, 0.24)
+        filter: 'blur(10px)',
+        stagger: 0.015,
+        duration: 0.11,
+        ease: 'power2.inOut',
+      }, 0.20)
 
       // Chapter 2 BlurText / SplitText Reveal:
       // 1. Lead word ("But") enters blur-to-sharp
@@ -109,48 +103,47 @@ export default function ImpactStorytelling() {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        duration: 0.08,
+        duration: 0.12,
         ease: 'power2.out',
-      }, 0.24)
+      }, 0.23)
 
       // 2. Orange accent ("impact?") reveals with purposeful delay
       tl.to(s2Accent, {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        duration: 0.09,
+        duration: 0.13,
         ease: 'power2.out',
-      }, 0.26)
+      }, 0.25)
 
       // 3. Trail words ("That's rare.") resolve smoothly
       tl.to(s2Trail, {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        stagger: 0.015,
-        duration: 0.08,
+        stagger: 0.02,
+        duration: 0.12,
         ease: 'power2.out',
-      }, 0.28)
+      }, 0.27)
+
+      // Fully hide Chapter 1 from render tree
+      tl.set(stage1Layer, { autoAlpha: 0, zIndex: 1 }, 0.35)
 
       // =========================================================================
-      // Chapter 2 -> 3 Transition (0.44 -> 0.52)
-      // Strictly sequential: Chapter 2 fully disappears BEFORE Chapter 3 appears.
+      // Chapter 2 -> 3 Transition (0.48 -> 0.63)
       // =========================================================================
+      // Enable Chapter 3 Layer
+      tl.set(stage3Layer, { autoAlpha: 1, zIndex: 10 }, 0.48)
+
       // Chapter 2 Blur & Fade Out upward
       tl.to([s2Base, s2Accent, s2Trail], {
         opacity: 0,
         y: -26,
-        filter: 'blur(8px)',
-        stagger: 0.01,
-        duration: 0.06,
-        ease: 'power2.in',
-      }, 0.44)
-
-      // Fully hide Chapter 2 from render tree before Chapter 3 begins
-      tl.set(stage2Layer, { autoAlpha: 0, zIndex: 1 }, 0.50)
-
-      // Enable Chapter 3 Layer cleanly
-      tl.set(stage3Layer, { autoAlpha: 1, zIndex: 10 }, 0.52)
+        filter: 'blur(10px)',
+        stagger: 0.015,
+        duration: 0.11,
+        ease: 'power2.inOut',
+      }, 0.48)
 
       // Chapter 3 BlurText Reveal:
       // Line 1: "We turn ideas into"
@@ -158,58 +151,57 @@ export default function ImpactStorytelling() {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        stagger: 0.015,
-        duration: 0.08,
+        stagger: 0.02,
+        duration: 0.12,
         ease: 'power2.out',
-      }, 0.52)
+      }, 0.51)
 
       // Line 1 Accent: "experiences." (delayed reveal)
       tl.to(s3Accent1, {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        duration: 0.09,
+        duration: 0.13,
         ease: 'power2.out',
-      }, 0.55)
+      }, 0.53)
 
       // Line 2: "Experiences into"
       tl.to(s3Base2, {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        stagger: 0.015,
-        duration: 0.08,
+        stagger: 0.02,
+        duration: 0.12,
         ease: 'power2.out',
-      }, 0.57)
+      }, 0.55)
 
       // Line 2 Accent: "growth." (delayed reveal)
       tl.to(s3Accent2, {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        duration: 0.09,
+        duration: 0.13,
         ease: 'power2.out',
-      }, 0.60)
+      }, 0.57)
+
+      // Fully hide Chapter 2 from render tree
+      tl.set(stage2Layer, { autoAlpha: 0, zIndex: 1 }, 0.63)
 
       // =========================================================================
-      // Chapter 3 -> 4 Transition (0.72 -> 0.80)
-      // Strictly sequential: Chapter 3 fully disappears BEFORE Chapter 4 appears.
+      // Chapter 3 -> 4 Transition (0.74 -> 0.89)
       // =========================================================================
+      // Enable Chapter 4 Layer
+      tl.set(stage4Layer, { autoAlpha: 1, zIndex: 10 }, 0.74)
+
       // Chapter 3 Blur & Fade Out upward
       tl.to([s3Base1, s3Accent1, s3Base2, s3Accent2], {
         opacity: 0,
         y: -26,
-        filter: 'blur(8px)',
-        stagger: 0.01,
-        duration: 0.06,
-        ease: 'power2.in',
-      }, 0.72)
-
-      // Fully hide Chapter 3 from render tree before Chapter 4 begins
-      tl.set(stage3Layer, { autoAlpha: 0, zIndex: 1 }, 0.78)
-
-      // Enable Chapter 4 Layer cleanly
-      tl.set(stage4Layer, { autoAlpha: 1, zIndex: 10 }, 0.80)
+        filter: 'blur(10px)',
+        stagger: 0.015,
+        duration: 0.11,
+        ease: 'power2.inOut',
+      }, 0.74)
 
       // Chapter 4 Climax BlurText Reveal:
       // "And growth into something"
@@ -217,22 +209,25 @@ export default function ImpactStorytelling() {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        stagger: 0.018,
-        duration: 0.09,
+        stagger: 0.025,
+        duration: 0.14,
         ease: 'power2.out',
-      }, 0.80)
+      }, 0.77)
 
       // Climax Orange Accent: "that lasts." (delayed reveal with visual punch)
       tl.to(s4Accent, {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        stagger: 0.02,
-        duration: 0.11,
+        stagger: 0.025,
+        duration: 0.16,
         ease: 'power2.out',
-      }, 0.83)
+      }, 0.80)
 
-      // Chapter 4 remains locked and visible with commanding presence through 1.00 until unpinning
+      // Fully hide Chapter 3 from render tree
+      tl.set(stage3Layer, { autoAlpha: 0, zIndex: 1 }, 0.89)
+
+      // Chapter 4 remains visible with commanding presence through 1.00 until unpinning
     }, container)
 
     // =========================================================================
@@ -301,64 +296,42 @@ export default function ImpactStorytelling() {
   return (
     <div
       ref={containerRef}
-      className="relative z-10 w-full select-none bg-[#080808] overflow-hidden"
-      style={{ backgroundColor: '#080808' }}
+      className="relative z-10 w-full select-none"
     >
       {/* Pinned Stage Canvas: Full viewport height, pure negative space, zero chrome */}
       <div
         ref={pinRef}
-        className="relative w-full h-screen min-h-[100svh] flex items-center justify-center px-4 sm:px-8 lg:px-12 overflow-hidden bg-[#080808] [isolation:isolate]"
-        style={{ backgroundColor: '#080808' }}
+        className="w-full h-screen min-h-[550px] max-h-[1080px] flex items-center justify-center px-4 sm:px-8 lg:px-12"
       >
-        {/* Layer 2: Animated Flux Lines background (Official React Bits component) */}
-        <div
-          className="absolute inset-0 w-full h-full z-0 overflow-hidden bg-transparent"
-          style={{ backgroundColor: 'transparent' }}
-          aria-hidden="true"
-        >
-          <FluxLines
-            colors={['#ffffff', '#ffffff', '#ffffff']}
-            glow={2}
-            rimWidth={0.2}
-            lineWidth={1}
-            flowDirection="down"
-            mouseInteraction
-            clickSwirl
-            transparent
-            backgroundColor="#080808"
-          />
-        </div>
-
         {/*
-          Layer 3: Main manifesto headline
           TextPressure Interactive Transform Wrapper (Desktop only)
           GSAP transforms this parent element for cursor proximity response
           while the word spans inside are scrubbed by ScrollTrigger
         */}
         <div
           ref={pressureRef}
-          className="relative z-[2] w-full max-w-[1240px] flex items-center justify-center text-center overflow-hidden min-h-[260px] sm:min-h-[360px] lg:min-h-[420px] bg-transparent pointer-events-none"
-          style={{ willChange: 'transform', backgroundColor: 'transparent' }}
+          className="relative w-full max-w-[1240px] flex items-center justify-center text-center overflow-hidden min-h-[260px] sm:min-h-[360px] lg:min-h-[420px]"
+          style={{ willChange: 'transform' }}
         >
           {/* Chapter 01: Ideas are everywhere. */}
           <div className="stage-layer-1 absolute inset-0 flex flex-col items-center justify-center text-center">
-            <h2 className="font-anton pointer-events-auto text-[clamp(3.2rem,8.4vw,7.6rem)] leading-[0.90] uppercase tracking-tight text-[#F3F0EB]">
+            <h2 className="font-anton text-[clamp(3.2rem,8.4vw,7.6rem)] leading-[0.90] uppercase tracking-tight text-[#F3F0EB]">
               <span className="block mb-1 sm:mb-2">
                 <span className="s1-base inline-block mr-[0.24em]">Ideas</span>
                 <span className="s1-base inline-block">are</span>
               </span>
               <span className="block">
-                <span className="s1-accent inline-block text-[#FF5A1F]">everywhere.</span>
+                <span className="s1-accent inline-block text-[#FF641A]">everywhere.</span>
               </span>
             </h2>
           </div>
 
           {/* Chapter 02: But impact? That's rare. */}
           <div className="stage-layer-2 absolute inset-0 flex flex-col items-center justify-center text-center">
-            <h2 className="font-anton pointer-events-auto text-[clamp(3.2rem,8.4vw,7.6rem)] leading-[0.90] uppercase tracking-tight text-[#F3F0EB]">
+            <h2 className="font-anton text-[clamp(3.2rem,8.4vw,7.6rem)] leading-[0.90] uppercase tracking-tight text-[#F3F0EB]">
               <span className="block mb-1 sm:mb-2">
                 <span className="s2-base inline-block mr-[0.24em]">But</span>
-                <span className="s2-accent inline-block text-[#FF5A1F]">impact?</span>
+                <span className="s2-accent inline-block text-[#FF641A]">impact?</span>
               </span>
               <span className="block">
                 <span className="s2-trail inline-block mr-[0.24em]">That's</span>
@@ -369,25 +342,25 @@ export default function ImpactStorytelling() {
 
           {/* Chapter 03: We turn ideas into experiences. Experiences into growth. */}
           <div className="stage-layer-3 absolute inset-0 flex flex-col items-center justify-center text-center">
-            <h2 className="font-anton pointer-events-auto text-[clamp(2.5rem,6.0vw,5.6rem)] leading-[0.94] uppercase tracking-tight text-[#F3F0EB]">
+            <h2 className="font-anton text-[clamp(2.5rem,6.0vw,5.6rem)] leading-[0.94] uppercase tracking-tight text-[#F3F0EB]">
               <span className="block mb-2 sm:mb-3">
                 <span className="s3-base-1 inline-block mr-[0.22em]">We</span>
                 <span className="s3-base-1 inline-block mr-[0.22em]">turn</span>
                 <span className="s3-base-1 inline-block mr-[0.22em]">ideas</span>
                 <span className="s3-base-1 inline-block mr-[0.22em]">into</span>
-                <span className="s3-accent-1 inline-block text-[#FF5A1F]">experiences.</span>
+                <span className="s3-accent-1 inline-block text-[#FF641A]">experiences.</span>
               </span>
               <span className="block">
                 <span className="s3-base-2 inline-block mr-[0.22em]">Experiences</span>
                 <span className="s3-base-2 inline-block mr-[0.22em]">into</span>
-                <span className="s3-accent-2 inline-block text-[#FF5A1F]">growth.</span>
+                <span className="s3-accent-2 inline-block text-[#FF641A]">growth.</span>
               </span>
             </h2>
           </div>
 
           {/* Chapter 04: And growth into something that lasts. (Climax) */}
           <div className="stage-layer-4 absolute inset-0 flex flex-col items-center justify-center text-center">
-            <h2 className="font-anton pointer-events-auto text-[clamp(3.5rem,9.0vw,8.4rem)] leading-[0.88] uppercase tracking-tight text-[#F3F0EB]">
+            <h2 className="font-anton text-[clamp(3.5rem,9.0vw,8.4rem)] leading-[0.88] uppercase tracking-tight text-[#F3F0EB]">
               <span className="block mb-1 sm:mb-2">
                 <span className="s4-base inline-block mr-[0.22em]">And</span>
                 <span className="s4-base inline-block mr-[0.22em]">growth</span>
@@ -395,8 +368,8 @@ export default function ImpactStorytelling() {
                 <span className="s4-base inline-block mr-[0.22em]">something</span>
               </span>
               <span className="block">
-                <span className="s4-accent inline-block mr-[0.22em] text-[#FF5A1F]">that</span>
-                <span className="s4-accent inline-block text-[#FF5A1F]">lasts.</span>
+                <span className="s4-accent inline-block mr-[0.22em] text-[#FF641A]">that</span>
+                <span className="s4-accent inline-block text-[#FF641A]">lasts.</span>
               </span>
             </h2>
           </div>
