@@ -1,111 +1,203 @@
-import React, { useRef } from 'react'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import React, { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger)
+}
 
 export default function BrandPromise() {
   const containerRef = useRef(null)
-  const isInView = useInView(containerRef, { once: true, margin: '-100px' })
-  const shouldReduceMotion = useReducedMotion()
+  const cardRef = useRef(null)
+  const badgeRef = useRef(null)
+  const line1Ref = useRef(null)
+  const line2Ref = useRef(null)
+  const line3BaseRef = useRef(null)
+  const line3AccentRef = useRef(null)
+  const dividerRef = useRef(null)
+  const metaRef = useRef(null)
 
-  // Refined cubic-bezier easing for smooth editorial reveal
-  const easeCurve = [0.16, 1, 0.3, 1]
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+
+    const card = cardRef.current
+    if (!card) return
+
+    const isMobile = window.innerWidth < 640
+
+    const ctx = gsap.context(() => {
+      // Cinematic scroll-driven sequence without pinning (prevents blank space / layout shifts)
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: card,
+          start: isMobile ? 'top 85%' : 'top 80%',
+          end: isMobile ? 'bottom 70%' : 'bottom 45%',
+          scrub: isMobile ? 0.4 : 0.8,
+          invalidateOnRefresh: true,
+        }
+      })
+
+      // 1. Studio Promise Eyebrow marker reveal
+      tl.fromTo(badgeRef.current,
+        { y: 14, opacity: 0.5 },
+        { y: 0, opacity: 1, duration: 0.25, ease: 'power2.out' },
+        0
+      )
+
+      // 2. Line 1: "CLEAR THINKING." upward reveal
+      tl.fromTo(line1Ref.current,
+        { yPercent: 65, opacity: 0.5 },
+        { yPercent: 0, opacity: 1, duration: 0.4, ease: 'power3.out' },
+        0.05
+      )
+
+      // 3. Line 2: "CONSIDERED DESIGN." upward reveal
+      tl.fromTo(line2Ref.current,
+        { yPercent: 65, opacity: 0.45 },
+        { yPercent: 0, opacity: 1, duration: 0.4, ease: 'power3.out' },
+        0.2
+      )
+
+      // 4. Line 3 Base: "BUILT TO WORK"
+      tl.fromTo(line3BaseRef.current,
+        { yPercent: 65, opacity: 0.5 },
+        { yPercent: 0, opacity: 1, duration: 0.4, ease: 'power3.out' },
+        0.35
+      )
+
+      // 5. Line 3 Accent: "LONG AFTER LAUNCH." (slight stagger + horizontal depth glide)
+      tl.fromTo(line3AccentRef.current,
+        { yPercent: 75, x: -14, opacity: 0.4, scale: 0.98 },
+        { yPercent: 0, x: 0, opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' },
+        0.42
+      )
+
+      // 6. Fine editorial divider line draws itself into view
+      tl.fromTo(dividerRef.current,
+        { scaleX: 0, opacity: 0 },
+        { scaleX: 1, opacity: 1, duration: 0.4, ease: 'power2.inOut' },
+        0.48
+      )
+
+      // 7. Metadata labels slide into crisp focus
+      tl.fromTo(metaRef.current,
+        { y: 14, opacity: 0.4 },
+        { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' },
+        0.55
+      )
+
+    }, card)
+
+    return () => ctx.revert()
+  }, [])
 
   return (
     <section 
       id="promise" 
       ref={containerRef}
-      className="relative z-10 py-24 sm:py-36 lg:py-44 px-4 sm:px-6 lg:px-10 max-w-[1400px] mx-auto select-none overflow-hidden"
+      className="relative z-10 py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-10 max-w-[1400px] mx-auto select-none"
       aria-label="Northup Studio Brand Promise"
     >
-      {/* Background subtle warm radial depth strictly centered */}
+      {/* 
+        Warm White Luxury Editorial Canvas Card 
+        Brings all manifesto elements into a unified, tactile monograph sheet.
+        Eliminates empty gaps while providing deep contrast against deep charcoal typography.
+      */}
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-radial from-[#FF5500]/[0.07] via-transparent to-transparent blur-[110px] pointer-events-none"
-        aria-hidden="true" 
-      />
+        ref={cardRef}
+        className="relative rounded-[24px] sm:rounded-[36px] overflow-hidden bg-gradient-to-b from-[#FAF8F5] via-[#F8F5F0] to-[#F5F1EB] border border-[#E7E2D8] shadow-[0_24px_70px_rgba(0,0,0,0.45)] px-5 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 text-[#0F0E0C] text-center flex flex-col items-center"
+      >
+        {/* Subtle architectural coordinates in corners for editorial studio monograph aesthetic */}
+        <div 
+          className="absolute top-4 sm:top-5 left-5 sm:left-6 font-mono text-[9px] sm:text-[10px] text-[#8C827A] uppercase tracking-widest hidden sm:block select-none" 
+          aria-hidden="true"
+        >
+          [ PHILOSOPHY &times; 360&deg; N ]
+        </div>
+        <div 
+          className="absolute top-4 sm:top-5 right-5 sm:right-6 font-mono text-[9px] sm:text-[10px] text-[#8C827A] uppercase tracking-widest hidden sm:block select-none" 
+          aria-hidden="true"
+        >
+          [ 2026 REF. 01 ]
+        </div>
 
-      <div className="relative z-10 max-w-[1240px] mx-auto text-center flex flex-col items-center">
-        
-        {/* Subtle Signature Marker */}
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: easeCurve }}
-          className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] mb-8 sm:mb-12 font-mono text-[10px] sm:text-[11px] text-[#FF8738] uppercase tracking-[0.22em]"
+        {/* Studio Promise Eyebrow Marker */}
+        <div
+          ref={badgeRef}
+          className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/[0.04] border border-black/[0.09] mb-5 sm:mb-7 font-mono text-[10px] sm:text-[11px] font-semibold text-[#1F1D1A] uppercase tracking-[0.22em]"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#FF5500] animate-pulse" />
           <span>STUDIO PROMISE</span>
-        </motion.div>
+        </div>
 
         {/* 
-          Main Statement Revealed in 3 Staggered Phrases:
-          1. Clear thinking.
-          2. Considered design.
-          3. Built to work long after launch.
+          Main Statement Revealed in 3 Controlled Editorial Lines:
+          1. Clear thinking. (Primary Deep Charcoal)
+          2. Considered design. (Warm Dark Grey Secondary)
+          3. Built to work long after launch. (Deep Charcoal + Northup Orange Highlight)
         */}
-        <div className="space-y-2 sm:space-y-4 max-w-[1100px]">
+        <div className="space-y-1 sm:space-y-2 max-w-[1100px] w-full">
           
-          {/* Phrase 1: Clear thinking. */}
+          {/* Line 1: Clear thinking. */}
           <div className="overflow-hidden">
-            <motion.div
-              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 45 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.75, delay: 0.1, ease: easeCurve }}
-              className="font-hammer text-[clamp(2.5rem,6.8vw,6.4rem)] leading-[0.94] tracking-tight uppercase text-[#F5F1ED]"
+            <div
+              ref={line1Ref}
+              className="font-hammer text-[clamp(2.4rem,6.6vw,6.2rem)] leading-[0.92] tracking-tight uppercase text-[#0F0E0C]"
             >
               Clear thinking.
-            </motion.div>
+            </div>
           </div>
 
-          {/* Phrase 2: Considered design. */}
+          {/* Line 2: Considered design. */}
           <div className="overflow-hidden">
-            <motion.div
-              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 45 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.75, delay: 0.28, ease: easeCurve }}
-              className="font-hammer text-[clamp(2.5rem,6.8vw,6.4rem)] leading-[0.94] tracking-tight uppercase text-[#BDB4AE]"
+            <div
+              ref={line2Ref}
+              className="font-hammer text-[clamp(2.4rem,6.6vw,6.2rem)] leading-[0.92] tracking-tight uppercase text-[#544E48]"
             >
               Considered design.
-            </motion.div>
+            </div>
           </div>
 
-          {/* Phrase 3: Built to work long after launch. */}
-          <div className="overflow-hidden pt-1">
-            <motion.div
-              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 45 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.85, delay: 0.46, ease: easeCurve }}
-              className="font-hammer text-[clamp(2.5rem,6.8vw,6.4rem)] leading-[0.94] tracking-tight uppercase text-[#F5F1ED]"
+          {/* Line 3: Built to work long after launch. */}
+          <div className="overflow-hidden pt-0.5">
+            <div
+              className="font-hammer text-[clamp(2.4rem,6.6vw,6.2rem)] leading-[0.92] tracking-tight uppercase text-[#0F0E0C]"
             >
-              <span>Built to work </span>
-              <span className="text-[#FF5500] drop-shadow-[0_0_24px_rgba(255,85,0,0.35)]">
+              <span ref={line3BaseRef} className="inline-block">
+                Built to work{' '}
+              </span>
+              <span 
+                ref={line3AccentRef}
+                className="inline-block text-[#FF5500] drop-shadow-[0_2px_14px_rgba(255,85,0,0.25)]"
+              >
                 long after launch.
               </span>
-            </motion.div>
+            </div>
           </div>
 
         </div>
 
-        {/* Elegant Centered Line Animation */}
-        <motion.div
-          initial={shouldReduceMotion ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
-          animate={isInView ? { scaleX: 1, opacity: 1 } : {}}
-          transition={{ duration: 1.0, delay: 0.65, ease: easeCurve }}
-          className="w-full max-w-[360px] sm:max-w-[480px] h-px bg-gradient-to-r from-transparent via-[#FF5500]/50 to-transparent my-8 sm:my-12 origin-center"
+        {/* Fine Architectural Divider Line */}
+        <div
+          ref={dividerRef}
+          className="w-full max-w-[340px] sm:max-w-[480px] h-[1.5px] bg-gradient-to-r from-transparent via-[#FF5500]/70 to-transparent my-6 sm:my-8 origin-center"
           aria-hidden="true"
         />
 
-        {/* Supporting Signature Details */}
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.7, delay: 0.8, ease: easeCurve }}
-          className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 font-mono text-[11px] sm:text-[12px] text-white/45 tracking-widest uppercase"
+        {/* Supporting Metadata with High-Contrast Muted Charcoal */}
+        <div
+          ref={metaRef}
+          className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 font-mono text-[11px] sm:text-[12px] font-semibold text-[#5C554E] tracking-[0.2em] uppercase"
         >
           <span>ENGINEERED FOR RESILIENCE</span>
-          <span className="hidden sm:inline text-white/20">&middot;</span>
-          <span className="text-[#FF8738]/80">ZERO CODE OBSOLESCENCE</span>
-          <span className="hidden sm:inline text-white/20">&middot;</span>
+          <span className="hidden sm:inline text-black/25">&middot;</span>
+          <span className="text-[#D84500]">ZERO CODE OBSOLESCENCE</span>
+          <span className="hidden sm:inline text-black/25">&middot;</span>
           <span>PUNE &times; WORLDWIDE</span>
-        </motion.div>
+        </div>
 
       </div>
     </section>
