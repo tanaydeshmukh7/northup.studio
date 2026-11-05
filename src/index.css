@@ -9,13 +9,13 @@
   
   html {
     scroll-behavior: smooth;
-    background-color: #FFFFFF;
-    color: #000000;
+    background-color: #080808;
+    color: #F5F1EB;
   }
 
   body {
-    background-color: #FFFFFF;
-    color: #000000;
+    background-color: #080808;
+    color: #F5F1EB;
     font-family: 'IBM Plex Mono', monospace;
     overflow-x: hidden;
   }

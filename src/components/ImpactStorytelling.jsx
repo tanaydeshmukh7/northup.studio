@@ -324,6 +324,8 @@ export default function ImpactStorytelling() {
             flowDirection="down"
             mouseInteraction
             clickSwirl
+            transparent
+            backgroundColor="#080808"
           />
         </div>
 
@@ -335,7 +337,7 @@ export default function ImpactStorytelling() {
         */}
         <div
           ref={pressureRef}
-          className="relative z-[1] w-full max-w-[1240px] flex items-center justify-center text-center overflow-hidden min-h-[260px] sm:min-h-[360px] lg:min-h-[420px] bg-transparent"
+          className="relative z-[2] w-full max-w-[1240px] flex items-center justify-center text-center overflow-hidden min-h-[260px] sm:min-h-[360px] lg:min-h-[420px] bg-transparent"
           style={{ willChange: 'transform', backgroundColor: 'transparent' }}
         >
           {/* Chapter 01: Ideas are everywhere. */}
