@@ -44,3 +44,5 @@ verify_*.cjs
 !public/*.png
 !public/**/*.png
 
+
+.vercel
