@@ -5,43 +5,63 @@ import { Plus, ArrowUpRight } from 'lucide-react'
 const faqItems = [
   {
     num: "01.",
-    question: "How long does a typical project take?",
-    answer: "Every project has a different scope. A typical website or brand project may take around 4–8 weeks, depending on complexity, deliverables and feedback cycles. We establish a realistic timeline before work begins."
+    question: "Who owns the website, source code and brand assets after delivery?",
+    answer: "Once the project is fully paid for, ownership of the agreed custom deliverables transfers to the client. We provide the source code, design files and relevant assets as outlined in the project agreement. Third-party tools, fonts and licensed assets remain subject to their respective licences."
   },
   {
     num: "02.",
-    question: "Do you provide ongoing support after launch?",
-    answer: "Yes, ongoing support and maintenance can be discussed depending on the project. This may include updates, technical assistance, performance improvements and continued development."
+    question: "How does your pricing and payment structure work?",
+    answer: "Every project is scoped individually. We typically work with an upfront deposit to begin, milestone-based payments during development and a final payment before handover. The complete payment schedule is agreed upon before work starts."
   },
   {
     num: "03.",
-    question: "Who owns the final website and design files?",
-    answer: "Ownership and handoff terms are agreed upon before the project begins. Once the agreed payments and deliverables are complete, we provide the agreed project files, assets and access. Third-party licences and tools remain subject to their respective terms."
+    question: "How long does a typical project take?",
+    answer: "Most website and brand identity projects take around 4–8 weeks, depending on scope, complexity, feedback and content availability. We establish a project timeline before starting."
   },
   {
     num: "04.",
-    question: "Can you redesign or improve my existing website?",
-    answer: "Absolutely. We can evaluate your existing website, identify opportunities for improvement and recommend a redesign, performance upgrade or technical enhancement based on your goals."
+    question: "How many revisions are included?",
+    answer: "Each project includes agreed revision rounds at key design and development stages. Additional revisions or changes outside the approved scope can be quoted separately."
   },
   {
     num: "05.",
-    question: "Do you work with startups and early-stage businesses?",
-    answer: "Yes. We work with businesses at different stages. The project scope and approach are tailored to your requirements, priorities and available budget."
+    question: "Will I be able to update and manage my website myself?",
+    answer: "Yes. Where applicable, we can integrate a CMS or provide an appropriate admin interface so your team can manage content, images and other supported website information without editing code."
   },
   {
     num: "06.",
-    question: "What happens after I submit an enquiry?",
-    answer: "We review your enquiry, understand your requirements and get in touch to discuss the next steps. If the project is a good fit, we can define the scope, timeline and proposal."
+    question: "Who handles domain, hosting and ongoing maintenance?",
+    answer: "We can help configure your domain, hosting and deployment. After launch, maintenance can be handled by your team or through a separate ongoing support arrangement with Northup Studio."
   },
   {
     num: "07.",
-    question: "Can you handle both brand identity and web development?",
-    answer: "Yes. Many of our projects combine brand strategy, visual identity design and custom web engineering. This ensures a cohesive brand presence from concept through to code."
+    question: "What happens if I need changes after the website goes live?",
+    answer: "We offer post-launch support for agreed fixes and can discuss additional improvements, new features and ongoing development through a separate scope or maintenance plan."
   },
   {
     num: "08.",
-    question: "Where are you located and how do you work with remote clients?",
-    answer: "We are an independent creative-tech studio based in Pune, India, collaborating with ambitious tech and consumer studios worldwide. All communication happens asynchronously and through structured remote reviews."
+    question: "Will my website be optimised for SEO, speed and mobile devices?",
+    answer: "Yes. Our development process considers responsive layouts, technical SEO foundations, performance optimisation and accessibility. Search rankings and business results depend on several factors beyond website development, so we don't promise guaranteed rankings."
+  },
+  {
+    num: "09.",
+    question: "Can you work with my existing brand, website or business systems?",
+    answer: "Absolutely. We can work with existing brand assets, websites, APIs and business tools. We'll first review your current setup and recommend whether to improve, integrate or rebuild specific parts."
+  },
+  {
+    num: "10.",
+    question: "What happens if the project scope changes after we begin?",
+    answer: "We'll review the requested changes, explain their impact on cost and timeline, and get your approval before proceeding. No unexpected scope changes should be treated as automatically included."
+  },
+  {
+    num: "11.",
+    question: "Do you sign contracts or project agreements?",
+    answer: "Yes. We define project scope, deliverables, timelines, payment milestones, revision terms and ownership arrangements in writing before work begins."
+  },
+  {
+    num: "12.",
+    question: "Do you provide support after project handover?",
+    answer: "Yes. We provide a structured handover with the agreed files, access credentials and relevant documentation. Ongoing support and maintenance can be arranged separately."
   }
 ]
 
@@ -72,7 +92,7 @@ export default function FAQSection({ onOpenContact }) {
           className="absolute top-4 sm:top-5 right-5 sm:right-6 font-mono text-[9px] sm:text-[10px] text-[#8C827A] uppercase tracking-widest hidden sm:block select-none" 
           aria-hidden="true"
         >
-          [ 08 DIRECT QUESTIONS ]
+          [ 12 DIRECT QUESTIONS ]
         </div>
 
         {/* Section Header */}

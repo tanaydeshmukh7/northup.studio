@@ -140,12 +140,12 @@ try {
   // Verify all 8 Accordion Items exist
   const accordionButtons = page.locator('#faq button[aria-expanded]')
   const buttonCount = await accordionButtons.count()
-  assert(buttonCount === 8, `FAQ accordion contains all 8 items (found ${buttonCount})`)
+  assert(buttonCount === 12, `FAQ accordion contains all 12 items (found ${buttonCount})`)
 
   // Test expanding item 0 (Question 1: "How long does a typical project take?")
   const firstButton = accordionButtons.nth(0)
   const firstQuestionText = await firstButton.innerText()
-  assert(firstQuestionText.includes('How long does a typical project take?'), `Item 0 matches Question 1: "${firstQuestionText.replace(/\n/g, ' ')}"`)
+  assert(firstQuestionText.includes('Who owns the website, source code and brand assets after delivery?'), `Item 0 matches Question 1: "${firstQuestionText.replace(/\n/g, ' ')}"`)
   
   // Initially item 0 is expanded by default (openIndex === 0)
   let isExpanded = await firstButton.getAttribute('aria-expanded')
@@ -160,7 +160,7 @@ try {
   assert(isSecondExpanded === 'true', 'Item 1 expanded on click')
   
   // Verify answer text in item 1 is visible
-  const answer2 = page.locator('text=Yes, ongoing support and maintenance can be discussed')
+  const answer2 = page.locator('text=Every project is scoped individually')
   assert(await answer2.isVisible(), 'Item 1 answer content is visible and rendered verbatim')
 
   // Capture Desktop FAQ Screenshot
