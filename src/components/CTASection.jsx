@@ -9,7 +9,13 @@ export default function CTASection({ onOpenContact }) {
       {/* Background warm subtle ambient radial light */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-radial from-[#FF4D0A]/10 via-transparent to-transparent blur-[90px] pointer-events-none" />
 
-      <div className="relative z-10 max-w-[1000px] mx-auto flex flex-col items-center">
+      <motion.div 
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 max-w-[1000px] mx-auto flex flex-col items-center"
+      >
         
         {/* Label: {WE ARE SERIOUS} */}
         <div className="font-mono text-[14px] sm:text-[16px] lg:text-[18px] text-black/80 font-bold tracking-widest uppercase mb-3 flex items-center gap-2">
@@ -34,7 +40,7 @@ export default function CTASection({ onOpenContact }) {
           <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform duration-200" />
         </motion.button>
 
-      </div>
+      </motion.div>
     </section>
   )
 }

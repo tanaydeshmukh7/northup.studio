@@ -58,51 +58,64 @@ export default function FAQSection({ onOpenContact }) {
   return (
     <section 
       id="faq" 
-      className="relative z-10 py-24 sm:py-32 lg:py-40 px-4 sm:px-6 lg:px-10 max-w-[1400px] mx-auto scroll-mt-24"
+      className="relative z-10 py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-10 max-w-[1400px] mx-auto select-none scroll-mt-24"
       aria-labelledby="faq-heading"
     >
-      {/* Background subtle radial warm ambient glow */}
-      <div 
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-gradient-radial from-[#FF5500]/[0.05] via-transparent to-transparent blur-[120px] pointer-events-none"
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 max-w-[1140px] mx-auto">
+      {/* 
+        Warm White Architectural Canvas Card
+        Seamlessly connects with Studio Promise above and provides razor-sharp contrast
+        for deep charcoal typography, eliminating washed-out headings or abrupt dark blocks.
+      */}
+      <div className="relative rounded-[24px] sm:rounded-[36px] overflow-hidden bg-gradient-to-b from-[#FAF8F5] via-[#F8F5F0] to-[#F5F1EB] border border-[#E7E2D8] shadow-[0_24px_70px_rgba(0,0,0,0.45)] px-5 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 text-[#0F0E0C]">
         
+        {/* Subtle architectural coordinates in corners */}
+        <div 
+          className="absolute top-4 sm:top-5 left-5 sm:left-6 font-mono text-[9px] sm:text-[10px] text-[#8C827A] uppercase tracking-widest hidden sm:block select-none" 
+          aria-hidden="true"
+        >
+          [ COMMON QUESTIONS &times; Q&amp;A ]
+        </div>
+        <div 
+          className="absolute top-4 sm:top-5 right-5 sm:right-6 font-mono text-[9px] sm:text-[10px] text-[#8C827A] uppercase tracking-widest hidden sm:block select-none" 
+          aria-hidden="true"
+        >
+          [ 08 DIRECT QUESTIONS ]
+        </div>
+
         {/* Section Header */}
         <motion.div 
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.65, ease: easeCurve }}
-          className="mb-14 sm:mb-20"
+          className="mb-8 sm:mb-12"
         >
           {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] mb-5 font-mono text-[10px] sm:text-[11px] text-[#FF8738] uppercase tracking-[0.22em]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF5500]" />
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/[0.04] border border-black/[0.09] mb-4 sm:mb-5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#1F1D1A] uppercase tracking-[0.22em]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF5500] animate-pulse" />
             <span>COMMON QUESTIONS</span>
           </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8">
             <h2 
               id="faq-heading"
-              className="font-hammer text-[clamp(2.1rem,4.5vw,3.8rem)] leading-[1.04] tracking-tight uppercase text-[#F5F1ED] max-w-[760px]"
+              className="font-hammer text-[clamp(2.1rem,4.5vw,3.8rem)] leading-[1.04] tracking-tight uppercase text-[#0F0E0C] max-w-[760px]"
             >
               Before we build <br className="hidden sm:inline" />
-              <span className="text-[#BDB4AE]">something together.</span>
+              <span className="text-[#FF5500]">something together.</span>
             </h2>
 
-            <p className="font-mono text-[13px] sm:text-[14px] text-white/55 max-w-[380px] leading-relaxed">
+            <p className="font-mono text-[13px] sm:text-[14px] text-[#544E48] max-w-[380px] leading-relaxed font-normal">
               A few things worth knowing before we get started.
             </p>
           </div>
         </motion.div>
 
-        {/* Editorial Accordion Stack */}
+        {/* Integrated Editorial Accordion Stack */}
         <div 
           role="region" 
           aria-label="Frequently Asked Questions" 
-          className="space-y-3 sm:space-y-4"
+          className="space-y-3 sm:space-y-3.5"
         >
           {faqItems.map((item, index) => {
             const isOpen = openIndex === index
@@ -110,18 +123,18 @@ export default function FAQSection({ onOpenContact }) {
             return (
               <motion.div
                 key={item.num}
-                initial={shouldReduceMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 35, scale: 0.99 }}
+                initial={shouldReduceMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 25, scale: 0.99 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ 
-                  duration: 0.7, 
-                  delay: shouldReduceMotion ? 0 : Math.min(index * 0.06, 0.45), 
+                  duration: 0.6, 
+                  delay: shouldReduceMotion ? 0 : Math.min(index * 0.05, 0.4), 
                   ease: easeCurve 
                 }}
                 className={`group relative rounded-2xl sm:rounded-3xl border transition-all duration-300 overflow-hidden ${
                   isOpen 
-                    ? 'bg-[#141210] border-[#FF5500]/40 shadow-[0_12px_40px_rgba(0,0,0,0.7)]' 
-                    : 'bg-[#0E0D0C]/80 border-white/[0.07] hover:border-white/18 hover:bg-[#121110]'
+                    ? 'bg-white border-[#FF5500]/50 shadow-[0_12px_36px_rgba(0,0,0,0.08)]' 
+                    : 'bg-[#FBF9F6] border-[#E5DFD7] hover:border-[#FF5500]/40 hover:bg-white shadow-[0_4px_16px_rgba(0,0,0,0.03)]'
                 }`}
               >
                 {/* Active side indicator accent line */}
@@ -138,13 +151,13 @@ export default function FAQSection({ onOpenContact }) {
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${index}`}
                   onClick={() => toggleItem(index)}
-                  className="w-full text-left p-5 sm:p-7 md:p-8 flex items-start sm:items-center justify-between gap-4 sm:gap-8 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#FF5500] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0908]"
+                  className="w-full text-left p-5 sm:p-7 md:p-8 flex items-start sm:items-center justify-between gap-4 sm:gap-8 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#FF5500] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5]"
                 >
                   {/* Left: Number & Question */}
                   <div className="flex items-start sm:items-center gap-4 sm:gap-6 flex-1 min-w-0">
                     <span 
                       className={`font-mono text-[12px] sm:text-[14px] font-bold tracking-wider pt-0.5 sm:pt-0 transition-colors duration-200 shrink-0 ${
-                        isOpen ? 'text-[#FF5500]' : 'text-white/35 group-hover:text-white/60'
+                        isOpen ? 'text-[#FF5500]' : 'text-[#8C827A] group-hover:text-[#FF5500]'
                       }`}
                     >
                       {item.num}
@@ -152,7 +165,7 @@ export default function FAQSection({ onOpenContact }) {
 
                     <h3 
                       className={`font-hammer text-[18px] sm:text-[22px] md:text-[25px] leading-snug tracking-normal transition-colors duration-200 ${
-                        isOpen ? 'text-[#F5F1ED]' : 'text-white/85 group-hover:text-white'
+                        isOpen ? 'text-[#0F0E0C]' : 'text-[#1F1D1A] group-hover:text-[#0F0E0C]'
                       }`}
                     >
                       {item.question}
@@ -163,8 +176,8 @@ export default function FAQSection({ onOpenContact }) {
                   <div 
                     className={`shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center transition-all duration-300 ${
                       isOpen 
-                        ? 'bg-[#FF5500] border-[#FF5500] text-white rotate-45 shadow-[0_0_18px_rgba(255,85,0,0.5)]' 
-                        : 'bg-white/[0.03] border-white/10 text-white/60 group-hover:border-white/25 group-hover:text-white rotate-0'
+                        ? 'bg-[#FF5500] border-[#FF5500] text-white rotate-45 shadow-[0_0_16px_rgba(255,85,0,0.35)]' 
+                        : 'bg-black/[0.04] border-black/10 text-[#0F0E0C] group-hover:border-[#FF5500]/40 group-hover:text-[#FF5500] rotate-0'
                     }`}
                     aria-hidden="true"
                   >
@@ -185,9 +198,9 @@ export default function FAQSection({ onOpenContact }) {
                       transition={{ duration: 0.38, ease: easeCurve }}
                       className="overflow-hidden"
                     >
-                      <div className="px-5 sm:px-7 md:px-8 pb-6 sm:pb-8 pt-1 sm:pt-2 border-t border-white/[0.05] mt-1">
+                      <div className="px-5 sm:px-7 md:px-8 pb-6 sm:pb-8 pt-1 sm:pt-2 border-t border-black/[0.06] mt-1">
                         <div className="sm:pl-10 lg:pl-12 max-w-[880px]">
-                          <p className="font-mono text-[13px] sm:text-[14.5px] text-white/75 leading-relaxed font-normal">
+                          <p className="font-mono text-[13px] sm:text-[14.5px] text-[#443F3A] leading-relaxed font-normal">
                             {item.answer}
                           </p>
                         </div>
@@ -200,19 +213,19 @@ export default function FAQSection({ onOpenContact }) {
           })}
         </div>
 
-        {/* Footer Prompt */}
+        {/* Footer Prompt Card */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2, ease: easeCurve }}
-          className="mt-12 sm:mt-16 p-6 sm:p-8 rounded-2xl bg-[#0E0D0C] border border-white/[0.07] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6"
+          className="mt-8 sm:mt-12 p-6 sm:p-8 rounded-2xl bg-[#FBF9F6] border border-[#E5DFD7] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6"
         >
           <div>
-            <h4 className="font-hammer text-[18px] sm:text-[20px] text-[#F5F1ED] tracking-wide mb-1">
+            <h4 className="font-hammer text-[18px] sm:text-[20px] text-[#0F0E0C] tracking-wide mb-1">
               Have a question that isn't answered here?
             </h4>
-            <p className="font-mono text-[12px] sm:text-[13px] text-white/50">
+            <p className="font-mono text-[12px] sm:text-[13px] text-[#544E48]">
               Share your project goals or specific requirements with our team directly.
             </p>
           </div>
@@ -220,7 +233,7 @@ export default function FAQSection({ onOpenContact }) {
           <button
             type="button"
             onClick={() => onOpenContact && onOpenContact('General Inquiry / Question')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF5500] hover:bg-[#ff6a1f] text-white font-mono text-[11px] sm:text-[12px] font-bold tracking-wider uppercase transition-all duration-200 shadow-[0_4px_20px_rgba(255,85,0,0.35)] hover:shadow-[0_6px_28px_rgba(255,85,0,0.5)] shrink-0 active:scale-95"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF5500] hover:bg-[#ff6a1f] text-white font-mono text-[11px] sm:text-[12px] font-bold tracking-wider uppercase transition-all duration-200 shadow-[0_4px_20px_rgba(255,85,0,0.35)] hover:shadow-[0_6px_28px_rgba(255,85,0,0.5)] shrink-0 active:scale-95 cursor-pointer"
           >
             <span>Ask a Question</span>
             <ArrowUpRight className="w-3.5 h-3.5" />

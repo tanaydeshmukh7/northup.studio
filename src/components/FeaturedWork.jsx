@@ -177,10 +177,11 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
             {matchesFilter(projects[0]) && (
               <motion.div 
                 layout
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={shouldReduceMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 35, scale: 0.985 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-60px" }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.4 }}
+                transition={{ duration: 0.75, ease: cardEase }}
                 onMouseEnter={() => setHoveredId('atelier')}
                 onMouseLeave={() => setHoveredId(null)}
                 data-featured-card="true"
@@ -243,10 +244,11 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
             {matchesFilter(projects[1]) && (
               <motion.div 
                 layout
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={shouldReduceMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 35, scale: 0.985 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-60px" }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.4 }}
+                transition={{ duration: 0.75, delay: shouldReduceMotion ? 0 : 0.1, ease: cardEase }}
                 onMouseEnter={() => setHoveredId('posters')}
                 onMouseLeave={() => setHoveredId(null)}
                 onClick={() => handleCardClick(projects[1])}
@@ -309,10 +311,11 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
         {matchesFilter(projects[2]) && (
           <motion.div 
             layout
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={shouldReduceMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.985 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-60px" }}
             exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.8, ease: cardEase }}
             onMouseEnter={() => setHoveredId('aurelis')}
             onMouseLeave={() => setHoveredId(null)}
             data-featured-card="true"
@@ -372,17 +375,18 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
         {(matchesFilter(projects[3]) || matchesFilter(projects[4]) || matchesFilter(projects[5])) && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             
-            {[projects[3], projects[4], projects[5]].map((card) => {
+            {[projects[3], projects[4], projects[5]].map((card, cardIdx) => {
               if (!matchesFilter(card)) return null
               const isHovered = hoveredId === card.id
               return (
                 <motion.div 
                   layout
                   key={card.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={shouldReduceMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 35, scale: 0.985 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, margin: "-50px" }}
                   exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.4 }}
+                  transition={{ duration: 0.75, delay: shouldReduceMotion ? 0 : cardIdx * 0.12, ease: cardEase }}
                   onMouseEnter={() => setHoveredId(card.id)}
                   onMouseLeave={() => setHoveredId(null)}
                   data-featured-card="true"

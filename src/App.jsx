@@ -22,6 +22,7 @@ import DropCultCaseStudy from './pages/DropCultCaseStudy'
 import WebDesignService from './pages/WebDesignService'
 import BrandIdentityService from './pages/BrandIdentityService'
 import AdminView from './components/admin/AdminView'
+import EntranceSequence from './components/EntranceSequence'
 
 export default function App({ initialRoute = '' } = {}) {
   const [contactModalOpen, setContactModalOpen] = useState(false)
@@ -267,6 +268,9 @@ export default function App({ initialRoute = '' } = {}) {
           currentRoute={currentRoute}
         />
       )}
+
+      {/* Cinematic Brand Introduction Entrance Overlay (Stage 1) on Homepage */}
+      {!isAdminRoute && currentRoute === '/' && <EntranceSequence />}
 
       {/* Conditional Rendering between Admin, Dedicated Case Studies, and Homepage */}
       {isAdminRoute ? (
