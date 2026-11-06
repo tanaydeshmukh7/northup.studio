@@ -277,6 +277,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
             className="font-playfair text-[44px] sm:text-[68px] lg:text-[88px] font-normal text-[#252321] tracking-tight leading-[0.96] mb-5"
           >
             Maison de <span className="italic font-normal text-[#B87F83]">Sucre</span>
+            <span className="sr-only"> — </span>
             <span className="block font-mono text-[13px] sm:text-[16px] text-[#B87F83] tracking-widest uppercase font-medium mt-3">
               Artisan Bakery &amp; Patisserie Website Design
             </span>
@@ -323,7 +324,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
             transition={{ duration: 0.6, delay: 0.24 }}
             className="font-montserrat text-[#574B47] text-[15px] sm:text-[18px] leading-relaxed max-w-[820px] mb-8"
           >
-            An editorial digital experience created to celebrate the artistry behind every creation, bringing beautiful imagery, thoughtful composition, and a refined browsing experience together.
+            Maison de Sucre is an editorial digital experience and brand showcase designed and developed by Northup Studio for a bespoke artisan patisserie and cake atelier specializing in vintage Lambeth piping, organic botanicals, and sculptured celebration tiers. Created for clients commissioning high-end wedding and celebration cakes, the website elevates pastry craftsmanship above transactional commercial storefronts through warm, sensory art direction and generous whitespace. Northup Studio engineered the platform with React 18, Tailwind CSS, and Vite, delivering an interactive dual-mode preview, transparent botanical ingredient profiles, and an intuitive custom cake consultation workflow deployed on Vercel Global Edge.
           </motion.p>
 
           {/* 
@@ -591,7 +592,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
           <div className="max-w-[800px] mb-12 sm:mb-16">
             <div className="inline-flex items-center gap-2 font-mono text-[#B87F83] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#B87F83]/10 border border-[#B87F83]/20">
               <Code2 className="w-3.5 h-3.5 text-[#B87F83]" />
-              <span>02 / TECHNICAL FOUNDATION</span>
+              <span>01 / DESIGN &amp; DEVELOPMENT: TECHNICAL FOUNDATION</span>
             </div>
             <h2 className="font-playfair text-[32px] sm:text-[46px] lg:text-[52px] font-normal text-[#252321] tracking-tight leading-[1.06] mb-4">
               “Thoughtfully designed. Beautifully built.”
@@ -673,7 +674,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
         <div className="max-w-[880px] mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 font-mono text-[#B87F83] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#B87F83]/10 border border-[#B87F83]/20">
             <Heart className="w-3.5 h-3.5 text-[#B87F83]" />
-            <span>03 / CURATORIAL VISION</span>
+            <span>02 / CREATIVE DIRECTION &amp; SENSORY ART DIRECTION</span>
           </div>
           <h2 className="font-playfair text-[34px] sm:text-[50px] lg:text-[58px] font-normal text-[#252321] tracking-tight leading-[1.04] mb-6">
             “Where craftsmanship meets digital storytelling.”
@@ -807,7 +808,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
             <div className="max-w-[800px]">
               <div className="inline-flex items-center gap-2 font-mono text-[#B87F83] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#B87F83]/10 border border-[#B87F83]/20">
                 <Smartphone className="w-3.5 h-3.5 text-[#B87F83]" />
-                <span>04 / MULTI-DEVICE ARCHITECTURE</span>
+                <span>03 / EXPERIENCE &amp; FUNCTIONALITY: RESPONSIVE BREAKPOINTS</span>
               </div>
               <h2 className="font-playfair text-[34px] sm:text-[48px] lg:text-[56px] font-normal text-[#252321] tracking-tight leading-[1.04] mb-4">
                 “Beautifully composed. On every screen.”
@@ -919,7 +920,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
         <div className="max-w-[800px] mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 font-mono text-[#B87F83] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#B87F83]/10 border border-[#B87F83]/20">
             <Palette className="w-3.5 h-3.5 text-[#B87F83]" />
-            <span>05 / CURATED GALLERY</span>
+            <span>04 / DELIVERED OUTCOME: CURATED GALLERY &amp; COMMISSIONS</span>
           </div>
           <h2 className="font-playfair text-[34px] sm:text-[48px] lg:text-[56px] font-normal text-[#252321] tracking-tight leading-[1.04] mb-4">
             “Every detail, made memorable.”

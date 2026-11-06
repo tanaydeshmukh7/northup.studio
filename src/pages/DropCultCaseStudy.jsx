@@ -274,6 +274,7 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
             <div className="relative">
               <h1 className="font-anton text-[68px] sm:text-[110px] md:text-[150px] lg:text-[195px] leading-[0.88] tracking-tight text-[#F1EFE8] uppercase select-none">
                 DROP CULT
+                <span className="sr-only"> — </span>
                 <span className="block font-mono text-[12px] sm:text-[16px] text-[#D8FF00] tracking-widest uppercase font-bold mt-2">
                   Streetwear Brand Website Design &amp; Digital Lookbook
                 </span>
@@ -298,7 +299,7 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
                   “NOT MADE TO BLEND IN.”
                 </h2>
                 <p className="text-[16px] sm:text-[18px] lg:text-[20px] text-[#C9C7BF] font-normal leading-relaxed max-w-[580px]">
-                  A streetwear digital experience built around attitude, visual culture, and a sharper way to explore the collection. Designed for the ones who treat getting dressed like personal armor.
+                  Drop Cult is an underground streetwear digital storefront and interactive lookbook engineered by Northup Studio for an independent apparel label delivering limited-edition, heavyweight drops. Designed for youth subculture and streetwear enthusiasts who demand heavyweight construction (280–450 GSM combed cotton and French terry), the platform strips away corporate e-commerce bloat in favor of raw editorial magazine layouts. Northup Studio delivered an unapologetic <a href="/services/brand-identity-design" onClick={(e) => { e.preventDefault(); onNavigate('/services/brand-identity-design'); }} className="text-[#D8FF00] underline decoration-[#D8FF00]/40 hover:decoration-[#D8FF00] transition-colors">streetwear brand identity</a> in washed black and acid yellow, paired with high-performance <a href="/services/web-design-development" onClick={(e) => { e.preventDefault(); onNavigate('/services/web-design-development'); }} className="text-[#D8FF00] underline decoration-[#D8FF00]/40 hover:decoration-[#D8FF00] transition-colors">website design and development</a> featuring interactive lookbook contact sheets, 35mm film shutter metadata, and an instant slide-over cart with Indian Rupee (INR) pricing.
                 </p>
               </RevealBlock>
 
@@ -455,7 +456,7 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
             <div className="flex items-center justify-between pb-6 mb-12 border-b border-[#242522]/20 font-mono text-[11px] tracking-widest text-[#777B61] uppercase">
               <div className="flex items-center gap-3">
                 <span className="w-2.5 h-2.5 bg-[#242522]" />
-                <span>02 // THE CULTURE</span>
+                <span>02 // CREATIVE DIRECTION: STREETWEAR MANIFESTO</span>
               </div>
               <span>EDITORIAL MANIFESTO & ATTITUDE</span>
             </div>
@@ -586,7 +587,7 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
             <div className="flex items-center justify-between pb-6 border-b border-white/15 font-mono text-[11px] tracking-widest text-[#C9C7BF] uppercase">
               <div className="flex items-center gap-3">
                 <span className="w-2.5 h-2.5 bg-[#D8FF00]" />
-                <span>03 // THE DIGITAL LOOKBOOK</span>
+                <span>03 // EXPERIENCE &amp; FUNCTIONALITY: EDITORIAL LOOKBOOK</span>
               </div>
               <span>CONTINUOUS RUNWAY TRACK & ARCHIVE</span>
             </div>
@@ -810,7 +811,7 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
             <div className="flex items-center justify-between pb-6 mb-12 border-b border-[#242522]/20 font-mono text-[11px] tracking-widest text-[#777B61] uppercase">
               <div className="flex items-center gap-3">
                 <span className="w-2.5 h-2.5 bg-[#242522]" />
-                <span>04 // RESPONSIVE STREET</span>
+                <span>04 // DESIGN &amp; DEVELOPMENT: RESPONSIVE BREAKPOINT PARITY</span>
               </div>
               <span>GENUINE VIEWPORT BREAKPOINTS</span>
             </div>
@@ -1075,7 +1076,7 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
             <div className="flex items-center justify-between pb-6 mb-12 border-b border-white/15 font-mono text-[11px] tracking-widest text-[#C9C7BF] uppercase">
               <div className="flex items-center gap-3">
                 <span className="w-2.5 h-2.5 bg-[#D8FF00]" />
-                <span>05 // DETAILS & INTERACTIONS</span>
+                <span>05 // INTERFACE ANATOMY: RAPID E-COMMERCE ERGONOMICS</span>
               </div>
               <span>MICRO-ERGONOMICS & INTERFACE ARCHITECTURE</span>
             </div>
@@ -1247,7 +1248,7 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
           
           <RevealBlock delay={0.05}>
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#242522] border border-white/15 font-mono text-[11px] text-[#D8FF00] uppercase tracking-widest mb-8">
-              <span>06 // THE LAST WORD</span>
+                <span>06 // DELIVERED OUTCOME: STREETWEAR CULTURE IN PRODUCTION</span>
               <span>•</span>
               <span>NORTHUP STUDIO EDITORIAL</span>
             </div>

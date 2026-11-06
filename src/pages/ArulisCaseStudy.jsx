@@ -205,6 +205,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
             className="font-playfair text-[44px] sm:text-[68px] lg:text-[88px] font-normal text-[#1A1D1A] tracking-tight leading-[0.96] mb-4"
           >
             Arulis <span className="italic font-normal text-[#0F3D2E]">Dental Clinic</span>
+            <span className="sr-only"> — </span>
             <span className="block font-mono text-[13px] sm:text-[16px] text-[#0F3D2E] tracking-widest uppercase font-medium mt-3">
               Dental Clinic Branding &amp; Website Design
             </span>
@@ -225,8 +226,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
             transition={{ duration: 0.6, delay: 0.24 }}
             className="font-montserrat text-[#4A5568] text-[15px] sm:text-[18px] leading-relaxed max-w-[820px] mb-8"
           >
-            A comprehensive brand identity and digital flagship conceived as an architectural sanctuary in Koregaon Park, Pune. 
-            Northup Studio designed and engineered the complete ecosystem — bridging classical heraldic safeguarding with a responsive, high-performance web experience.
+            Arulis Dental Clinic is a comprehensive brand identity and digital flagship designed and engineered by Northup Studio for an aesthetic and preventative dental practice in Koregaon Park, Pune, India. Conceived for patients seeking reassuring, high-touch dental care, the project replaces intimidating clinical tropes and cold sterile imagery with an architectural wellness sanctuary. Northup Studio delivered an integrated <a href="/services/brand-identity-design" onClick={(e) => { e.preventDefault(); onNavigate('/services/brand-identity-design'); }} className="text-[#0F3D2E] underline decoration-[#0F3D2E]/40 hover:decoration-[#0F3D2E] transition-colors">brand identity design</a>—including a protective heraldic enamel emblem, tactile print collateral, and exterior entrance signage—paired with a responsive, high-performance <a href="/services/web-design-development" onClick={(e) => { e.preventDefault(); onNavigate('/services/web-design-development'); }} className="text-[#0F3D2E] underline decoration-[#0F3D2E]/40 hover:decoration-[#0F3D2E] transition-colors">website design and development</a> experience featuring transparent treatment pricing, specialist doctor profiles, and a streamlined appointment booking flow.
           </motion.p>
 
           {/* Prominent Primary Live Website CTA (Initial Viewport) */}
@@ -328,7 +328,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
             <div>
               <div className="inline-flex items-center gap-2 font-mono text-[#0F3D2E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F3D2E]/5 border border-[#0F3D2E]/15">
                 <Layers className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>[ 01 · STRATEGIC DIRECTION ]</span>
+                <span>[ 01 · PROJECT OVERVIEW & THE CHALLENGE ]</span>
               </div>
               <h2 className="font-playfair text-[32px] sm:text-[46px] lg:text-[52px] font-normal text-[#1A1D1A] tracking-tight leading-[1.08] mb-6">
                 Bridging Architectural Serenity <span className="italic text-[#0F3D2E]">&amp; Digital Precision</span>
@@ -397,7 +397,15 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
                     <Code2 className="w-4 h-4 text-[#D4AF37]" />
                   </div>
                   <span className="font-mono text-[10px] text-[#A0AEC0] tracking-widest uppercase">DISCIPLINE 03</span>
-                  <h3 className="font-playfair text-[20px] text-[#1A1D1A] mt-1 mb-2">Web Development</h3>
+                  <h3 className="font-playfair text-[20px] text-[#1A1D1A] mt-1 mb-2">
+                    <a
+                      href="/services/web-design-development"
+                      onClick={(e) => { e.preventDefault(); onNavigate('/services/web-design-development'); }}
+                      className="hover:text-[#0F3D2E] hover:underline transition-colors"
+                    >
+                      Web Development
+                    </a>
+                  </h3>
                   <p className="font-montserrat text-[13px] text-[#718096] leading-relaxed">
                     Front-end engineering built on Next.js / React with responsive parity across desktop, tablet, and mobile with fluid touch micro-interactions.
                   </p>
@@ -470,7 +478,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
         <div className="max-w-[800px] mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 font-mono text-[#0F3D2E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F3D2E]/5 border border-[#0F3D2E]/15">
             <Shield className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>[ 02 · BRAND SYSTEM &amp; GEOMETRIC ANATOMY ]</span>
+            <span>[ 02 · CREATIVE DIRECTION & GEOMETRIC ANATOMY ]</span>
           </div>
           <h2 className="font-playfair text-[32px] sm:text-[46px] lg:text-[54px] font-normal text-[#1A1D1A] tracking-tight leading-[1.08] mb-4">
             The Geometry of <span className="italic text-[#0F3D2E]">Protection</span>
@@ -797,7 +805,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
         <div className="max-w-[800px] mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 font-mono text-[#0F3D2E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F3D2E]/5 border border-[#0F3D2E]/15">
             <Monitor className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>[ 05 · WEBSITE DESIGN &amp; DEVELOPMENT ]</span>
+            <span>[ 04 · DESIGN & DEVELOPMENT: DIGITAL SANCTUARY ]</span>
           </div>
           <h2 className="font-playfair text-[32px] sm:text-[46px] lg:text-[54px] font-normal text-[#1A1D1A] tracking-tight leading-[1.08] mb-4">
             The Digital <span className="italic text-[#0F3D2E]">Sanctuary</span>

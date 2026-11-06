@@ -260,6 +260,7 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
               className="font-anton text-[70px] sm:text-[120px] md:text-[160px] lg:text-[210px] xl:text-[250px] font-normal text-[#F2F2EC] tracking-[-0.04em] leading-[0.82] uppercase mb-4"
             >
               AUREX
+              <span className="sr-only"> — </span>
               <span className="block font-mono text-[12px] sm:text-[16px] text-[#C6FF00] tracking-widest uppercase font-bold mt-3">
                 Gym &amp; Athletic Fitness Website Design
               </span>
@@ -344,7 +345,7 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
               transition={{ duration: 0.6, delay: 0.26 }}
               className="font-inter text-[16px] sm:text-[19px] text-white/70 max-w-[780px] leading-relaxed font-normal"
             >
-              “A high-impact digital experience shaped around movement, discipline, and performance — engineered to make every interaction feel intentional.”
+              AUREX Performance Club is a brutalist digital storefront and brand identity system created by Northup Studio for a high-intensity athletic conditioning gym and athletic performance club. Designed for dedicated athletes seeking focused training modalities, the platform cuts through generic gym stock photos in favor of high-contrast typographic tension, dark obsidian aesthetics, and electric acid-lime conversion accents. Northup Studio engineered the complete <a href="/services/web-design-development" onClick={(e) => { e.preventDefault(); onNavigate('/services/web-design-development'); }} className="text-[#C6FF00] underline decoration-[#C6FF00]/40 hover:decoration-[#C6FF00] transition-colors">website design and development</a> experience alongside athletic <a href="/services/brand-identity-design" onClick={(e) => { e.preventDefault(); onNavigate('/services/brand-identity-design'); }} className="text-[#C6FF00] underline decoration-[#C6FF00]/40 hover:decoration-[#C6FF00] transition-colors">brand identity direction</a>, featuring training discipline matrices, facility spatial monographs, and transparent membership tiering deployed on Vercel Global Edge.
             </motion.p>
           </div>
 
@@ -453,7 +454,7 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
           <RevealBlock className="mb-12 sm:mb-16">
             <div className="flex items-center gap-3 font-mono text-[11px] text-[#C6FF00] tracking-[0.25em] uppercase font-bold mb-3">
               <span className="px-2 py-0.5 bg-[#C6FF00] text-[#090A09]">02</span>
-              <span>THE DIGITAL EXPERIENCE</span>
+              <span>02 / CREATIVE DIRECTION: BRUTALIST ATHLETIC EXPERIENCE</span>
             </div>
             
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -613,7 +614,7 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
           <RevealBlock className="mb-12 sm:mb-16">
             <div className="flex items-center gap-3 font-mono text-[11px] text-[#C6FF00] tracking-[0.25em] uppercase font-bold mb-3">
               <span className="px-2 py-0.5 bg-[#C6FF00] text-[#090A09]">03</span>
-              <span>THE DESIGN PHILOSOPHY</span>
+              <span>03 / DESIGN &amp; DEVELOPMENT: TECHNICAL PRECISION</span>
             </div>
             
             <h2 className="font-anton text-[42px] sm:text-[68px] lg:text-[88px] text-[#F2F2EC] uppercase leading-[0.92] tracking-[-0.02em]">
@@ -741,7 +742,7 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
           <RevealBlock>
             <div className="flex items-center gap-3 font-mono text-[11px] text-[#C6FF00] tracking-[0.25em] uppercase font-bold mb-3">
               <span className="px-2 py-0.5 bg-[#C6FF00] text-[#090A09]">04</span>
-              <span>RESPONSIVE IN MOTION</span>
+              <span>04 / EXPERIENCE &amp; FUNCTIONALITY: CROSS-DEVICE MARQUEE</span>
             </div>
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -845,7 +846,7 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
           <RevealBlock className="mb-12 sm:mb-16">
             <div className="flex items-center gap-3 font-mono text-[11px] text-[#C6FF00] tracking-[0.25em] uppercase font-bold mb-3">
               <span className="px-2 py-0.5 bg-[#C6FF00] text-[#090A09]">05</span>
-              <span>THE DETAIL LAB</span>
+              <span>05 / DELIVERED OUTCOME: MODULAR INTERFACE LAB</span>
             </div>
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">

@@ -219,6 +219,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
             className="font-playfair text-[44px] sm:text-[68px] lg:text-[88px] font-normal text-[#1E1B18] tracking-tight leading-[0.96] mb-5"
           >
             Atelier <span className="italic font-normal text-[#9B5D3E]">Estates</span>
+            <span className="sr-only"> — </span>
             <span className="block font-mono text-[13px] sm:text-[16px] text-[#9B5D3E] tracking-widest uppercase font-medium mt-3">
               Luxury Real Estate Website Design &amp; Architectural Branding
             </span>
@@ -239,8 +240,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
             transition={{ duration: 0.6, delay: 0.22 }}
             className="font-montserrat text-[#554D47] text-[15px] sm:text-[18px] leading-relaxed max-w-[820px] mb-8"
           >
-            A considered digital collection of homes shaped by light, material, and landscape. 
-            Northup Studio crafted Atelier Estates as an architectural monograph in motion — marrying bespoke editorial typography with private advisory infrastructure across Mayfair, Enge, and Chelsea.
+            Atelier Estates is a digital flagship and brand identity designed and engineered by Northup Studio for a private luxury real estate advisory representing architecturally significant residences across London, Zurich, and New York. Conceived for discerning buyers seeking homes defined by landscape, light, and material integrity, the platform replaces aggressive property listing portals with an unhurried editorial monograph experience. Northup Studio combined custom <a href="/services/web-design-development" onClick={(e) => { e.preventDefault(); onNavigate('/services/web-design-development'); }} className="text-[#9B5D3E] underline decoration-[#9B5D3E]/40 hover:decoration-[#9B5D3E] transition-colors">website design and development</a> with <a href="/services/brand-identity-design" onClick={(e) => { e.preventDefault(); onNavigate('/services/brand-identity-design'); }} className="text-[#9B5D3E] underline decoration-[#9B5D3E]/40 hover:decoration-[#9B5D3E] transition-colors">brand identity direction</a>, procedural material studies, and a confidential multi-hub private acquisition advisory workflow.
           </motion.p>
 
           {/* 
@@ -645,7 +645,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
             <div>
               <div className="inline-flex items-center gap-2 font-mono text-[#9B5D3E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#9B5D3E]/10 border border-[#9B5D3E]/20">
                 <Layers className="w-3.5 h-3.5 text-[#9B5D3E]" />
-                <span>[ 01 · STRATEGIC CONVICTION ]</span>
+                <span>[ 01 · PROJECT OVERVIEW & THE CHALLENGE ]</span>
               </div>
               <h2 className="font-playfair text-[32px] sm:text-[46px] lg:text-[52px] font-normal text-[#1E1B18] tracking-tight leading-[1.08] mb-6">
                 Curating Significant Residences <span className="italic text-[#9B5D3E]">with Editorial Restraint</span>
@@ -812,7 +812,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 font-mono text-[#9B5D3E] text-[11px] font-semibold tracking-widest uppercase">
                 <span className="w-2 h-2 rounded-full bg-[#9B5D3E]" />
-                <span>THE ATELIER</span>
+                <span>02 · CREATIVE DIRECTION & ARCHITECTURAL MANIFESTO</span>
               </div>
 
               <h2 className="font-playfair text-[36px] sm:text-[50px] lg:text-[60px] font-normal text-[#1E1B18] tracking-tight leading-[1.04]">
@@ -871,7 +871,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
         <div className="max-w-[800px] mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 font-mono text-[#9B5D3E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#9B5D3E]/10 border border-[#9B5D3E]/20">
             <Compass className="w-3.5 h-3.5 text-[#9B5D3E]" />
-            <span>02 / MATERIAL STUDY</span>
+            <span>03 / EXPERIENCE & FUNCTIONALITY: MATERIAL STUDY</span>
           </div>
           <h2 className="font-playfair text-[34px] sm:text-[48px] lg:text-[56px] font-normal text-[#1E1B18] tracking-tight leading-[1.06] mb-4">
             Architecture in <span className="italic text-[#9B5D3E]">motion.</span>
@@ -968,7 +968,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
         <div className="max-w-[800px] mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 font-mono text-[#9B5D3E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#9B5D3E]/10 border border-[#9B5D3E]/20">
             <Mail className="w-3.5 h-3.5 text-[#9B5D3E]" />
-            <span>03 / PRIVATE ADVISORY DESK</span>
+            <span>04 / PRIVATE ADVISORY DESK & CONVERSION ARCHITECTURE</span>
           </div>
           <h2 className="font-playfair text-[34px] sm:text-[48px] lg:text-[56px] font-normal text-[#1E1B18] tracking-tight leading-[1.06] mb-4">
             Tell us what you are <span className="italic text-[#9B5D3E]">looking for.</span>
@@ -1182,7 +1182,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
                 <span>GLOBAL ADVISORY PORTFOLIO</span>
               </div>
               <h2 className="font-playfair text-[38px] sm:text-[54px] font-normal text-white tracking-tight mb-4">
-                Atelier Estates
+                Global Advisory Portfolio & International Desks
               </h2>
               <p className="font-montserrat text-white/80 text-[15px] sm:text-[17px] leading-relaxed max-w-[760px]">
                 A private real estate atelier curated by Northup Studio. We represent exceptional private residences, historic bastides, and modern architectural masterpieces across Europe, North America, and Japan.
