@@ -129,24 +129,54 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
       {/* Section Header & Interactive Filter Bar */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
         <div className="flex items-center gap-3 sm:gap-4">
-          <h2 className="font-hammer text-[38px] sm:text-[50px] lg:text-[62px] font-bold text-black tracking-tight leading-none">
-            Featured Work
+          <h2 className="font-hammer text-[38px] sm:text-[50px] lg:text-[62px] font-bold text-black tracking-tight leading-none overflow-hidden">
+            <span className="sr-only">Featured Work</span>
+            <span aria-hidden="true" className="inline-flex gap-x-2.5 sm:gap-x-3.5">
+              <motion.span
+                initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
+                whileInView={{ y: '0%', opacity: 1 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.75, ease: cardEase }}
+                className="inline-block"
+              >
+                Featured
+              </motion.span>
+              <motion.span
+                initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
+                whileInView={{ y: '0%', opacity: 1 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.75, delay: 0.1, ease: cardEase }}
+                className="inline-block"
+              >
+                Work
+              </motion.span>
+            </span>
           </h2>
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-black/20 flex items-center justify-center text-black">
+          <motion.div 
+            initial={shouldReduceMotion ? { scale: 1, opacity: 1 } : { scale: 0.8, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-black/20 flex items-center justify-center text-black"
+          >
             <ArrowDown className="w-4 h-4 sm:w-5 sm:h-5 text-black" />
-          </div>
+          </motion.div>
         </div>
 
-        {/* Category Filter Pills with Stōkt-style interactive indicator */}
+        {/* Category Filter Pills with animated letter-spacing indicator */}
         <div className="flex items-center gap-2 flex-wrap">
-          {categories.map((cat) => {
+          {categories.map((cat, idx) => {
             const isActive = activeFilter === cat.id
             return (
-              <button
+              <motion.button
                 key={cat.id}
+                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10, letterSpacing: '0.12em' }}
+                whileInView={{ opacity: 1, y: 0, letterSpacing: '0.05em' }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.06 }}
                 onClick={() => setActiveFilter(cat.id)}
                 data-cursor="hover"
-                className={`relative px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full font-mono text-[11px] sm:text-[13px] font-semibold tracking-wider uppercase transition-all duration-200 ${
+                className={`relative px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full font-mono text-[11px] sm:text-[13px] font-semibold uppercase transition-all duration-200 ${
                   isActive
                     ? 'text-white bg-black shadow-md'
                     : 'text-black/70 bg-black/5 hover:bg-black/10 hover:text-black border border-black/10'
@@ -160,7 +190,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                   />
                 )}
                 {cat.label}
-              </button>
+              </motion.button>
             )
           })}
         </div>
@@ -212,12 +242,29 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                 {/* Bottom Content Bar: Title & Badge on Left, Visit Site CTA on Right */}
                 <div className="absolute bottom-6 sm:bottom-10 left-6 sm:left-10 right-6 sm:right-10 flex flex-wrap items-end justify-between gap-4 pointer-events-none z-20">
                   <div className="flex flex-col items-start gap-3 pointer-events-auto">
-                    <h3 className="font-hammer text-[38px] sm:text-[50px] lg:text-[55px] text-[#F5F1ED] tracking-tight leading-none drop-shadow-md">
-                      Atelier
-                    </h3>
-                    <div className="px-5 py-2 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#F5F1ED] font-hammer text-[14px] sm:text-[18px] lg:text-[21px] tracking-wide">
-                      Webdesign &amp; development
+                    {/* Project Title Revealed with Clipping Mask */}
+                    <div className="overflow-hidden">
+                      <motion.h3 
+                        initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
+                        whileInView={{ y: '0%', opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.7, delay: 0.12, ease: cardEase }}
+                        className="font-hammer text-[38px] sm:text-[50px] lg:text-[55px] text-[#F5F1ED] tracking-tight leading-none drop-shadow-md group-hover:translate-x-1 transition-transform duration-300"
+                      >
+                        Atelier
+                      </motion.h3>
                     </div>
+
+                    {/* Staggered Metadata Badge */}
+                    <motion.div 
+                      initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.6, delay: 0.24, ease: cardEase }}
+                      className="px-5 py-2 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#F5F1ED] font-hammer text-[14px] sm:text-[18px] lg:text-[21px] tracking-wide"
+                    >
+                      Webdesign &amp; development
+                    </motion.div>
                   </div>
 
                   <a
@@ -285,11 +332,17 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
 
                 {/* Bottom Content Area */}
                 <div className="absolute bottom-6 sm:bottom-8 left-6 sm:left-8 right-6 sm:right-8 flex items-end justify-between">
-                  <div>
-                    <h3 className="font-jaro text-[32px] sm:text-[42px] leading-tight text-[#F5F1ED] uppercase tracking-wider">
+                  <div className="overflow-hidden">
+                    <motion.h3 
+                      initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
+                      whileInView={{ y: '0%', opacity: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.7, delay: 0.15, ease: cardEase }}
+                      className="font-jaro text-[32px] sm:text-[42px] leading-tight text-[#F5F1ED] uppercase tracking-wider group-hover:translate-x-1 transition-transform duration-300"
+                    >
                       POSTER<br />
                       <span className="text-[#FF8738]">DESIGN</span>
-                    </h3>
+                    </motion.h3>
                   </div>
 
                   <div className="flex items-center gap-2 group/btn">
@@ -356,12 +409,29 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
               </a>
 
               <div className="flex flex-col items-end gap-3 text-right pointer-events-auto">
-                <h3 className="font-hammer text-[38px] sm:text-[50px] lg:text-[55px] text-[#F5F1ED] tracking-tight leading-none drop-shadow-md">
-                  Aurelis
-                </h3>
-                <div className="px-6 py-2.5 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#F5F1ED] font-hammer text-[14px] sm:text-[20px] lg:text-[24px] tracking-wide">
-                  Brand identity &amp; web development
+                {/* Project Title Revealed with Clipping Mask */}
+                <div className="overflow-hidden">
+                  <motion.h3 
+                    initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
+                    whileInView={{ y: '0%', opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.7, delay: 0.12, ease: cardEase }}
+                    className="font-hammer text-[38px] sm:text-[50px] lg:text-[55px] text-[#F5F1ED] tracking-tight leading-none drop-shadow-md group-hover:-translate-x-1 transition-transform duration-300"
+                  >
+                    Aurelis
+                  </motion.h3>
                 </div>
+
+                {/* Staggered Metadata Badge */}
+                <motion.div 
+                  initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.24, ease: cardEase }}
+                  className="px-6 py-2.5 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#F5F1ED] font-hammer text-[14px] sm:text-[20px] lg:text-[24px] tracking-wide"
+                >
+                  Brand identity &amp; web development
+                </motion.div>
               </div>
             </div>
 
@@ -415,12 +485,29 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                   {/* Bottom Content Bar: Title & Category on left, Visit Site CTA on right */}
                   <div className="absolute bottom-5 sm:bottom-6 left-5 sm:left-6 right-5 sm:right-6 flex flex-wrap items-end justify-between gap-2.5 pointer-events-none z-20">
                     <div className="flex flex-col items-start gap-1.5 pointer-events-auto">
-                      <h4 className="font-hammer text-[18px] sm:text-[20px] text-[#F5F1ED] tracking-wide">
-                        {card.title}
-                      </h4>
-                      <div className="px-3.5 py-1.5 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#BDB4AE] font-mono text-[11px] sm:text-[12px]">
-                        {card.categoryTag}
+                      {/* Project Title Revealed with Clipping Mask */}
+                      <div className="overflow-hidden">
+                        <motion.h4 
+                          initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
+                          whileInView={{ y: '0%', opacity: 1 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.65, delay: 0.1, ease: cardEase }}
+                          className="font-hammer text-[18px] sm:text-[20px] text-[#F5F1ED] tracking-wide group-hover:translate-x-1 transition-transform duration-300"
+                        >
+                          {card.title}
+                        </motion.h4>
                       </div>
+
+                      {/* Staggered Metadata Tag */}
+                      <motion.div 
+                        initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.55, delay: 0.2, ease: cardEase }}
+                        className="px-3.5 py-1.5 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#BDB4AE] font-mono text-[11px] sm:text-[12px]"
+                      >
+                        {card.categoryTag}
+                      </motion.div>
                     </div>
 
                     <a

@@ -40,38 +40,38 @@ export default function BrandPromise() {
         }
       })
 
-      // 1. Studio Promise Eyebrow marker reveal
+      // 1. Studio Promise Eyebrow marker reveal & letter-spacing
       tl.fromTo(badgeRef.current,
-        { y: 14, opacity: 0.5 },
-        { y: 0, opacity: 1, duration: 0.25, ease: 'power2.out' },
+        { y: 14, opacity: 0.6, letterSpacing: '0.28em' },
+        { y: 0, opacity: 1, letterSpacing: '0.22em', duration: 0.25, ease: 'power2.out' },
         0
       )
 
-      // 2. Line 1: "CLEAR THINKING." upward reveal
+      // 2. Line 1: "CLEAR THINKING." upward reveal & color shift
       tl.fromTo(line1Ref.current,
-        { yPercent: 65, opacity: 0.5 },
-        { yPercent: 0, opacity: 1, duration: 0.4, ease: 'power3.out' },
+        { yPercent: 65, color: '#544E48', opacity: 0.6 },
+        { yPercent: 0, color: '#0F0E0C', opacity: 1, duration: 0.4, ease: 'power3.out' },
         0.05
       )
 
-      // 3. Line 2: "CONSIDERED DESIGN." upward reveal
+      // 3. Line 2: "CONSIDERED DESIGN." upward reveal & contrast enhancement
       tl.fromTo(line2Ref.current,
-        { yPercent: 65, opacity: 0.45 },
-        { yPercent: 0, opacity: 1, duration: 0.4, ease: 'power3.out' },
+        { yPercent: 65, color: '#786F67', opacity: 0.55 },
+        { yPercent: 0, color: '#544E48', opacity: 1, duration: 0.4, ease: 'power3.out' },
         0.2
       )
 
-      // 4. Line 3 Base: "BUILT TO WORK"
+      // 4. Line 3 Base: "BUILT TO WORK" upward reveal & color shift
       tl.fromTo(line3BaseRef.current,
-        { yPercent: 65, opacity: 0.5 },
-        { yPercent: 0, opacity: 1, duration: 0.4, ease: 'power3.out' },
+        { yPercent: 65, color: '#544E48', opacity: 0.6 },
+        { yPercent: 0, color: '#0F0E0C', opacity: 1, duration: 0.4, ease: 'power3.out' },
         0.35
       )
 
-      // 5. Line 3 Accent: "LONG AFTER LAUNCH." (slight stagger + horizontal depth glide)
+      // 5. Line 3 Accent: "LONG AFTER LAUNCH." (transitions from muted dark grey to luminous Northup orange)
       tl.fromTo(line3AccentRef.current,
-        { yPercent: 75, x: -14, opacity: 0.4, scale: 0.98 },
-        { yPercent: 0, x: 0, opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' },
+        { yPercent: 70, x: -12, color: '#544E48', opacity: 0.55, scale: 0.98 },
+        { yPercent: 0, x: 0, color: '#FF5500', opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' },
         0.42
       )
 
@@ -82,10 +82,10 @@ export default function BrandPromise() {
         0.48
       )
 
-      // 7. Metadata labels slide into crisp focus
+      // 7. Metadata labels slide into crisp focus with letter-spacing transition
       tl.fromTo(metaRef.current,
-        { y: 14, opacity: 0.4 },
-        { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' },
+        { y: 14, opacity: 0.5, letterSpacing: '0.26em' },
+        { y: 0, opacity: 1, letterSpacing: '0.2em', duration: 0.35, ease: 'power2.out' },
         0.55
       )
 

@@ -313,21 +313,55 @@ export default function Approach({ onOpenContact, onNavigate }) {
         >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-[740px]">
-              <div className="flex items-center gap-2.5 mb-4">
+              <motion.div 
+                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10, letterSpacing: '0.26em' }}
+                whileInView={{ opacity: 1, y: 0, letterSpacing: '0.18em' }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                className="flex items-center gap-2.5 mb-4"
+              >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D0A]" />
                 <span className="font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-semibold tracking-[0.18em] uppercase">
                   CAPABILITIES / WHAT WE DO
                 </span>
-              </div>
-              <h2 className="font-hammer text-[34px] sm:text-[46px] lg:text-[54px] text-[#F5F1ED] tracking-tight leading-[1.06]">
-                Everything we create moves your business forward.
+              </motion.div>
+              <h2 className="font-hammer text-[34px] sm:text-[46px] lg:text-[54px] text-[#F5F1ED] tracking-tight leading-[1.06] overflow-hidden">
+                <span className="sr-only">Everything we create moves your business forward.</span>
+                <span aria-hidden="true" className="block overflow-hidden">
+                  <motion.span
+                    initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
+                    whileInView={{ y: '0%', opacity: 1 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                    className="block"
+                  >
+                    Everything we create
+                  </motion.span>
+                </span>
+                <span aria-hidden="true" className="block overflow-hidden pt-1">
+                  <motion.span
+                    initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
+                    whileInView={{ y: '0%', opacity: 1 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{ duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                    className="block text-[#FF8738]"
+                  >
+                    moves your business forward.
+                  </motion.span>
+                </span>
               </h2>
             </div>
             
             <div className="max-w-[420px] lg:pb-2">
-              <p className="font-mono text-white/60 text-[13.5px] sm:text-[14px] leading-relaxed">
+              <motion.p 
+                initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: 16, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.7, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                className="font-mono text-white/60 text-[13.5px] sm:text-[14px] leading-relaxed"
+              >
                 Six disciplines. One creative-tech studio. From building your identity to developing digital experiences and intelligent systems.
-              </p>
+              </motion.p>
             </div>
           </div>
         </motion.div>
@@ -425,11 +459,18 @@ export default function Approach({ onOpenContact, onNavigate }) {
                       </div>
                     </div>
 
-                    {/* Lower: Service Title & Concise Description */}
+                    {/* Lower: Service Title & Concise Description with Clipping Mask & Hover Text Shift */}
                     <div className="relative z-10">
-                      <h3 className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] uppercase text-[#F5F1ED] tracking-wide leading-tight mb-2.5">
-                        {service.title}
-                      </h3>
+                      <div className="overflow-hidden">
+                        <motion.h3 
+                          initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
+                          animate={{ y: '0%', opacity: 1 }}
+                          transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                          className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] uppercase text-[#F5F1ED] tracking-wide leading-tight mb-2.5 group-hover:translate-x-1.5 transition-transform duration-300"
+                        >
+                          {service.title}
+                        </motion.h3>
+                      </div>
                       <p className="font-mono text-[12.5px] sm:text-[13px] text-white/60 leading-relaxed font-normal">
                         {service.desc}
                       </p>
@@ -558,9 +599,30 @@ export default function Approach({ onOpenContact, onNavigate }) {
                 [ 01 ] OUR APPROACH
               </div>
 
-              <h3 className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] leading-tight text-white mb-2 uppercase">
-                Your vision.<br />
-                <span className="text-[#FF8738]">Our execution.</span>
+              <h3 className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] leading-tight text-white mb-2 uppercase overflow-hidden">
+                <span className="sr-only">Your vision. Our execution.</span>
+                <span aria-hidden="true" className="block overflow-hidden">
+                  <motion.span
+                    initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
+                    whileInView={{ y: '0%', opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                    className="block"
+                  >
+                    Your vision.
+                  </motion.span>
+                </span>
+                <span aria-hidden="true" className="block overflow-hidden pt-0.5">
+                  <motion.span
+                    initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
+                    whileInView={{ y: '0%', opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                    className="block text-[#FF8738]"
+                  >
+                    Our execution.
+                  </motion.span>
+                </span>
               </h3>
 
               <div className="w-8 h-px bg-[#FF4D0A] my-3" />
@@ -602,9 +664,30 @@ export default function Approach({ onOpenContact, onNavigate }) {
                 [ 02 ] HOW WE WORK
               </div>
 
-              <h3 className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] leading-tight text-white mb-2 uppercase">
-                A clear process.<br />
-                <span className="text-[#FF8738]">From idea to launch.</span>
+              <h3 className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] leading-tight text-white mb-2 uppercase overflow-hidden">
+                <span className="sr-only">A clear process. From idea to launch.</span>
+                <span aria-hidden="true" className="block overflow-hidden">
+                  <motion.span
+                    initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
+                    whileInView={{ y: '0%', opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                    className="block"
+                  >
+                    A clear process.
+                  </motion.span>
+                </span>
+                <span aria-hidden="true" className="block overflow-hidden pt-0.5">
+                  <motion.span
+                    initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
+                    whileInView={{ y: '0%', opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                    className="block text-[#FF8738]"
+                  >
+                    From idea to launch.
+                  </motion.span>
+                </span>
               </h3>
 
               <div className="w-8 h-px bg-[#FF4D0A] my-3" />
@@ -614,25 +697,47 @@ export default function Approach({ onOpenContact, onNavigate }) {
               </p>
             </div>
 
-            {/* Steps List */}
+            {/* Steps List with Rhythmic Staggered Reveal */}
             <div className="space-y-2">
               {steps.map((st, i) => (
-                <div 
+                <motion.div 
                   key={i}
-                  className="p-2.5 sm:p-3 rounded-xl bg-black/40 border border-white/[0.05] hover:border-white/15 transition-all flex items-start gap-3"
+                  initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.55, delay: shouldReduceMotion ? 0 : 0.1 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className="p-2.5 sm:p-3 rounded-xl bg-black/40 border border-white/[0.05] hover:border-white/15 transition-all flex items-start gap-3 group/step"
                 >
-                  <span className="font-mono text-[#FF8738] font-bold text-[12px] sm:text-[13px] pt-0.5">
+                  <motion.span 
+                    initial={shouldReduceMotion ? { scale: 1, opacity: 1 } : { scale: 0.8, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : 0.16 + i * 0.08 }}
+                    className="font-mono text-[#FF8738] font-bold text-[12px] sm:text-[13px] pt-0.5 group-hover/step:translate-x-0.5 transition-transform"
+                  >
                     {st.num}
-                  </span>
+                  </motion.span>
                   <div>
-                    <h4 className="font-mono text-[11px] sm:text-[12px] font-bold text-white tracking-wide">
+                    <motion.h4 
+                      initial={shouldReduceMotion ? { x: 0, opacity: 1 } : { x: -8, opacity: 0 }}
+                      whileInView={{ x: 0, opacity: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.22 + i * 0.08 }}
+                      className="font-mono text-[11px] sm:text-[12px] font-bold text-white tracking-wide group-hover/step:text-[#FF8738] transition-colors"
+                    >
                       {st.title}
-                    </h4>
-                    <p className="font-mono text-[10px] sm:text-[11px] text-white/60 mt-0.5 leading-snug">
+                    </motion.h4>
+                    <motion.p 
+                      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.28 + i * 0.08 }}
+                      className="font-mono text-[10px] sm:text-[11px] text-white/60 mt-0.5 leading-snug"
+                    >
                       {st.desc}
-                    </p>
+                    </motion.p>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </motion.div>

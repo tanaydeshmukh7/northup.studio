@@ -35,46 +35,39 @@ const faqItems = [
   },
   {
     num: "07.",
-    question: "Can you handle both design and development?",
-    answer: "Yes. Northup combines brand identity, digital design and custom web engineering, allowing the visual direction and technical execution to work together."
+    question: "Can you handle both brand identity and web development?",
+    answer: "Yes. Many of our projects combine brand strategy, visual identity design and custom web engineering. This ensures a cohesive brand presence from concept through to code."
   },
   {
     num: "08.",
-    question: "How do we get started?",
-    answer: "Start by submitting a project enquiry. Share your idea, goals and requirements. We will take it from there."
+    question: "Where are you located and how do you work with remote clients?",
+    answer: "We are an independent creative-tech studio based in Pune, India, collaborating with ambitious tech and consumer studios worldwide. All communication happens asynchronously and through structured remote reviews."
   }
 ]
 
 export default function FAQSection({ onOpenContact }) {
-  const [openIndex, setOpenIndex] = useState(0)
+  const [openIndex, setOpenIndex] = useState(0) // First question open by default for immediate engagement
   const shouldReduceMotion = useReducedMotion()
+
+  const toggleItem = (index) => {
+    setOpenIndex(prev => prev === index ? null : index)
+  }
 
   const easeCurve = [0.16, 1, 0.3, 1]
 
-  const toggleItem = (index) => {
-    setOpenIndex(prev => (prev === index ? null : index))
-  }
-
   return (
-    <section 
-      id="faq" 
-      className="relative z-10 py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-10 max-w-[1400px] mx-auto select-none scroll-mt-24"
-      aria-labelledby="faq-heading"
+    <section
+      id="faq"
+      className="relative z-10 py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-10 max-w-[1400px] mx-auto select-none"
+      aria-label="Frequently Asked Questions"
     >
       {/* 
-        Warm White Architectural Canvas Card
-        Seamlessly connects with Studio Promise above and provides razor-sharp contrast
-        for deep charcoal typography, eliminating washed-out headings or abrupt dark blocks.
+        Warm Architectural White Monograph Card 
+        Seamlessly integrates with the BrandPromise monograph aesthetic directly above it.
       */}
-      <div className="relative rounded-[24px] sm:rounded-[36px] overflow-hidden bg-gradient-to-b from-[#FAF8F5] via-[#F8F5F0] to-[#F5F1EB] border border-[#E7E2D8] shadow-[0_24px_70px_rgba(0,0,0,0.45)] px-5 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 text-[#0F0E0C]">
+      <div className="relative rounded-[24px] sm:rounded-[36px] overflow-hidden bg-gradient-to-b from-[#FAF8F5] via-[#F8F5F0] to-[#F5F1EB] border border-[#E7E2D8] shadow-[0_24px_70px_rgba(0,0,0,0.45)] px-5 sm:px-10 lg:px-14 py-10 sm:py-14 lg:py-18">
         
-        {/* Subtle architectural coordinates in corners */}
-        <div 
-          className="absolute top-4 sm:top-5 left-5 sm:left-6 font-mono text-[9px] sm:text-[10px] text-[#8C827A] uppercase tracking-widest hidden sm:block select-none" 
-          aria-hidden="true"
-        >
-          [ COMMON QUESTIONS &times; Q&amp;A ]
-        </div>
+        {/* Subtle architectural coordinates in corner */}
         <div 
           className="absolute top-4 sm:top-5 right-5 sm:right-6 font-mono text-[9px] sm:text-[10px] text-[#8C827A] uppercase tracking-widest hidden sm:block select-none" 
           aria-hidden="true"
@@ -90,24 +83,58 @@ export default function FAQSection({ onOpenContact }) {
           transition={{ duration: 0.65, ease: easeCurve }}
           className="mb-8 sm:mb-12"
         >
-          {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/[0.04] border border-black/[0.09] mb-4 sm:mb-5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#1F1D1A] uppercase tracking-[0.22em]">
+          {/* Eyebrow with Animated Tracking */}
+          <motion.div 
+            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10, letterSpacing: '0.28em' }}
+            whileInView={{ opacity: 1, y: 0, letterSpacing: '0.22em' }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.6, ease: easeCurve }}
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/[0.04] border border-black/[0.09] mb-4 sm:mb-5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#1F1D1A] uppercase"
+          >
             <span className="w-1.5 h-1.5 rounded-full bg-[#FF5500] animate-pulse" />
             <span>COMMON QUESTIONS</span>
-          </div>
+          </motion.div>
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8">
+            {/* Heading with Line-by-Line Masked Typography Reveal */}
             <h2 
               id="faq-heading"
-              className="font-hammer text-[clamp(2.1rem,4.5vw,3.8rem)] leading-[1.04] tracking-tight uppercase text-[#0F0E0C] max-w-[760px]"
+              className="font-hammer text-[clamp(2.1rem,4.5vw,3.8rem)] leading-[1.04] tracking-tight uppercase text-[#0F0E0C] max-w-[760px] overflow-hidden"
             >
-              Before we build <br className="hidden sm:inline" />
-              <span className="text-[#FF5500]">something together.</span>
+              <span className="sr-only">Before we build something together.</span>
+              <span aria-hidden="true" className="block overflow-hidden">
+                <motion.span
+                  initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
+                  whileInView={{ y: '0%', opacity: 1 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.75, ease: easeCurve }}
+                  className="block"
+                >
+                  Before we build
+                </motion.span>
+              </span>
+              <span aria-hidden="true" className="block overflow-hidden pt-0.5 sm:pt-1">
+                <motion.span
+                  initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
+                  whileInView={{ y: '0%', opacity: 1 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.75, delay: 0.12, ease: easeCurve }}
+                  className="block text-[#FF5500]"
+                >
+                  something together.
+                </motion.span>
+              </span>
             </h2>
 
-            <p className="font-mono text-[13px] sm:text-[14px] text-[#544E48] max-w-[380px] leading-relaxed font-normal">
+            <motion.p 
+              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.6, delay: 0.2, ease: easeCurve }}
+              className="font-mono text-[13px] sm:text-[14px] text-[#544E48] max-w-[380px] leading-relaxed font-normal"
+            >
               A few things worth knowing before we get started.
-            </p>
+            </motion.p>
           </div>
         </motion.div>
 
@@ -163,13 +190,20 @@ export default function FAQSection({ onOpenContact }) {
                       {item.num}
                     </span>
 
-                    <h3 
-                      className={`font-hammer text-[18px] sm:text-[22px] md:text-[25px] leading-snug tracking-normal transition-colors duration-200 ${
-                        isOpen ? 'text-[#0F0E0C]' : 'text-[#1F1D1A] group-hover:text-[#0F0E0C]'
-                      }`}
-                    >
-                      {item.question}
-                    </h3>
+                    {/* Question text with subtle upward entrance */}
+                    <div className="overflow-hidden">
+                      <motion.h3 
+                        initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: 12, opacity: 0 }}
+                        whileInView={{ y: 0, opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.06 + index * 0.02, ease: easeCurve }}
+                        className={`font-hammer text-[18px] sm:text-[22px] md:text-[25px] leading-snug tracking-normal transition-colors duration-200 ${
+                          isOpen ? 'text-[#0F0E0C]' : 'text-[#1F1D1A] group-hover:text-[#0F0E0C]'
+                        }`}
+                      >
+                        {item.question}
+                      </motion.h3>
+                    </div>
                   </div>
 
                   {/* Right: Custom Animated Indicator */}
@@ -185,22 +219,35 @@ export default function FAQSection({ onOpenContact }) {
                   </div>
                 </button>
 
-                {/* Collapsible Answer Region */}
+                {/* Collapsible Answer Region with Smooth Height Interpolation */}
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
                       id={`faq-panel-${index}`}
                       role="region"
                       aria-labelledby={`faq-btn-${index}`}
-                      initial={shouldReduceMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
-                      animate={shouldReduceMotion ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
-                      exit={shouldReduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                      transition={{ duration: 0.38, ease: easeCurve }}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ 
+                        height: "auto", 
+                        opacity: 1,
+                        transition: {
+                          height: { duration: 0.38, ease: easeCurve },
+                          opacity: { duration: 0.28, delay: 0.08 }
+                        }
+                      }}
+                      exit={{ 
+                        height: 0, 
+                        opacity: 0,
+                        transition: {
+                          height: { duration: 0.28, ease: [0.33, 1, 0.68, 1] },
+                          opacity: { duration: 0.2 }
+                        }
+                      }}
                       className="overflow-hidden"
                     >
-                      <div className="px-5 sm:px-7 md:px-8 pb-6 sm:pb-8 pt-1 sm:pt-2 border-t border-black/[0.06] mt-1">
-                        <div className="sm:pl-10 lg:pl-12 max-w-[880px]">
-                          <p className="font-mono text-[13px] sm:text-[14.5px] text-[#443F3A] leading-relaxed font-normal">
+                      <div className="px-5 sm:px-7 md:px-8 pb-6 sm:pb-8 pt-1">
+                        <div className="pl-0 sm:pl-[42px] md:pl-[50px] border-l-2 border-[#FF5500]/30 ml-2 sm:ml-4">
+                          <p className="font-mono text-[13.5px] sm:text-[15px] leading-relaxed text-[#2B2724] font-normal pl-4">
                             {item.answer}
                           </p>
                         </div>
@@ -213,32 +260,23 @@ export default function FAQSection({ onOpenContact }) {
           })}
         </div>
 
-        {/* Footer Prompt Card */}
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2, ease: easeCurve }}
-          className="mt-8 sm:mt-12 p-6 sm:p-8 rounded-2xl bg-[#FBF9F6] border border-[#E5DFD7] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6"
-        >
-          <div>
-            <h4 className="font-hammer text-[18px] sm:text-[20px] text-[#0F0E0C] tracking-wide mb-1">
-              Have a question that isn't answered here?
-            </h4>
-            <p className="font-mono text-[12px] sm:text-[13px] text-[#544E48]">
-              Share your project goals or specific requirements with our team directly.
-            </p>
+        {/* Bottom Direct Studio Line */}
+        <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-[#E5DFD7] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[12px] sm:text-[13px] text-[#544E48]">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#FF5500]" />
+            <span>Have a question not listed here?</span>
           </div>
 
           <button
             type="button"
-            onClick={() => onOpenContact && onOpenContact('General Inquiry / Question')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF5500] hover:bg-[#ff6a1f] text-white font-mono text-[11px] sm:text-[12px] font-bold tracking-wider uppercase transition-all duration-200 shadow-[0_4px_20px_rgba(255,85,0,0.35)] hover:shadow-[0_6px_28px_rgba(255,85,0,0.5)] shrink-0 active:scale-95 cursor-pointer"
+            onClick={() => onOpenContact && onOpenContact('General Project Inquiry')}
+            data-cursor="hover"
+            className="group inline-flex items-center gap-1.5 text-[#0F0E0C] hover:text-[#FF5500] font-bold tracking-wider uppercase transition-colors"
           >
-            <span>Ask a Question</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <span>Ask us directly</span>
+            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </button>
-        </motion.div>
+        </div>
 
       </div>
     </section>
