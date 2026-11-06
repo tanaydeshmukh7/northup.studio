@@ -70,30 +70,13 @@ await context.route('**fonts.gstatic.com**', route => route.abort())
 try {
   const page = await context.newPage()
 
-  console.log('\n--- 1. ENTRANCE SEQUENCE VERIFICATION ---')
+  console.log('\n--- 1. IMMEDIATE HERO RENDER (OPENING SCENE REMOVED) ---')
   await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'domcontentloaded' })
   
-  // Verify entrance sequence element is mounted initially
+  // Verify zero entrance sequence overlay exists
   const entranceSeq = page.locator('[data-testid="entrance-overlay"]')
-  await page.waitForTimeout(200)
   const countEntrance = await entranceSeq.count()
-  assert(countEntrance >= 1, 'EntranceSequence component mounted during initial homepage load')
-
-  // Wait for entrance sequence animation and exit to complete (~1.5s total)
-  await page.waitForTimeout(2000)
-  
-  // Verify after animation finishes it either fades out or is cleanly unmounted
-  const countAfter = await entranceSeq.count()
-  if (countAfter > 0) {
-    const isHiddenOrPointerNone = await entranceSeq.evaluate(el => {
-      const style = window.getComputedStyle(el)
-      const op = parseFloat(style.opacity || '1')
-      return style.pointerEvents === 'none' || op < 0.1 || style.display === 'none' || style.visibility === 'hidden'
-    })
-    assert(isHiddenOrPointerNone, 'EntranceSequence cleanly fades out and releases pointer events')
-  } else {
-    assert(countAfter === 0, 'EntranceSequence successfully completed and cleanly unmounted from DOM')
-  }
+  assert(countEntrance === 0, 'Opening scene overlay completely removed; hero displays immediately on arrival')
 
   console.log('\n--- 2. HERO SECTION REVEALS & COMPASS ---')
   const heroHeading = await page.locator('h1').innerText()

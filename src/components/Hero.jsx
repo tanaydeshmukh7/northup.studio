@@ -47,7 +47,7 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
         <motion.div 
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -8, letterSpacing: '0.36em' }}
           animate={{ opacity: 1, y: 0, letterSpacing: '0.24em' }}
-          transition={{ duration: 0.7, delay: 0.1, ease: easeCurve }}
+          transition={{ duration: 0.7, delay: 0.0, ease: easeCurve }}
           className="absolute top-[68px] sm:top-[86px] lg:top-[96px] xl:top-[100px] left-5 sm:left-8 lg:left-12 xl:left-14 z-30 pointer-events-none select-none flex items-center gap-2 text-white/55 font-mono text-[10px] sm:text-[11px] tracking-[0.24em] uppercase"
         >
           <span className="w-1 h-1 rounded-full bg-[#FF4D0A]" />
@@ -67,7 +67,7 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
             <motion.div 
               initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10, letterSpacing: '0.34em' }}
               animate={{ opacity: 1, y: 0, letterSpacing: '0.22em' }}
-              transition={{ duration: 0.7, delay: 0.2, ease: easeCurve }}
+              transition={{ duration: 0.6, delay: 0.05, ease: easeCurve }}
               className="w-full text-[#FF8738] font-mono text-[11px] sm:text-[12px] lg:text-[13px] font-medium tracking-[0.2em] sm:tracking-[0.22em] uppercase mb-2 sm:mb-2.5 select-none text-center lg:text-left"
             >
               BRANDING × WEB × AI
@@ -83,7 +83,7 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
                   <motion.span 
                     initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: '95%' }}
                     animate={{ opacity: 1, y: '0%' }}
-                    transition={{ duration: 0.75, delay: 0.3, ease: easeCurve }}
+                    transition={{ duration: 0.7, delay: 0.1, ease: easeCurve }}
                     className="inline-block whitespace-nowrap text-white/95"
                   >
                     Lost
@@ -91,7 +91,7 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
                   <motion.span 
                     initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: '95%' }}
                     animate={{ opacity: 1, y: '0%' }}
-                    transition={{ duration: 0.75, delay: 0.38, ease: easeCurve }}
+                    transition={{ duration: 0.7, delay: 0.18, ease: easeCurve }}
                     className="inline-block whitespace-nowrap text-white/95"
                   >
                     online?
@@ -105,7 +105,7 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
                   <motion.span 
                     initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: '95%' }}
                     animate={{ opacity: 1, y: '0%' }}
-                    transition={{ duration: 0.75, delay: 0.46, ease: easeCurve }}
+                    transition={{ duration: 0.7, delay: 0.25, ease: easeCurve }}
                     className="inline-block whitespace-nowrap text-white"
                   >
                     We'll
@@ -113,7 +113,7 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
                   <motion.span 
                     initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: '95%' }}
                     animate={{ opacity: 1, y: '0%' }}
-                    transition={{ duration: 0.75, delay: 0.52, ease: easeCurve }}
+                    transition={{ duration: 0.7, delay: 0.32, ease: easeCurve }}
                     className="inline-block whitespace-nowrap text-white"
                   >
                     point
@@ -121,7 +121,7 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
                   <motion.span 
                     initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: '95%' }}
                     animate={{ opacity: 1, y: '0%' }}
-                    transition={{ duration: 0.75, delay: 0.58, ease: easeCurve }}
+                    transition={{ duration: 0.7, delay: 0.38, ease: easeCurve }}
                     className="inline-block whitespace-nowrap text-white"
                   >
                     you
@@ -131,7 +131,7 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
                     <motion.span 
                       initial={shouldReduceMotion ? { opacity: 1, clipPath: 'inset(0 0% 0 0)' } : { opacity: 0, clipPath: 'inset(0 100% 0 0)', x: -6 }}
                       animate={{ opacity: 1, clipPath: 'inset(0 0% 0 0)', x: 0 }}
-                      transition={{ duration: 0.85, delay: 0.65, ease: easeCurve }}
+                      transition={{ duration: 0.8, delay: 0.46, ease: easeCurve }}
                       className="inline-block whitespace-nowrap text-[#FF4D0A] text-transparent bg-clip-text bg-gradient-to-r from-[#FF4D0A] via-[#FF7C00] to-[#FF9E2C] drop-shadow-[0_0_26px_rgba(255,77,10,0.5)]"
                     >
                       north.
@@ -143,9 +143,9 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
 
             {/* Supporting Description with Delayed Smooth Entrance */}
             <motion.p 
-              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.74, ease: easeCurve }}
+              transition={{ duration: 0.65, delay: 0.55, ease: easeCurve }}
               className="font-mono text-[12.5px] sm:text-[14px] lg:text-[14.5px] font-normal text-white/80 max-w-[480px] leading-relaxed mb-5 sm:mb-6 text-center lg:text-left mx-auto lg:mx-0"
             >
               Northup Studio is a creative-tech studio helping businesses get a sharper brand, a better site and smarter systems.
@@ -157,9 +157,9 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
               - Secondary: See our work (Thin elegant outline border, transparent background)
             */}
             <motion.div 
-              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.86, ease: easeCurve }}
+              transition={{ duration: 0.6, delay: 0.65, ease: easeCurve }}
               className="flex flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 flex-wrap w-full max-w-[440px] sm:max-w-none"
             >
               {/* Primary CTA: Start a project */}
@@ -187,7 +187,7 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
             <motion.div 
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.98, ease: easeCurve }}
+              transition={{ duration: 0.55, delay: 0.75, ease: easeCurve }}
               className="flex items-center justify-center lg:justify-start gap-2 pt-3 sm:pt-4 text-white/55 font-mono text-[11px] sm:text-[12px] tracking-wide select-none"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D0A]/70 animate-pulse" />
@@ -206,7 +206,7 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
         <motion.div 
           initial={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.5, ease: easeCurve }}
+          transition={{ duration: 0.8, delay: 0.2, ease: easeCurve }}
           className="relative lg:absolute lg:right-0 lg:top-0 w-full lg:w-[50%] xl:w-[54%] h-[240px] sm:h-[300px] md:h-[360px] lg:h-full z-10 flex items-center justify-center pointer-events-none mt-auto lg:mt-0"
         >
           <div className="w-full h-full max-w-[420px] aspect-[1024/776] mx-auto mt-auto flex items-center justify-center">
