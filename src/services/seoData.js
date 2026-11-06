@@ -4,9 +4,9 @@
  */
 
 export const BASE_PRODUCTION_URL =
-  (typeof process !== 'undefined' && process.env?.VITE_SITE_URL) ||
+  ((typeof process !== 'undefined' && process.env?.VITE_SITE_URL) ||
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SITE_URL) ||
-  'https://northupstudio.vercel.app'
+  'https://northupstudio.vercel.app').replace(/\/+$/, '')
 
 export const SEO_PAGES = {
   '/': {
