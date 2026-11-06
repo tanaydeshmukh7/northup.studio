@@ -604,6 +604,18 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
             >
               <span>EXPLORE BRAND IDENTITY SERVICE &rarr;</span>
             </a>
+
+            <a
+              href="/services/creative-technology"
+              onClick={(e) => {
+                e.preventDefault()
+                onNavigate('/services/creative-technology')
+              }}
+              data-cursor="hover"
+              className="px-6 py-4 rounded-xl bg-transparent hover:bg-white/5 border border-white/15 text-[#A6A09A] hover:text-white transition-all flex items-center gap-2"
+            >
+              <span>CREATIVE TECHNOLOGY &rarr;</span>
+            </a>
           </div>
 
         </div>

@@ -600,6 +600,18 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
             >
               <span>EXPLORE WEB DESIGN SERVICE &rarr;</span>
             </a>
+
+            <a
+              href="/services/digital-experiences"
+              onClick={(e) => {
+                e.preventDefault()
+                onNavigate('/services/digital-experiences')
+              }}
+              data-cursor="hover"
+              className="px-6 py-4 rounded-xl bg-transparent hover:bg-white/5 border border-white/15 text-[#A6A09A] hover:text-white transition-all flex items-center gap-2"
+            >
+              <span>DIGITAL EXPERIENCES &rarr;</span>
+            </a>
           </div>
 
         </div>

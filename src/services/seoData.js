@@ -155,6 +155,32 @@ export const SEO_PAGES = {
     serviceName: 'Strategic Brand Identity Design & Visual Systems in India',
     serviceType: 'Brand Identity Design & Creative Direction',
   },
+  '/services/creative-technology': {
+    path: '/services/creative-technology',
+    canonical: `${BASE_PRODUCTION_URL}/services/creative-technology`,
+    title: 'Creative Technology Studio India | 3D WebGL & Motion Engineering | Northup Studio',
+    description:
+      'Independent creative technology studio in India. We engineer interactive 3D WebGL experiences, Three.js environments, kinetic motion architectures, and bespoke creative code for visionary brands.',
+    ogImage: `${BASE_PRODUCTION_URL}/og-image.png`,
+    ogType: 'website',
+    ogImageAlt: 'Creative Technology & Interactive Web Engineering Studio India — Northup Studio',
+    isService: true,
+    serviceName: 'Creative Technology & Interactive Web Engineering in India',
+    serviceType: 'Creative Technology & Interactive Web Engineering',
+  },
+  '/services/digital-experiences': {
+    path: '/services/digital-experiences',
+    canonical: `${BASE_PRODUCTION_URL}/services/digital-experiences`,
+    title: 'Digital Experience Design Studio India | UI/UX & Digital Journeys | Northup Studio',
+    description:
+      'Independent digital experience design studio in India. We design end-to-end digital journeys, editorial UI/UX, and immersive interactive brand experiences for businesses across India.',
+    ogImage: `${BASE_PRODUCTION_URL}/og-image.png`,
+    ogType: 'website',
+    ogImageAlt: 'Digital Experience Design & End-to-End Interface Studio India — Northup Studio',
+    isService: true,
+    serviceName: 'Digital Experiences & End-to-End Interface Design in India',
+    serviceType: 'Digital Experience Design & Interface Engineering',
+  },
   '/admin': {
     path: '/admin',
     canonical: `${BASE_PRODUCTION_URL}/admin`,
@@ -283,6 +309,60 @@ export const BRAND_IDENTITY_FAQS = [
   }
 ]
 
+export const CREATIVE_TECHNOLOGY_FAQS = [
+  {
+    question: "What is the difference between web development and creative technology at Northup Studio?",
+    answer: "Web development focuses on structural frontend engineering, responsive page layouts, CMS integration, and technical SEO. Creative technology sits at the intersection of creative art direction and engineering, introducing interactive 3D WebGL environments, custom Three.js shaders, GSAP kinetic motion choreographies, and hardware-accelerated visual experiments that transform standard websites into memorable interactive digital flagships."
+  },
+  {
+    question: "Will 3D WebGL and kinetic motion slow down my website or harm Core Web Vitals?",
+    answer: "No. We engineer all 3D assets and motion pipelines with strict performance budgets. We use low-draw-call geometry, compressed Draco GLTF/GLB models, lazy-loading with React Suspense, responsive texture sizing, and GPU-accelerated CSS transforms. By separating canvas rendering from the document layout flow, we maintain sub-second load times and zero layout shifts (CLS)."
+  },
+  {
+    question: "What 3D and creative coding frameworks do you use?",
+    answer: "Our creative engineering stack centers on Three.js and React Three Fiber (@react-three/fiber, @react-three/drei) for browser 3D graphics, paired with GSAP (GreenSock) and Framer Motion for kinetic animation timelines. We build with React 18, Vite 6, and Tailwind CSS, accompanied by Lenis for silky inertia scrolling."
+  },
+  {
+    question: "Do your interactive 3D experiences work smoothly on mobile smartphones?",
+    answer: "Yes. Every 3D scene and kinetic interaction is engineered with mobile touchscreens as a primary consideration. We optimize polycounts, reduce shader complexity on mobile GPUs, adapt camera focal distances for vertical screens, and replace mouse hover states with thumb-friendly tap and swipe gestures."
+  },
+  {
+    question: "Can our internal marketing team update content on a creative technology website?",
+    answer: "Yes. We decouple interactive 3D canvases and visual layers from editorial copy. Your team can update text, project case studies, and photography through headless CMS platforms (such as Sanity, Strapi, or Supabase Content Tables) without touching the underlying 3D code or shader logic."
+  },
+  {
+    question: "Who owns the 3D models, shader code, and repository after completion?",
+    answer: "You own 100% of the custom source code, 3D assets, shader pipelines, and production repositories upon final payment settlement. We deliver complete Git repositories, design files, and deployment credentials with zero recurring vendor licensing fees."
+  }
+]
+
+export const DIGITAL_EXPERIENCES_FAQS = [
+  {
+    question: "How is Digital Experiences different from Web Design & Development at Northup Studio?",
+    answer: "Web Design & Development focuses on building and coding high-performance websites with clean architecture and CMS capabilities. Digital Experiences takes a broader, journey-centric view: architecting end-to-end customer pathways, sensory brand translation across digital touchpoints, editorial narrative pacing, and ergonomic conversion flows that turn casual visitors into loyal clients."
+  },
+  {
+    question: "How do you translate our physical brand atmosphere into a digital experience?",
+    answer: "We analyze the tangible details that define your real-world presence—such as interior architecture, tactile materials, spatial lighting, and customer service tone. We then translate these physical characteristics into digital equivalents through calibrated color palettes, typography scale, purposeful motion transitions, and high-fidelity photography art direction."
+  },
+  {
+    question: "How do you optimize digital experiences for mobile smartphone users?",
+    answer: "Over 70% of digital brand interactions take place on mobile devices. We design with touch-first ergonomics: critical navigation controls and CTAs sit within comfortable thumb reach, typography scales fluidly without horizontal overflow, form inputs are streamlined for fast mobile entry, and pages load in under a second on cellular networks."
+  },
+  {
+    question: "Can our digital experience connect with our existing booking or CRM tools?",
+    answer: "Yes. We build modern, API-first frontend architectures that seamlessly integrate with your existing scheduling platforms, CRM systems, email marketing software, or serverless databases (such as Supabase, Resend, Calendly, or custom REST/GraphQL endpoints)."
+  },
+  {
+    question: "How long does a full digital experience design and development engagement take?",
+    answer: "A typical digital experience project spans 4 to 6 weeks from initial journey mapping to production launch. We work in structured milestone sprints with weekly video reviews and interactive staging previews, ensuring complete transparency and alignment throughout."
+  },
+  {
+    question: "Do we receive full ownership of the design assets and codebase?",
+    answer: "Yes. Upon project completion and final payment, your organization receives complete intellectual property ownership, open Figma design system files, Git source code repositories, and deployment configurations without any recurring studio licensing fees."
+  }
+]
+
 function createFaqSchema(canonicalUrl, faqList) {
   return {
     '@type': 'FAQPage',
@@ -344,9 +424,13 @@ export function getPageJsonLd(routeKey) {
             'Web Design',
             'Web Development',
             'Brand Identity Design',
+            'Creative Technology',
+            'Digital Experiences',
             'UI/UX Design',
             'React Development',
             'Next.js Development',
+            'Three.js',
+            'WebGL',
             'Technical SEO',
           ],
           sameAs: [
@@ -432,7 +516,11 @@ export function getPageJsonLd(routeKey) {
           page.canonical,
           routeKey === '/services/web-design-development'
             ? WEB_DESIGN_FAQS
-            : BRAND_IDENTITY_FAQS
+            : routeKey === '/services/brand-identity-design'
+            ? BRAND_IDENTITY_FAQS
+            : routeKey === '/services/creative-technology'
+            ? CREATIVE_TECHNOLOGY_FAQS
+            : DIGITAL_EXPERIENCES_FAQS
         ),
       ],
     }

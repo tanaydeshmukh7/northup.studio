@@ -21,6 +21,8 @@ import AurexCaseStudy from './pages/AurexCaseStudy'
 import DropCultCaseStudy from './pages/DropCultCaseStudy'
 import WebDesignService from './pages/WebDesignService'
 import BrandIdentityService from './pages/BrandIdentityService'
+import CreativeTechnologyService from './pages/CreativeTechnologyService'
+import DigitalExperiencesService from './pages/DigitalExperiencesService'
 import AdminView from './components/admin/AdminView'
 
 
@@ -41,6 +43,8 @@ export default function App({ initialRoute = '' } = {}) {
       if (path === '/work/drop-cult') return path
       if (path === '/services/web-design-development') return path
       if (path === '/services/brand-identity-design') return path
+      if (path === '/services/creative-technology') return path
+      if (path === '/services/digital-experiences') return path
       if (path === '/admin') return path
       if (window.location.hash.includes('work/arulis-dental-clinic')) return '/work/arulis-dental-clinic'
       if (window.location.hash.includes('work/atelier-estates')) return '/work/atelier-estates'
@@ -49,6 +53,8 @@ export default function App({ initialRoute = '' } = {}) {
       if (window.location.hash.includes('work/drop-cult')) return '/work/drop-cult'
       if (window.location.hash.includes('services/web-design-development')) return '/services/web-design-development'
       if (window.location.hash.includes('services/brand-identity-design')) return '/services/brand-identity-design'
+      if (window.location.hash.includes('services/creative-technology')) return '/services/creative-technology'
+      if (window.location.hash.includes('services/digital-experiences')) return '/services/digital-experiences'
       if (window.location.hash.includes('admin')) return '/admin'
       return path
     }
@@ -123,6 +129,16 @@ export default function App({ initialRoute = '' } = {}) {
         nextRoute = '/work/maison-de-sucre'
       } else if (window.location.hash.includes('work/aurex-performance-club')) {
         nextRoute = '/work/aurex-performance-club'
+      } else if (window.location.hash.includes('work/drop-cult')) {
+        nextRoute = '/work/drop-cult'
+      } else if (window.location.hash.includes('services/web-design-development')) {
+        nextRoute = '/services/web-design-development'
+      } else if (window.location.hash.includes('services/brand-identity-design')) {
+        nextRoute = '/services/brand-identity-design'
+      } else if (window.location.hash.includes('services/creative-technology')) {
+        nextRoute = '/services/creative-technology'
+      } else if (window.location.hash.includes('services/digital-experiences')) {
+        nextRoute = '/services/digital-experiences'
       }
       setCurrentRoute(nextRoute)
 
@@ -250,6 +266,14 @@ export default function App({ initialRoute = '' } = {}) {
     currentRoute === '/services/brand-identity-design' || 
     currentRoute.startsWith('/services/brand-identity-design')
 
+  const isCreativeTechService = 
+    currentRoute === '/services/creative-technology' || 
+    currentRoute.startsWith('/services/creative-technology')
+
+  const isDigitalExpService = 
+    currentRoute === '/services/digital-experiences' || 
+    currentRoute.startsWith('/services/digital-experiences')
+
   const isAdminRoute = 
     currentRoute === '/admin' || 
     currentRoute.startsWith('/admin')
@@ -323,6 +347,22 @@ export default function App({ initialRoute = '' } = {}) {
       ) : isBrandIdentityService ? (
         <main className="w-full">
           <BrandIdentityService 
+            onNavigate={handleNavigate}
+            onOpenContact={handleOpenContact}
+            onOpenAudit={handleOpenAudit}
+          />
+        </main>
+      ) : isCreativeTechService ? (
+        <main className="w-full">
+          <CreativeTechnologyService 
+            onNavigate={handleNavigate}
+            onOpenContact={handleOpenContact}
+            onOpenAudit={handleOpenAudit}
+          />
+        </main>
+      ) : isDigitalExpService ? (
+        <main className="w-full">
+          <DigitalExperiencesService 
             onNavigate={handleNavigate}
             onOpenContact={handleOpenContact}
             onOpenAudit={handleOpenAudit}

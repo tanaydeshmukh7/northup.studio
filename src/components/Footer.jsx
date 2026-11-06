@@ -171,6 +171,8 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
               {[
                 { name: 'Web Design & Dev', href: '/services/web-design-development' },
                 { name: 'Brand Identity', href: '/services/brand-identity-design' },
+                { name: 'Creative Technology', href: '/services/creative-technology' },
+                { name: 'Digital Experiences', href: '/services/digital-experiences' },
                 { name: 'All Services', href: '/#services' },
               ].map((item, idx) => (
                 <li key={idx}>
