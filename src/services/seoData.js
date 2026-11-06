@@ -169,6 +169,135 @@ export const SEO_PAGES = {
 /**
  * Generates JSON-LD structured data for a specific page.
  */
+
+export const HOMEPAGE_FAQS = [
+  {
+    question: "Who owns the website, source code and brand assets after delivery?",
+    answer: "Once the project is fully paid for, ownership of the agreed custom deliverables transfers to the client. We provide the source code, design files and relevant assets as outlined in the project agreement. Third-party tools, fonts and licensed assets remain subject to their respective licences."
+  },
+  {
+    question: "How does your pricing and payment structure work?",
+    answer: "Every project is scoped individually. We typically work with an upfront deposit to begin, milestone-based payments during development and a final payment before handover. The complete payment schedule is agreed upon before work starts."
+  },
+  {
+    question: "How long does a typical project take?",
+    answer: "Most website and brand identity projects take around 4–8 weeks, depending on scope, complexity, feedback and content availability. We establish a project timeline before starting."
+  },
+  {
+    question: "How many revisions are included?",
+    answer: "Each project includes agreed revision rounds at key design and development stages. Additional revisions or changes outside the approved scope can be quoted separately."
+  },
+  {
+    question: "Will I be able to update and manage my website myself?",
+    answer: "Yes. Where applicable, we can integrate a CMS or provide an appropriate admin interface so your team can manage content, images and other supported website information without editing code."
+  },
+  {
+    question: "Who handles domain, hosting and ongoing maintenance?",
+    answer: "We can help configure your domain, hosting and deployment. After launch, maintenance can be handled by your team or through a separate ongoing support arrangement with Northup Studio."
+  },
+  {
+    question: "What happens if I need changes after the website goes live?",
+    answer: "We offer post-launch support for agreed fixes and can discuss additional improvements, new features and ongoing development through a separate scope or maintenance plan."
+  },
+  {
+    question: "Will my website be optimised for SEO, speed and mobile devices?",
+    answer: "Yes. Our development process considers responsive layouts, technical SEO foundations, performance optimisation and accessibility. Search rankings and business results depend on several factors beyond website development, so we don't promise guaranteed rankings."
+  },
+  {
+    question: "Can you work with my existing brand, website or business systems?",
+    answer: "Absolutely. We can work with existing brand assets, websites, APIs and business tools. We'll first review your current setup and recommend whether to improve, integrate or rebuild specific parts."
+  },
+  {
+    question: "What happens if the project scope changes after we begin?",
+    answer: "We'll review the requested changes, explain their impact on cost and timeline, and get your approval before proceeding. No unexpected scope changes should be treated as automatically included."
+  },
+  {
+    question: "Do you sign contracts or project agreements?",
+    answer: "Yes. We define project scope, deliverables, timelines, payment milestones, revision terms and ownership arrangements in writing before work begins."
+  },
+  {
+    question: "Do you provide support after project handover?",
+    answer: "Yes. We provide a structured handover with the agreed files, access credentials and relevant documentation. Ongoing support and maintenance can be arranged separately."
+  }
+]
+
+export const WEB_DESIGN_FAQS = [
+  {
+    question: "Do you collaborate with clients across India remotely?",
+    answer: "Yes. Headquartered in Pune, Northup Studio operates as a remote design and engineering partner for businesses and founders across India—including Mumbai, Bengaluru, Delhi NCR, Hyderabad, Chennai, Kolkata, and tier-1/2 innovation hubs. Our structured process uses collaborative Figma files, milestone video reviews, private Vercel staging environments, and scheduled checkpoint calls, ensuring a frictionless design and development experience without geographical boundaries."
+  },
+  {
+    question: "What frameworks and modern web technologies do you build with?",
+    answer: "We engineer websites primarily with React 18, Next.js, and Vite, paired with modern Tailwind CSS for maintainable styling, Framer Motion for kinetic micro-interactions, Three.js for interactive WebGL 3D elements, and Lenis for smooth inertia scrolling. For serverless operations, lead storage, and transactional notifications, we integrate Supabase and Resend, deployed globally across Vercel’s Edge Network."
+  },
+  {
+    question: "How long does a bespoke web design and development project take?",
+    answer: "A typical custom studio engagement spans 3 to 6 weeks depending on project scope. A targeted conversion landing page typically takes 1 to 2 weeks, while a comprehensive multi-page digital platform with custom CMS integration and complex kinetic animations spans 4 to 6 weeks. We adhere strictly to scheduled milestone dates."
+  },
+  {
+    question: "Can our internal team edit text, case studies, and imagery after launch?",
+    answer: "Yes. Where requested, we integrate clean headless CMS architectures (such as Sanity, Strapi, or Supabase Content Tables) allowing non-technical marketing and operations teams to publish blog articles, edit project copy, and upload imagery without risking layout shifts or broken code."
+  },
+  {
+    question: "How do you guarantee high performance and sub-second page loads?",
+    answer: "We avoid bloated page builders and unnecessary third-party scripts. Every component is hand-coded with modern standards: responsive WebP image pipelines with explicit layout dimensions to prevent layout shifts (CLS), tree-shaken CSS, deferred JavaScript execution, and static pre-rendering (SSG) so pages load instantly from edge server caches."
+  },
+  {
+    question: "Who owns the intellectual property and code upon project completion?",
+    answer: "You do. Upon receipt of final payment, full intellectual property rights, source code repositories, design assets, and production deployment credentials transfer entirely to you. We do not enforce proprietary vendor lock-in or recurring platform licensing fees."
+  },
+  {
+    question: "How do you approach Technical SEO during the build?",
+    answer: "Technical SEO is baked into the codebase from the first commit: single clear H1 headings with logical H2/H3 nesting, semantic HTML5 tags (<nav>, <article>, <main>, <section>, <footer>), pre-rendered static HTML routes, Schema.org JSON-LD structured data, dynamic Open Graph social cards, XML sitemaps, and strict canonical tags."
+  }
+]
+
+export const BRAND_IDENTITY_FAQS = [
+  {
+    question: "How does the remote branding process work for clients across India?",
+    answer: "Headquartered in Pune, Northup Studio partners remotely with brands across India—from Mumbai, Bengaluru, and Delhi NCR to Hyderabad, Chennai, and tier-1/2 metros. We conduct discovery interviews, visual territory explorations, and real-world mockup reviews via collaborative digital workspaces and scheduled video sessions. Every vector asset, color specification, and brand guideline is delivered in full production-ready formats with complete commercial copyright assignment."
+  },
+  {
+    question: "What is included in a complete Northup Studio brand identity engagement?",
+    answer: "A full engagement delivers: Primary wordmark and logotype, secondary marks and responsive lockups, monograms and favicons, complete typographic pairing hierarchy, digital and print color systems with WCAG contrast specs, brand application mockups, social media avatar and banner kit, and a comprehensive 40+ page Master Brand Guidelines PDF."
+  },
+  {
+    question: "How long does a brand identity project take from kickoff to delivery?",
+    answer: "A comprehensive brand identity engagement typically spans 4 to 5 weeks. This allows sufficient time for rigorous research, multiple conceptual explorations, real-world mockup testing, refinement cycles, and asset production."
+  },
+  {
+    question: "Do you design for both digital and print applications?",
+    answer: "Yes. Every brand system we build is calibrated for dual fidelity: RGB and Hex values optimized for OLED displays and web platforms, alongside CMYK and Pantone matching codes for luxury print, architectural signage, and packaging."
+  },
+  {
+    question: "How many initial visual concepts will we explore?",
+    answer: "We present 2 to 3 thoroughly developed conceptual directions during Phase 2. Each direction represents a distinct strategic viewpoint and is demonstrated across real-world collateral (such as website heroes, stationery, mobile apps, and packaging) so you can evaluate the identity in practice."
+  },
+  {
+    question: "Can Northup Studio design and build our website following the brand identity?",
+    answer: "Yes. In fact, many of our most successful client engagements begin with brand identity and transition directly into digital engineering. Because we already understand the brand archetype and typographic rules intimately, the web design and development phase proceeds with exceptional speed and coherence."
+  },
+  {
+    question: "Who owns the copyright and trademarks for the brand assets?",
+    answer: "Upon completion and settlement of the final invoice, 100% full, exclusive, worldwide commercial copyright and trademark ownership rights transfer to your organization. We deliver all open vector source files (AI, EPS, SVG, PDF)."
+  }
+]
+
+function createFaqSchema(canonicalUrl, faqList) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${canonicalUrl}#faq`,
+    mainEntity: faqList.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  }
+}
+
 export function getPageJsonLd(routeKey) {
   const page = SEO_PAGES[routeKey] || SEO_PAGES['/']
 
@@ -237,6 +366,7 @@ export function getPageJsonLd(routeKey) {
           },
           inLanguage: 'en-US',
         },
+        createFaqSchema(page.canonical, HOMEPAGE_FAQS),
       ],
     }
   }
@@ -298,6 +428,12 @@ export function getPageJsonLd(routeKey) {
             },
           ],
         },
+        createFaqSchema(
+          page.canonical,
+          routeKey === '/services/web-design-development'
+            ? WEB_DESIGN_FAQS
+            : BRAND_IDENTITY_FAQS
+        ),
       ],
     }
   }
