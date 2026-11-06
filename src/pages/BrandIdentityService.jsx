@@ -95,7 +95,7 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
       phase: 'PHASE 04',
       title: 'Brand Guidelines Production & Asset Handover',
       duration: 'Weeks 4–5',
-      desc: 'We compile the exhaustive 40+ page Master Brand Guidelines book and organize all production files in EPS, SVG, PNG, and PDF formats, with full commercial copyright assigned to your company.',
+      desc: 'We compile the exhaustive 40+ page Master Brand Guidelines book and organize all production files in EPS, SVG, PNG, and PDF formats, with full commercial copyright assigned to your company. Transition to digital rollout is readily supported through our custom web design and development service.',
       deliverables: ['Master Brand Book PDF', 'Full vector & raster asset archive', 'Font license documentation', 'Complete copyright transfer']
     }
   ]
@@ -210,7 +210,7 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
 
           {/* Kicker Tag */}
           <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-6">
-            [ BRAND IDENTITY DESIGN AGENCY INDIA ]
+            [ STRATEGIC BRAND IDENTITY &amp; VISUAL SYSTEMS ]
           </div>
 
           {/* Single Main H1 */}
@@ -220,7 +220,7 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
 
           {/* Lead Paragraph */}
           <p className="text-base sm:text-xl text-[#A6A09A] max-w-3xl leading-relaxed font-sans mb-8">
-            Northup Studio is an independent brand identity design agency crafting visual authority for ambitious businesses and founders across India and worldwide. From strategic brand positioning and typographic systems to bespoke logotypes and comprehensive brand manuals, we engineer distinctive identities that command premium market value.
+            Northup Studio designs strategic brand identity systems for visionary businesses, emerging startups, and established enterprises. We craft complete visual identities—including custom wordmarks, responsive logo suites, curated typography hierarchies, and dual-fidelity color palettes for print and digital touchpoints. Our work resolves visual inconsistency and commoditized aesthetics, giving founders distinct market authority, a comprehensive 40+ page Master Brand Book, and 100% full commercial copyright ownership.
           </p>
 
           {/* Action Button Row */}
@@ -353,7 +353,7 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
               METHODOLOGY
             </span>
             <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
-              OUR 4-PHASE BRAND CRAFTING PROCESS
+              STRUCTURED 4-PHASE BRAND IDENTITY DESIGN PROCESS
             </h2>
             <p className="font-sans text-sm sm:text-base text-[#A6A09A] mt-3 leading-relaxed">
               From market immersion and conceptual exploration to vector precision and production handover.
@@ -439,7 +439,7 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
                 VERIFIED CASE STUDIES
               </span>
               <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
-                SELECTED BRAND IDENTITY WORK
+                SELECTED BRAND IDENTITY DESIGN CASE STUDIES
               </h2>
             </div>
             <a 
@@ -518,7 +518,7 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
               CLARITY &amp; DETAILS
             </span>
             <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
-              FREQUENTLY ASKED QUESTIONS
+              FREQUENTLY ASKED QUESTIONS ABOUT BRAND IDENTITY DESIGN
             </h2>
             <p className="font-sans text-sm sm:text-base text-[#A6A09A] mt-3">
               Direct information on deliverables, ownership rights, and branding methodology.

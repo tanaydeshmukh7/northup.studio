@@ -86,7 +86,7 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
       phase: 'PHASE 02',
       title: 'Editorial UI/UX Design & Interactive Prototyping',
       duration: 'Weeks 2–3',
-      desc: 'We translate your brand identity into monumental web layouts. You receive fully interactive Figma prototypes covering desktop and mobile viewports, typography styling, color contrast, and planned motion behaviors.',
+      desc: 'We translate your brand identity into monumental web layouts. If your visual system is still evolving, our brand identity design service can codify the visual foundation in parallel. You receive fully interactive Figma prototypes covering desktop and mobile viewports, typography styling, color contrast, and planned motion behaviors.',
       deliverables: ['Desktop & mobile Figma designs', 'Interactive click-through prototype', 'Component design system', 'Client review & refinement cycle']
     },
     {
@@ -215,7 +215,7 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
 
           {/* Kicker Tag */}
           <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-6">
-            [ WEB DESIGN &amp; DEVELOPMENT AGENCY INDIA ]
+            [ CUSTOM WEBSITE DESIGN &amp; FRONTEND ENGINEERING ]
           </div>
 
           {/* Single Main H1 */}
@@ -225,7 +225,7 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
 
           {/* Lead Paragraph */}
           <p className="text-base sm:text-xl text-[#A6A09A] max-w-3xl leading-relaxed font-sans mb-8">
-            Northup Studio is an independent web design and development studio crafting high-performance digital flagships for ambitious businesses across India—from Mumbai, Bengaluru, and Delhi NCR to Pune, Hyderabad, and worldwide. We fuse editorial art direction, kinetic micro-interactions, and clean modern code to build websites that rank in organic search and convert visitors into clients.
+            Northup Studio designs and engineers custom, high-performance websites for ambitious businesses, technology studios, and premium consumer brands. We build bespoke digital flagships from scratch using React 18, Next.js, and modern CSS—replacing bloated page builders and generic templates with clean code, sub-second load times, and fluid mobile ergonomics. Every project pairs editorial visual design with structured frontend architecture, giving teams full ownership of their source code, technical SEO foundations, and intuitive content management.
           </p>
 
           {/* Action Button Row */}
@@ -357,7 +357,7 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
               DISCIPLINED EXECUTION
             </span>
             <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
-              OUR 4-PHASE WEB DELIVERY LIFECYCLE
+              STRUCTURED 4-PHASE WEB DESIGN AND DEVELOPMENT PROCESS
             </h2>
             <p className="font-sans text-sm sm:text-base text-[#A6A09A] mt-3 leading-relaxed">
               Structured sprints, transparent staging deployments, and rigorous quality assurance at every touchpoint.
@@ -443,7 +443,7 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
                 VERIFIED OUTCOMES
               </span>
               <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
-                SELECTED WEB DEVELOPMENT WORK
+                SELECTED WEB DESIGN AND DEVELOPMENT CASE STUDIES
               </h2>
             </div>
             <a 
@@ -522,7 +522,7 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
               TRANSPARENT ANSWERS
             </span>
             <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
-              FREQUENTLY ASKED QUESTIONS
+              FREQUENTLY ASKED QUESTIONS ABOUT WEB DESIGN &amp; DEVELOPMENT
             </h2>
             <p className="font-sans text-sm sm:text-base text-[#A6A09A] mt-3">
               Clear specifics regarding our engineering stack, ownership, and studio methodology.
