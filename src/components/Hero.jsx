@@ -200,19 +200,38 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
 
         {/* 
           Single Brand Compass:
-          - Desktop (lg): pinned to right half, centered vertically with 3D tilt
-          - Mobile/Tablet: pinned cleanly below hero text
+          - Desktop (lg+): Centered in right-side visual area, perfectly balanced with left text block
+          - Mobile / Tablet (<lg): Centered cleanly below hero text with mt-auto
         */}
         <motion.div 
           initial={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2, ease: easeCurve }}
-          className="relative lg:absolute lg:right-0 lg:top-0 w-full lg:w-[50%] xl:w-[54%] h-[240px] sm:h-[300px] md:h-[360px] lg:h-full z-10 flex items-center justify-center pointer-events-none mt-auto lg:mt-0"
+          className="pointer-events-none select-none z-10
+            relative w-[100%] max-w-[420px] aspect-[1024/776] mx-auto mt-auto -mb-2 sm:-mb-6
+            lg:mt-0 lg:mb-0 lg:w-[50%] xl:w-[52%] lg:h-full lg:aspect-auto lg:max-w-none
+            lg:absolute lg:right-0 lg:top-0 lg:bottom-0
+            flex items-center justify-center overflow-hidden"
         >
-          <div className="w-full h-full max-w-[420px] aspect-[1024/776] mx-auto mt-auto flex items-center justify-center">
+          <div className="w-full h-full max-h-[460px] xl:max-h-[530px] max-w-[620px] xl:max-w-[700px] flex items-center justify-center p-2 sm:p-4">
             <CompassCanvas className="w-full h-full" />
           </div>
         </motion.div>
+
+        {/* Location Marker: PUNE, INDIA (Lower corner editorial marker) */}
+        <motion.div 
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.85, ease: easeCurve }}
+          className="absolute bottom-3.5 sm:bottom-5 lg:bottom-6 left-5 sm:left-8 lg:left-12 xl:left-14 z-30 pointer-events-none select-none flex items-center gap-1.5 sm:gap-2 text-white/55 font-mono text-[10px] sm:text-[11px] tracking-[0.22em] uppercase"
+        >
+          <span className="text-[#FF4D0A] font-bold">↗</span>
+          <span>PUNE, INDIA</span>
+          <span className="hidden xl:inline text-white/30 text-[9px] font-mono tracking-normal ml-1">[ 18.5204° N, 73.8567° E ]</span>
+        </motion.div>
+
+        {/* Bottom edge padding */}
+        <div className="relative z-10 w-full pb-2" />
 
       </div>
     </section>

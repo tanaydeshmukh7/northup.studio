@@ -9,7 +9,7 @@ export default function CompassCanvas({ className = '' }) {
   const springX = useSpring(mouseX, { stiffness: 80, damping: 22 })
   const springY = useSpring(mouseY, { stiffness: 80, damping: 22 })
 
-  // Very gentle 3D tilt: ±2.5 deg, anchored strictly to bottom center
+  // Very gentle 3D tilt: ±2.5 deg, anchored to center
   const rotateY = useTransform(springX, [0, 1], [-2.5, 2.5])
   const rotateX = useTransform(springY, [0, 1], [2, -2])
 
@@ -26,7 +26,7 @@ export default function CompassCanvas({ className = '' }) {
   }, [mouseX, mouseY])
 
   return (
-    <div className={`relative w-full h-full flex items-end justify-center select-none ${className}`}>
+    <div className={`relative w-full h-full flex items-center justify-center select-none ${className}`}>
       
       {/* Background warm radial glowing aura behind the compass */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -43,9 +43,9 @@ export default function CompassCanvas({ className = '' }) {
           rotateX,
           rotateY,
           transformPerspective: 1200,
-          transformOrigin: 'bottom center'
+          transformOrigin: 'center center'
         }}
-        className="relative z-10 w-full h-full object-contain lg:object-fill object-bottom pointer-events-none select-none drop-shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
+        className="relative z-10 w-full h-full object-contain pointer-events-none select-none drop-shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
       />
 
     </div>
