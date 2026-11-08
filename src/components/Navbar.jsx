@@ -115,7 +115,7 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
           </a>
         </div>
 
-        {/* Right: Language Pill + Get An Estimate Button */}
+        {/* Right: Language Pill + Start Project Button */}
         <div className="hidden sm:flex items-center gap-3">
           {/* Language Selector Pill */}
           <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1c1818] border border-white/15 text-white font-keania text-[13px] tracking-wider">
@@ -128,14 +128,14 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
             <span>ENG</span>
           </div>
 
-          {/* White Get An Estimate Button with double arrow >> */}
+          {/* White Start Project Button with double arrow >> */}
           <button 
             type="button"
-            onClick={() => onOpenContact('Get An Estimate')}
+            onClick={() => onOpenContact('Start Project')}
             data-cursor="hover"
-            className="flex items-center gap-1.5 px-5 py-2 rounded-full bg-white text-black font-keania text-[13px] tracking-wider hover:bg-[#ff7c00] hover:text-white transition-all duration-300 shadow-md active:scale-95"
+            className="flex items-center gap-1.5 px-5 py-2 rounded-full bg-white text-black font-keania text-[13px] tracking-wider hover:bg-[#ff7c00] hover:text-white transition-all duration-300 shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7c00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#181414]"
           >
-            <span>Get An Estimate</span>
+            <span>Start Project</span>
             <span className="font-mono text-xs font-bold leading-none tracking-tighter">»</span>
           </button>
         </div>
@@ -144,10 +144,10 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
         <div className="flex sm:hidden items-center gap-2">
           <button
             type="button"
-            onClick={() => onOpenContact('Get An Estimate')}
-            className="px-3.5 py-1.5 rounded-full bg-white text-black font-keania text-[12px] tracking-wider hover:bg-neutral-200 active:scale-95 shadow-sm"
+            onClick={() => onOpenContact('Start Project')}
+            className="px-3.5 py-1.5 rounded-full bg-white text-black font-keania text-[12px] tracking-wider hover:bg-[#ff7c00] hover:text-white active:scale-95 shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7c00]"
           >
-            Estimate
+            Start Project
           </button>
           <button 
             type="button"
@@ -199,10 +199,10 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
               </div>
               <button 
                 type="button"
-                onClick={() => { setMobileMenuOpen(false); onOpenContact('Get An Estimate'); }}
-                className="px-4 py-2 rounded-full bg-white text-black font-keania text-sm active:scale-95 transition-transform"
+                onClick={() => { setMobileMenuOpen(false); onOpenContact('Start Project'); }}
+                className="px-4 py-2 rounded-full bg-white text-black font-keania text-sm active:scale-95 transition-all duration-200 hover:bg-[#ff7c00] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7c00]"
               >
-                Get An Estimate »
+                Start Project »
               </button>
             </div>
           </motion.div>
