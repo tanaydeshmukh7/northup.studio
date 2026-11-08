@@ -22,7 +22,7 @@ export const SEO_PAGES = {
   '/work/atelier-estates': {
     path: '/work/atelier-estates',
     canonical: `${BASE_PRODUCTION_URL}/work/atelier-estates`,
-    title: 'Atelier Estates — Luxury Real Estate Website Design & Architectural Branding | Northup Studio',
+    title: 'Atelier Estates Website Design | Northup Studio',
     description:
       'Explore the Atelier Estates case study by Northup Studio: bespoke luxury real estate website design, architectural monograph art direction, and private property advisory platform.',
     ogImage: `${BASE_PRODUCTION_URL}/assets/atelier.jpg`,
@@ -44,7 +44,7 @@ export const SEO_PAGES = {
   '/work/arulis-dental-clinic': {
     path: '/work/arulis-dental-clinic',
     canonical: `${BASE_PRODUCTION_URL}/work/arulis-dental-clinic`,
-    title: 'Arulis Dental Clinic — Dental Clinic Branding & Web Design | Northup Studio',
+    title: 'Arulis Dental Clinic Website Design | Northup Studio',
     description:
       'Case study of Arulis Dental Clinic by Northup Studio: comprehensive healthcare brand identity, tactile stationery design, and serene patient-first website development.',
     ogImage: `${BASE_PRODUCTION_URL}/assets/aurelis.jpg`,
@@ -66,7 +66,7 @@ export const SEO_PAGES = {
   '/work/maison-de-sucre': {
     path: '/work/maison-de-sucre',
     canonical: `${BASE_PRODUCTION_URL}/work/maison-de-sucre`,
-    title: 'Maison de Sucre — Artisan Bakery & Patisserie Website Design | Northup Studio',
+    title: 'Maison de Sucre Website Design | Northup Studio',
     description:
       'Discover how Northup Studio designed and engineered the Maison de Sucre digital experience: Parisian pastry aesthetic, bespoke cake showcases, and direct order UX.',
     ogImage: `${BASE_PRODUCTION_URL}/assets/cake-studio.jpg`,
@@ -88,7 +88,7 @@ export const SEO_PAGES = {
   '/work/aurex-performance-club': {
     path: '/work/aurex-performance-club',
     canonical: `${BASE_PRODUCTION_URL}/work/aurex-performance-club`,
-    title: 'AUREX Performance Club — Gym & Athletic Fitness Website Design | Northup Studio',
+    title: 'AUREX Gym Website Design | Northup Studio',
     description:
       'Case study of AUREX Performance Club by Northup Studio: brutalist dark aesthetic, kinetic typography, and high-impact digital storefront for athletic conditioning.',
     ogImage: `${BASE_PRODUCTION_URL}/assets/aurex.jpg`,
@@ -110,7 +110,7 @@ export const SEO_PAGES = {
   '/work/drop-cult': {
     path: '/work/drop-cult',
     canonical: `${BASE_PRODUCTION_URL}/work/drop-cult`,
-    title: 'Drop Cult — Streetwear Brand Website Design & Digital Lookbook | Northup Studio',
+    title: 'Drop Cult Streetwear Website Design | Northup Studio',
     description:
       'Inside Drop Cult by Northup Studio: underground streetwear digital storefront, editorial lookbook layout, and high-energy limited edition drop experience.',
     ogImage: `${BASE_PRODUCTION_URL}/assets/drop-cult.jpg`,
@@ -132,7 +132,7 @@ export const SEO_PAGES = {
   '/services/web-design-development': {
     path: '/services/web-design-development',
     canonical: `${BASE_PRODUCTION_URL}/services/web-design-development`,
-    title: 'Web Design Agency India | Custom Website Development | Northup Studio',
+    title: 'Web Design & Development Agency India | Northup Studio',
     description:
       'Premier web design and custom website development agency in India. We engineer bespoke React & Next.js websites, editorial UI/UX, and high-performance digital experiences for ambitious businesses across India.',
     ogImage: `${BASE_PRODUCTION_URL}/og-image.png`,
@@ -145,7 +145,7 @@ export const SEO_PAGES = {
   '/services/brand-identity-design': {
     path: '/services/brand-identity-design',
     canonical: `${BASE_PRODUCTION_URL}/services/brand-identity-design`,
-    title: 'Brand Identity Design Agency India | Strategic Branding Studio | Northup Studio',
+    title: 'Brand Identity Design Agency India | Northup Studio',
     description:
       'Strategic brand identity design agency in India. We craft distinctive logo systems, curated typography hierarchies, chromatic color systems, and comprehensive brand books for visionary brands across India.',
     ogImage: `${BASE_PRODUCTION_URL}/og-image.png`,
@@ -158,7 +158,7 @@ export const SEO_PAGES = {
   '/services/creative-technology': {
     path: '/services/creative-technology',
     canonical: `${BASE_PRODUCTION_URL}/services/creative-technology`,
-    title: 'Creative Technology Studio India | 3D WebGL & Motion Engineering | Northup Studio',
+    title: 'Creative Technology Studio India | Northup Studio',
     description:
       'Independent creative technology studio in India. We engineer interactive 3D WebGL experiences, Three.js environments, kinetic motion architectures, and bespoke creative code for visionary brands.',
     ogImage: `${BASE_PRODUCTION_URL}/og-image.png`,
@@ -171,7 +171,7 @@ export const SEO_PAGES = {
   '/services/digital-experiences': {
     path: '/services/digital-experiences',
     canonical: `${BASE_PRODUCTION_URL}/services/digital-experiences`,
-    title: 'Digital Experience Design Studio India | UI/UX & Digital Journeys | Northup Studio',
+    title: 'Digital Experience Design Studio | Northup Studio',
     description:
       'Independent digital experience design studio in India. We design end-to-end digital journeys, editorial UI/UX, and immersive interactive brand experiences for businesses across India.',
     ogImage: `${BASE_PRODUCTION_URL}/og-image.png`,
