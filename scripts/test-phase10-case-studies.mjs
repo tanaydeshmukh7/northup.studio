@@ -14,7 +14,7 @@ const distDir = path.resolve('dist')
 
 const verifiedLiveUrls = {
   '/work/atelier-estates': 'https://atelier-estates-alpha.vercel.app/',
-  '/work/arulis-dental-clinic': 'https://aurelis-dental.vercel.app/',
+  '/work/arulis-dental-clinic': null,
   '/work/maison-de-sucre': 'https://maison-de-sucre.vercel.app/',
   '/work/aurex-performance-club': 'https://aurex-gym.vercel.app/',
   '/work/drop-cult': 'https://drop-cult-zeta.vercel.app/'

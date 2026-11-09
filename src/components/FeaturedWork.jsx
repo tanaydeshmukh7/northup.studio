@@ -99,17 +99,27 @@ function StandardProjectCard({
               transition={{ duration: 0.45, delay: 0.15, ease: cardEase }}
               className="flex-shrink-0 self-start lg:self-auto flex items-center"
             >
-              <a
-                href={card.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                aria-label={`Visit ${card.title} live website (opens in new tab)`}
-                className="inline-flex items-center justify-center gap-1.5 h-[34px] px-3.5 sm:px-4 rounded-full bg-[#FF4D0A] hover:bg-[#ff6224] text-white font-mono text-[11px] font-bold uppercase tracking-wider transition-all duration-200 shadow-md hover:shadow-[0_0_16px_rgba(255,77,10,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                <span>Visit Site</span>
-                <ArrowUpRight className="w-3.5 h-3.5 flex-shrink-0" />
-              </a>
+              {card.liveUrl ? (
+                <a
+                  href={card.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  aria-label={`Visit ${card.title} live website (opens in new tab)`}
+                  className="inline-flex items-center justify-center gap-1.5 h-[34px] px-3.5 sm:px-4 rounded-full bg-[#FF4D0A] hover:bg-[#ff6224] text-white font-mono text-[11px] font-bold uppercase tracking-wider transition-all duration-200 shadow-md hover:shadow-[0_0_16px_rgba(255,77,10,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <span>Visit Site</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 flex-shrink-0" />
+                </a>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center justify-center gap-1.5 h-[34px] px-3.5 sm:px-4 rounded-full bg-white/10 text-white/40 font-mono text-[11px] font-bold uppercase tracking-wider select-none border border-white/10 pointer-events-none cursor-default"
+                >
+                  <span>Live Site Soon</span>
+                </span>
+              )}
             </motion.div>
           </div>
         </div>
@@ -178,7 +188,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
       inquiry: 'Project Inquiry: Aurelis',
       cursorText: 'VIEW PROJECT ↗',
       route: '/work/arulis-dental-clinic',
-      liveUrl: 'https://aurelis-dental.vercel.app/',
+      liveUrl: null,
     },
     {
       id: 'cake-studio',
@@ -539,17 +549,27 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                   transition={{ duration: 0.45, delay: 0.18, ease: cardEase }}
                   className="pointer-events-auto self-start sm:self-end"
                 >
-                  <a
-                    href={projects[2].liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    aria-label="Visit Aurelis Dental Clinic live website (opens in new tab)"
-                    className="inline-flex items-center justify-center gap-1.5 h-[36px] sm:h-[40px] px-4 sm:px-5 rounded-full bg-[#FF4D0A] hover:bg-[#ff6224] text-white font-mono text-[11px] sm:text-[13px] font-bold uppercase tracking-wider transition-all duration-200 shadow-lg hover:shadow-[0_0_20px_rgba(255,77,10,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <span>Visit Site</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
-                  </a>
+                  {projects[2].liveUrl ? (
+                    <a
+                      href={projects[2].liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label="Visit Aurelis Dental Clinic live website (opens in new tab)"
+                      className="inline-flex items-center justify-center gap-1.5 h-[36px] sm:h-[40px] px-4 sm:px-5 rounded-full bg-[#FF4D0A] hover:bg-[#ff6224] text-white font-mono text-[11px] sm:text-[13px] font-bold uppercase tracking-wider transition-all duration-200 shadow-lg hover:shadow-[0_0_20px_rgba(255,77,10,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      <span>Visit Site</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
+                    </a>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center justify-center gap-1.5 h-[36px] sm:h-[40px] px-4 sm:px-5 rounded-full bg-white/10 text-white/40 font-mono text-[11px] sm:text-[13px] font-bold uppercase tracking-wider select-none border border-white/10 pointer-events-none cursor-default"
+                    >
+                      <span>Live Site Soon</span>
+                    </span>
+                  )}
                 </motion.div>
 
                 {/* Right: Project Title & Category Pill anchored elegantly */}

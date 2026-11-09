@@ -82,7 +82,6 @@ try {
 
   const verifiedWorkUrls = [
     'https://atelier-estates-alpha.vercel.app/',
-    'https://aurelis-dental.vercel.app/',
     'https://maison-de-sucre.vercel.app/',
     'https://drop-cult-zeta.vercel.app/',
     'https://aurex-gym.vercel.app/'
@@ -95,7 +94,7 @@ try {
   const visitButtons = page.locator('#work a:has-text("Visit Site")')
   const count = await visitButtons.count()
   console.log(`Found ${count} "Visit Site" buttons in Featured Work (Expected 5)`)
-  assert.strictEqual(count, 5, 'Must have exactly 5 "Visit Site" buttons in Featured Work')
+  assert.strictEqual(count, 4, 'Must have exactly 4 "Visit Site" buttons in Featured Work')
 
   for (let i = 0; i < count; i++) {
     const btn = visitButtons.nth(i)

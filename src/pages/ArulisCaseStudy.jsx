@@ -32,7 +32,7 @@ import Footer from '../components/Footer'
  * If left empty (""), the UI automatically renders an elegant "COMING SOON" placeholder.
  * =============================================================================
  */
-const ARULIS_LIVE_URL = "https://aurelis-dental.vercel.app/"
+const ARULIS_LIVE_URL = ""
 
 export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
   const shouldReduceMotion = useReducedMotion()
@@ -237,30 +237,44 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
             className="pt-2 pb-6"
           >
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 flex-wrap">
-              <a
-                href={ARULIS_LIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit live Aurelis Dental Clinic website (opens in a new tab)"
-                data-cursor="hover"
-                className="group relative inline-flex items-center justify-between sm:justify-start gap-4 px-8 py-4 sm:py-4.5 rounded-full bg-[#0F3D2E] text-white hover:bg-[#FF4D0A] shadow-[0_12px_32px_rgba(15,61,46,0.25)] hover:shadow-[0_16px_40px_rgba(255,77,10,0.35)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-2 active:scale-[0.98]"
-              >
-                <div className="flex items-center gap-3">
+              {isLiveUrlValid ? (
+                <a
+                  href={ARULIS_LIVE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit live Arulis Dental Clinic website (opens in a new tab)"
+                  data-cursor="hover"
+                  className="group relative inline-flex items-center justify-between sm:justify-start gap-4 px-8 py-4 sm:py-4.5 rounded-full bg-[#0F3D2E] text-white hover:bg-[#FF4D0A] shadow-[0_12px_32px_rgba(15,61,46,0.25)] hover:shadow-[0_16px_40px_rgba(255,77,10,0.35)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-2 active:scale-[0.98]"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="relative flex h-2.5 w-2.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF37]"></span>
+                    </span>
+                    <span className="font-mono text-[12px] sm:text-[13px] font-bold tracking-widest uppercase text-white">
+                      Visit Live Website ↗
+                    </span>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 text-[#D4AF37] group-hover:text-white" />
+                </a>
+              ) : (
+                <div
+                  aria-disabled="true"
+                  className="inline-flex items-center gap-3 px-7 py-3.5 sm:py-4 rounded-full bg-[#0F3D2E]/10 border border-[#0F3D2E]/20 text-[#0F3D2E] select-none cursor-default"
+                >
                   <span className="relative flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF37]"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF37]" />
                   </span>
-                  <span className="font-mono text-[12px] sm:text-[13px] font-bold tracking-widest uppercase text-white">
-                    Visit Live Website ↗
+                  <span className="font-mono text-[12px] sm:text-[13px] font-bold tracking-widest uppercase text-[#0F3D2E]">
+                    Live Website — Coming Soon
                   </span>
                 </div>
-                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 text-[#D4AF37] group-hover:text-white" />
-              </a>
+              )}
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-[#718096] font-mono text-[11px] sm:text-[12px]">
                 <span className="italic text-[#4A5568] font-medium">“Quiet luxury meets clinical precision.”</span>
-                <span className="hidden sm:inline text-black/25">&middot;</span>
-                <span className="text-[#0F3D2E] font-medium tracking-tight">aurelis-dental.vercel.app</span>
+                
               </div>
             </div>
           </motion.div>
@@ -1233,16 +1247,18 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
                 ← BACK TO ALL WORK
               </a>
 
-              <a
-                href={ARULIS_LIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit live Aurelis Dental Clinic website (opens in a new tab)"
-                data-cursor="hover"
-                className="px-6 py-3.5 rounded-full bg-[#0F3D2E] hover:bg-[#FF4D0A] text-white font-mono text-[12px] font-bold tracking-wider uppercase transition-all duration-300 shadow-md active:scale-95 flex items-center gap-2"
-              >
-                <span>Visit Live Website ↗</span>
-              </a>
+              {isLiveUrlValid && (
+                <a
+                  href={ARULIS_LIVE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit live Arulis Dental Clinic website (opens in a new tab)"
+                  data-cursor="hover"
+                  className="px-6 py-3.5 rounded-full bg-[#0F3D2E] hover:bg-[#FF4D0A] text-white font-mono text-[12px] font-bold tracking-wider uppercase transition-all duration-300 shadow-md active:scale-95 flex items-center gap-2"
+                >
+                  <span>Visit Live Website ↗</span>
+                </a>
+              )}
 
               <a
                 href="/work/maison-de-sucre"
