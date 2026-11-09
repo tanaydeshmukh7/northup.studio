@@ -469,11 +469,11 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
           </div>
 
           {/* Main Visual Viewport */}
-          <div className="relative w-full bg-[#1F1C1B] min-h-[480px] sm:min-h-[620px] lg:min-h-[720px] flex items-center justify-center overflow-hidden">
+          <div className="relative w-full bg-[#1F1C1B] sm:min-h-[620px] lg:min-h-[720px] flex items-center justify-center overflow-hidden">
             
             {heroMode === 'interactive' ? (
               /* Real Interactive Iframe */
-              <div className="relative w-full h-[520px] sm:h-[680px] lg:h-[760px] bg-[#FAF6F0]">
+              <div className="relative w-full h-[420px] sm:h-[680px] lg:h-[760px] bg-[#FAF6F0]">
                 {iframeLoading && (
                   <div className="absolute inset-0 bg-[#252321] flex flex-col items-center justify-center text-white z-10 space-y-3">
                     <div className="w-8 h-8 rounded-full border-2 border-[#B87F83] border-t-transparent animate-spin" />
@@ -503,13 +503,13 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
                 <img
                   src="/assets/cake-studio.jpg"
                   alt="Maison de Sucre Bespoke Artisan Cake Studio Website"
-                  className="w-full h-auto object-cover max-h-[780px]"
+                  className="w-full h-auto object-contain sm:object-cover sm:max-h-[780px]"
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/25 pointer-events-none" />
+                <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/25 pointer-events-none" />
 
-                {/* Overlaid Badges */}
-                <div className="absolute bottom-6 sm:bottom-10 left-6 sm:left-10 right-6 sm:right-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white z-10">
+                {/* Overlaid Badges - Desktop Only */}
+                <div className="hidden sm:flex absolute bottom-6 sm:bottom-10 left-6 sm:left-10 right-6 sm:right-10 flex-col sm:flex-row sm:items-end justify-between gap-4 text-white z-10">
                   <div>
                     <span className="font-mono text-[10px] sm:text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[#E8C9C8] inline-block mb-2">
                       EDIBLE ART · WEDDINGS &amp; CELEBRATIONS
@@ -533,6 +533,29 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
               </div>
             )}
 
+          </div>
+
+          {/* Mobile Title & Action Panel */}
+          <div className="sm:hidden px-5 py-4 bg-[#231F1E] border-t border-white/10 flex flex-col gap-3 text-white">
+            <div className="space-y-1.5">
+              <span className="font-mono text-[10px] tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[#E8C9C8] inline-block">
+                EDIBLE ART · WEDDINGS &amp; CELEBRATIONS
+              </span>
+              <h2 className="font-playfair text-[22px] leading-snug text-[#F7F3EC]">
+                Maison de Sucre Atelier
+              </h2>
+            </div>
+
+            <a
+              href={MAISON_LIVE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="hover"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#B87F83] hover:bg-[#A36D71] text-white font-mono text-[11px] font-bold tracking-wider uppercase transition-all shadow-md active:scale-95"
+            >
+              <span>OPEN LIVE SITE</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
 
           {/* Project Details Strip (4 Meta Fields from prompt) */}

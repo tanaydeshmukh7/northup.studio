@@ -277,37 +277,63 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
           transition={{ duration: 0.8, delay: 0.28, ease: "easeOut" }}
           className="relative rounded-[28px] sm:rounded-[40px] overflow-hidden bg-[#181413] border border-black/15 shadow-[0_24px_70px_rgba(15,61,46,0.18)]"
         >
-          <img
-            src="/assets/aurelis.jpg"
-            alt="Arulis Dental Clinic Flagship Website Experience on Studio Display"
-            className="w-full h-auto object-cover max-h-[820px]"
-            loading="eager"
-          />
-
-          {/* Vignette Layer */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30 pointer-events-none" />
-
-          {/* Architectural HUD Overlay */}
-          <div className="absolute top-4 sm:top-8 left-4 sm:left-8 right-4 sm:right-8 flex items-center justify-between pointer-events-none text-white z-10">
-            <span className="font-mono text-[10px] sm:text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[#D4AF37]">
+          {/* Mobile Eyebrow Bar */}
+          <div className="flex sm:hidden items-center justify-between px-4 py-3 bg-[#141211] border-b border-white/10 text-white">
+            <span className="font-mono text-[10px] tracking-widest uppercase px-2.5 py-1 rounded-full bg-black/60 border border-white/15 text-[#D4AF37]">
               FLAGSHIP DIGITAL SANCTUARY
             </span>
-            <span className="font-mono text-[10px] sm:text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white/80 hidden sm:inline-block">
-              5K STUDIO DISPLAY · NEXT.JS / REACT
+            <span className="font-mono text-[10px] tracking-wider uppercase text-white/60">
+              5K STUDIO DISPLAY
             </span>
           </div>
 
-          {/* Bottom Caption */}
-          <div className="absolute bottom-6 sm:bottom-10 left-6 sm:left-10 right-6 sm:right-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white z-10">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[#D4AF37] font-mono text-[11px] font-semibold tracking-wider uppercase mb-2">
-                <span>DIGITAL ARCHITECTURE · KOREGAON PARK</span>
+          {/* Visual Container */}
+          <div className="relative w-full bg-[#181413]">
+            <img
+              src="/assets/aurelis.jpg"
+              alt="Arulis Dental Clinic Flagship Website Experience on Studio Display"
+              className="w-full h-auto object-contain sm:object-cover sm:max-h-[820px]"
+              loading="eager"
+            />
+
+            {/* Vignette Layer - Desktop Only */}
+            <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30 pointer-events-none" />
+
+            {/* Architectural HUD Overlay - Desktop Only */}
+            <div className="hidden sm:flex absolute top-4 sm:top-8 left-4 sm:left-8 right-4 sm:right-8 items-center justify-between pointer-events-none text-white z-10">
+              <span className="font-mono text-[10px] sm:text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[#D4AF37]">
+                FLAGSHIP DIGITAL SANCTUARY
+              </span>
+              <span className="font-mono text-[10px] sm:text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white/80">
+                5K STUDIO DISPLAY · NEXT.JS / REACT
+              </span>
+            </div>
+
+            {/* Bottom Caption - Desktop Only */}
+            <div className="hidden sm:flex absolute bottom-6 sm:bottom-10 left-6 sm:left-10 right-6 sm:right-10 flex-col sm:flex-row sm:items-end justify-between gap-4 text-white z-10">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[#D4AF37] font-mono text-[11px] font-semibold tracking-wider uppercase mb-2">
+                  <span>DIGITAL ARCHITECTURE · KOREGAON PARK</span>
+                </div>
+                <p className="font-playfair text-[24px] sm:text-[36px] leading-tight">
+                  Confidence Begins with Your Smile.
+                </p>
               </div>
-              <p className="font-playfair text-[24px] sm:text-[36px] leading-tight">
-                Confidence Begins with Your Smile.
+              <p className="font-mono text-[11px] sm:text-[12px] text-white/70 max-w-[360px] text-left sm:text-right">
+                FIG. 01 — The digital flagship mirrors the serene, unhurried atmosphere of the clinic with generous whitespace and clear clinical hierarchy.
               </p>
             </div>
-            <p className="font-mono text-[11px] sm:text-[12px] text-white/70 max-w-[360px] text-left sm:text-right">
+          </div>
+
+          {/* Mobile Dedicated Information Card */}
+          <div className="sm:hidden p-5 bg-[#141211] border-t border-white/10 text-white space-y-3">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 text-[#D4AF37] font-mono text-[10px] font-semibold tracking-wider uppercase">
+              <span>DIGITAL ARCHITECTURE · KOREGAON PARK</span>
+            </div>
+            <h3 className="font-playfair text-[22px] leading-snug text-white">
+              Confidence Begins with Your Smile.
+            </h3>
+            <p className="font-mono text-[11.5px] leading-relaxed text-white/75">
               FIG. 01 — The digital flagship mirrors the serene, unhurried atmosphere of the clinic with generous whitespace and clear clinical hierarchy.
             </p>
           </div>
@@ -494,25 +520,41 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
           Italian marble wall with halo-lit brass letterforms
         */}
         <div className="relative rounded-[28px] sm:rounded-[36px] overflow-hidden bg-[#0A241B] border border-black/10 shadow-[0_20px_60px_rgba(15,61,46,0.18)] mb-14">
-          <img
-            src="/assets/arulis/aurelis-reception.png"
-            alt="Arulis Dental Clinic Architectural Reception with Illuminated Brass Logo"
-            className="w-full h-auto object-cover max-h-[760px]"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+          <div className="relative w-full">
+            <img
+              src="/assets/arulis/aurelis-reception.png"
+              alt="Arulis Dental Clinic Architectural Reception with Illuminated Brass Logo"
+              className="w-full h-auto object-contain sm:object-cover sm:max-h-[760px]"
+              loading="lazy"
+            />
+            {/* Desktop Vignette */}
+            <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
 
-          {/* Floating Caption Overlay */}
-          <div className="absolute bottom-6 sm:bottom-10 left-6 sm:left-10 right-6 sm:right-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[#D4AF37] font-mono text-[11px] font-semibold tracking-wider uppercase mb-2">
-                <span>SPATIAL APPLICATION · KOREGAON PARK CLINIC</span>
+            {/* Floating Caption Overlay - Desktop Only */}
+            <div className="hidden sm:flex absolute bottom-6 sm:bottom-10 left-6 sm:left-10 right-6 sm:right-10 flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[#D4AF37] font-mono text-[11px] font-semibold tracking-wider uppercase mb-2">
+                  <span>SPATIAL APPLICATION · KOREGAON PARK CLINIC</span>
+                </div>
+                <h3 className="font-playfair text-[24px] sm:text-[34px] leading-tight">
+                  Architectural Serenity &amp; Backlit Brass Identity
+                </h3>
               </div>
-              <h3 className="font-playfair text-[24px] sm:text-[34px] leading-tight">
-                Architectural Serenity &amp; Backlit Brass Identity
-              </h3>
+              <p className="font-mono text-[11px] sm:text-[12px] text-white/70 max-w-[340px] text-left sm:text-right">
+                FIG. 02 — The primary reception wall combines bookmatched Italian marble with warm halo-lit brass letterforms, setting an immediate tone of calm authority.
+              </p>
             </div>
-            <p className="font-mono text-[11px] sm:text-[12px] text-white/70 max-w-[340px] text-left sm:text-right">
+          </div>
+
+          {/* Mobile Dedicated Information Card */}
+          <div className="sm:hidden p-5 bg-[#071E16] border-t border-white/10 text-white space-y-3">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 text-[#D4AF37] font-mono text-[10px] font-semibold tracking-wider uppercase">
+              <span>SPATIAL APPLICATION · KOREGAON PARK CLINIC</span>
+            </div>
+            <h3 className="font-playfair text-[20px] leading-snug text-white">
+              Architectural Serenity &amp; Backlit Brass Identity
+            </h3>
+            <p className="font-mono text-[11.5px] leading-relaxed text-white/75">
               FIG. 02 — The primary reception wall combines bookmatched Italian marble with warm halo-lit brass letterforms, setting an immediate tone of calm authority.
             </p>
           </div>

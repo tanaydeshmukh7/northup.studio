@@ -410,8 +410,8 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
                 className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.01]"
               />
 
-              {/* Editorial Stamp Overlay */}
-              <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 bg-[#242522]/90 backdrop-blur-md border border-white/20 px-4 py-3 font-mono text-[11px] text-[#F1EFE8] max-w-[280px] sm:max-w-[340px]">
+              {/* Editorial Stamp Overlay - Desktop Only */}
+              <div className="hidden sm:block absolute bottom-4 left-4 sm:bottom-6 sm:left-6 bg-[#242522]/90 backdrop-blur-md border border-white/20 px-4 py-3 font-mono text-[11px] text-[#F1EFE8] max-w-[280px] sm:max-w-[340px]">
                 <div className="flex items-center justify-between text-[#D8FF00] font-bold mb-1">
                   <span>FIG. 01 — HERO SPREAD</span>
                   <span>100% LIVE</span>
@@ -421,7 +421,7 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
                 </p>
               </div>
 
-              {/* Barcode Graphic on Right */}
+              {/* Barcode Graphic on Right - Desktop Only */}
               <div className="hidden sm:flex absolute bottom-6 right-6 flex-col items-end gap-1 bg-[#242522]/90 backdrop-blur-md border border-white/20 px-3 py-2 font-mono text-[9px] text-[#C9C7BF]">
                 <div className="h-6 w-24 flex items-stretch gap-[2px]">
                   <span className="w-1 bg-white" />
@@ -435,6 +435,21 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
                   <span className="w-[1px] bg-white" />
                   <span className="w-[2px] bg-white" />
                 </div>
+                <span>DC-ARCHIVE-2026</span>
+              </div>
+            </div>
+
+            {/* Mobile Editorial Stamp Panel */}
+            <div className="sm:hidden p-4 bg-[#181917] border-t border-white/10 font-mono text-[11px] text-[#F1EFE8]">
+              <div className="flex items-center justify-between text-[#D8FF00] font-bold mb-1.5">
+                <span>FIG. 01 — HERO SPREAD</span>
+                <span className="px-2 py-0.5 bg-white/10 text-[10px]">100% LIVE</span>
+              </div>
+              <p className="text-[11px] text-[#C9C7BF] leading-relaxed">
+                High-contrast typography, interactive cart slide-over, and heavyweight catalog navigation.
+              </p>
+              <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-[9px] text-[#777B61]">
+                <span>NORTHUP PRODUCTION</span>
                 <span>DC-ARCHIVE-2026</span>
               </div>
             </div>

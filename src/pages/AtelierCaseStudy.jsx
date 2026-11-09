@@ -401,11 +401,11 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
           </div>
 
           {/* Preview Viewport Canvas */}
-          <div className="relative w-full bg-[#12100F] min-h-[500px] sm:min-h-[660px] lg:min-h-[760px] flex items-center justify-center overflow-hidden">
+          <div className="relative w-full bg-[#12100F] sm:min-h-[660px] lg:min-h-[760px] flex items-center justify-center overflow-hidden">
             
             {previewMode === 'interactive' ? (
               /* REAL INTERACTIVE EMBEDDED IFRAME */
-              <div className="relative w-full h-[520px] sm:h-[680px] lg:h-[780px] bg-white">
+              <div className="relative w-full h-[420px] sm:h-[680px] lg:h-[780px] bg-white">
                 
                 {iframeLoading && (
                   <div className="absolute inset-0 bg-[#171514] flex flex-col items-center justify-center text-white z-10 space-y-3">
@@ -437,13 +437,13 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
                 <img
                   src="/assets/atelier.jpg"
                   alt="Atelier Estates luxury real estate digital platform showcase on desktop display"
-                  className="w-full h-auto object-cover max-h-[820px]"
+                  className="w-full h-auto object-contain sm:object-cover sm:max-h-[820px]"
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30 pointer-events-none" />
+                <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30 pointer-events-none" />
 
-                {/* Interactive Menu Trigger Overlay */}
-                <div className="absolute top-4 sm:top-8 left-4 sm:left-8 right-4 sm:right-8 flex items-center justify-between text-white z-10">
+                {/* Interactive Menu Trigger Overlay - Desktop Only */}
+                <div className="hidden sm:flex absolute top-4 sm:top-8 left-4 sm:left-8 right-4 sm:right-8 items-center justify-between text-white z-10">
                   <span className="font-mono text-[10px] sm:text-[11px] tracking-widest uppercase px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[#D8CDBC]">
                     5K MONOGRAPH ARCHIVE
                   </span>

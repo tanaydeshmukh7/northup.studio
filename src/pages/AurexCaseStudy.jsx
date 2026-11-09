@@ -416,11 +416,11 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
               className="w-full h-full object-cover object-top"
               loading="eager"
             />
-            {/* Fine Technical Gridlines */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090A09]/80 via-transparent to-transparent pointer-events-none" />
+            {/* Fine Technical Gridlines - Desktop Only */}
+            <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#090A09]/80 via-transparent to-transparent pointer-events-none" />
 
-            {/* Overlaid Editorial Watermark */}
-            <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pointer-events-none">
+            {/* Overlaid Editorial Watermark - Desktop Only */}
+            <div className="hidden sm:flex absolute bottom-6 left-6 right-6 flex-col sm:flex-row sm:items-end justify-between gap-4 pointer-events-none">
               <div className="space-y-1">
                 <span className="font-mono text-[10px] text-[#C6FF00] tracking-widest uppercase font-bold bg-[#090A09]/80 px-2.5 py-1 inline-block">
                   LIVE ARTIFACT // RUNTIME CAPTURE
@@ -433,6 +433,21 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
               <div className="font-mono text-[11px] text-white/60 bg-[#090A09]/90 px-3 py-1.5 border border-white/10 pointer-events-auto">
                 <span className="text-[#C6FF00] font-bold">100% VERIFIED</span> &middot; ZERO MOCKUP FABRICATION
               </div>
+            </div>
+          </div>
+
+          {/* Mobile Watermark & Metadata Strip */}
+          <div className="sm:hidden p-4 bg-[#090A09] border-t border-white/10 flex flex-col gap-2.5">
+            <div className="space-y-1">
+              <span className="font-mono text-[9.5px] text-[#C6FF00] tracking-widest uppercase font-bold bg-white/5 border border-[#C6FF00]/30 px-2 py-0.5 inline-block">
+                LIVE ARTIFACT // RUNTIME CAPTURE
+              </span>
+              <div className="font-anton text-[22px] text-[#F2F2EC] uppercase tracking-wide leading-tight">
+                STRENGTH &amp; PERFORMANCE TRAINING
+              </div>
+            </div>
+            <div className="font-mono text-[10.5px] text-white/60 bg-white/5 px-3 py-1 border border-white/10 self-start">
+              <span className="text-[#C6FF00] font-bold">100% VERIFIED</span> &middot; ZERO MOCKUP FABRICATION
             </div>
           </div>
         </motion.div>
@@ -627,7 +642,7 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
             
             {/* Left Side: Striking Athletic Imagery with Brutalist Cropping */}
             <RevealBlock className="lg:col-span-7 flex flex-col justify-between" delay={0.1}>
-              <div className="relative h-full min-h-[460px] sm:min-h-[580px] bg-[#151715] border border-white/10 overflow-hidden group">
+              <div className="relative h-full min-h-[300px] sm:min-h-[580px] bg-[#151715] border border-white/10 overflow-hidden group">
                 <img
                   src="/assets/aurex/desktop-hero.png"
                   alt="AUREX Athletic Visual Tension"
@@ -636,16 +651,16 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#090A09] via-transparent to-black/30 pointer-events-none" />
 
                 {/* Acid Lime Crosshair Overlay Elements */}
-                <div className="absolute top-6 left-6 font-mono text-[10px] text-[#C6FF00] tracking-widest uppercase bg-[#090A09]/90 px-3 py-1 border border-[#C6FF00]/40">
+                <div className="absolute top-4 sm:top-6 left-4 sm:left-6 font-mono text-[9.5px] sm:text-[10px] text-[#C6FF00] tracking-widest uppercase bg-[#090A09]/90 px-2.5 sm:px-3 py-1 border border-[#C6FF00]/40">
                   FIG. 03.A // VISUAL TENSION
                 </div>
 
-                <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between font-mono text-[11px]">
+                <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 flex items-end justify-between font-mono text-[11px]">
                   <div>
-                    <span className="text-[#C6FF00] text-[48px] sm:text-[64px] font-anton leading-none block">
+                    <span className="text-[#C6FF00] text-[36px] sm:text-[64px] font-anton leading-none block">
                       RAW
                     </span>
-                    <span className="text-white/60 uppercase tracking-widest block">
+                    <span className="text-white/60 text-[10px] sm:text-[11px] uppercase tracking-widest block">
                       HIGH-CONTRAST ATHLETIC MINIMALISM
                     </span>
                   </div>
