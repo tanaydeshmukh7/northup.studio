@@ -181,7 +181,7 @@ export default function Ticker({ onOpenContact, onNavigate }) {
 
             {/* Service Name */}
             <span
-              className={`font-hammer text-[22px] sm:text-[30px] lg:text-[36px] font-bold tracking-tight leading-none whitespace-nowrap transition-colors duration-300 ${
+              className={`font-hammer text-[22px] sm:text-[30px] lg:text-[36px] xl:text-[42px] font-bold tracking-tight leading-none whitespace-nowrap transition-colors duration-300 ${
                 service.highlighted ? 'text-[#FF4D0A]' : 'text-[#0B0908]'
               } group-hover/item:text-[#FF4D0A]`}
             >
@@ -216,7 +216,7 @@ export default function Ticker({ onOpenContact, onNavigate }) {
       ref={sectionRef}
       id="capabilities"
       aria-label="Northup Studio Capabilities & Services"
-      className="relative bg-white pt-10 sm:pt-14 lg:pt-16 pb-10 sm:pb-14 lg:pb-16 overflow-hidden select-none border-b border-black/[0.06]"
+      className="relative bg-white pt-10 sm:pt-14 lg:pt-16 xl:pt-20 pb-10 sm:pb-14 lg:pb-16 xl:pb-20 overflow-hidden select-none border-b border-black/[0.06]"
     >
       {/* Scroll-Triggered Editorial Header Reveal */}
       <motion.div
@@ -224,7 +224,7 @@ export default function Ticker({ onOpenContact, onNavigate }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 mb-5 sm:mb-7"
+        className="max-w-[1720px] 2xl:max-w-[1820px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-5 sm:mb-7 xl:mb-9"
       >
         {/* Top Meta Row */}
         <div className="flex items-center justify-between gap-4 mb-2.5 sm:mb-3">
@@ -243,12 +243,12 @@ export default function Ticker({ onOpenContact, onNavigate }) {
 
         {/* Section Title & Supporting Narrative */}
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 sm:gap-6">
-          <div className="font-mono text-[26px] xs:text-[30px] sm:text-[36px] lg:text-[42px] font-bold text-[#0B0908] tracking-tight leading-none">
+          <div className="font-mono text-[26px] xs:text-[30px] sm:text-[36px] lg:text-[42px] xl:text-[48px] font-bold text-[#0B0908] tracking-tight leading-none">
             <span className="text-[#FF4D0A]">{'{'}</span>
             <span>Moving forward</span>
             <span className="text-[#FF4D0A]">{'}'}</span>
           </div>
-          <p className="font-mono text-[11px] sm:text-[13px] text-[#706863] max-w-[480px] leading-relaxed">
+          <p className="font-mono text-[11px] sm:text-[13px] xl:text-[14px] text-[#706863] max-w-[480px] xl:max-w-[560px] leading-relaxed">
             Multi-disciplinary creative direction, web architecture, and brand systems engineered to scale ambitious businesses across India.
           </p>
         </div>
@@ -299,7 +299,7 @@ export default function Ticker({ onOpenContact, onNavigate }) {
       </div>
 
       {/* Bottom Row: Magnetic CTA & Editorial Status Strip */}
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="max-w-[1720px] 2xl:max-w-[1820px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mt-6 sm:mt-8 xl:mt-10 flex flex-col sm:flex-row items-center justify-between gap-4">
         {/* Understated Magnetic CTA */}
         <MagneticServicesCTA onNavigate={onNavigate} isTouchDevice={isTouchDevice} />
 

@@ -159,11 +159,11 @@ export default function FooterCompass({ containerRef }) {
   return (
     <div 
       ref={groundRef} 
-      className="relative z-10 w-full h-[180px] sm:h-[220px] lg:h-[240px] flex items-end justify-center pointer-events-none select-none my-3 sm:my-5"
+      className="relative z-10 w-full h-[180px] sm:h-[220px] lg:h-[250px] xl:h-[290px] 2xl:h-[330px] flex items-end justify-center pointer-events-none select-none my-3 sm:my-5 xl:my-7"
     >
       {/* 1. Overhead Ambient Atmospheric Glow */}
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[480px] lg:w-[600px] h-[190px] sm:h-[230px] rounded-full pointer-events-none select-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[480px] lg:w-[600px] xl:w-[740px] h-[190px] sm:h-[230px] xl:h-[280px] rounded-full pointer-events-none select-none"
         style={{
           background: 'radial-gradient(circle at center, rgba(255, 77, 10, 0.22) 0%, rgba(171, 20, 0, 0.08) 45%, transparent 75%)',
           filter: 'blur(50px)',
@@ -171,7 +171,7 @@ export default function FooterCompass({ containerRef }) {
       />
 
       {/* 2. Horizon Ground Plane Line */}
-      <div className="absolute bottom-1 left-1/2 -translate-x-1/2 w-[240px] sm:w-[400px] lg:w-[540px] h-px bg-gradient-to-r from-transparent via-[#FF4D0A]/35 to-transparent pointer-events-none" />
+      <div className="absolute bottom-1 left-1/2 -translate-x-1/2 w-[240px] sm:w-[400px] lg:w-[540px] xl:w-[680px] h-px bg-gradient-to-r from-transparent via-[#FF4D0A]/35 to-transparent pointer-events-none" />
 
       {/* 3. Warm Burnt-Orange Ground Reflection & Floor Halo */}
       <motion.div 
@@ -180,7 +180,7 @@ export default function FooterCompass({ containerRef }) {
           background: 'radial-gradient(ellipse at center, rgba(255, 77, 10, 0.48) 0%, rgba(200, 30, 0, 0.2) 42%, transparent 72%)',
           filter: 'blur(7px)',
         }}
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[280px] sm:w-[380px] lg:w-[480px] h-[36px] sm:h-[48px] rounded-[100%] pointer-events-none select-none"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[280px] sm:w-[380px] lg:w-[480px] xl:w-[580px] h-[36px] sm:h-[48px] xl:h-[56px] rounded-[100%] pointer-events-none select-none"
       />
 
       {/* 4. Dynamic Physical Contact Shadow */}
@@ -190,7 +190,7 @@ export default function FooterCompass({ containerRef }) {
           scaleX: shouldReduceMotion ? 1 : shadowScale,
           scaleY: shouldReduceMotion ? 1 : shadowScale,
         }}
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[190px] sm:w-[250px] lg:w-[290px] h-[18px] sm:h-[24px] rounded-[100%] bg-black/95 blur-[4px] pointer-events-none select-none"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[190px] sm:w-[250px] lg:w-[290px] xl:w-[360px] h-[18px] sm:h-[24px] xl:h-[28px] rounded-[100%] bg-black/95 blur-[4px] pointer-events-none select-none"
       />
 
       {/* 5. Touchdown Shockwave Pulse Ring */}
@@ -200,7 +200,7 @@ export default function FooterCompass({ containerRef }) {
             opacity: shockwaveOpacity,
             scale: shockwaveScale,
           }}
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[170px] sm:w-[230px] lg:w-[270px] h-[20px] sm:h-[26px] rounded-[100%] border border-[#FF4D0A] shadow-[0_0_24px_rgba(255,77,10,0.85)] pointer-events-none select-none"
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[170px] sm:w-[230px] lg:w-[270px] xl:w-[330px] h-[20px] sm:h-[26px] xl:h-[30px] rounded-[100%] border border-[#FF4D0A] shadow-[0_0_24px_rgba(255,77,10,0.85)] pointer-events-none select-none"
         />
       )}
 
@@ -215,7 +215,7 @@ export default function FooterCompass({ containerRef }) {
           y: shouldReduceMotion ? 0 : y,
           rotate: shouldReduceMotion ? 0 : rotate,
           opacity: shouldReduceMotion ? 1 : compassOpacity,
-          width: 'clamp(170px, 18vw, 240px)',
+          width: 'clamp(170px, 17vw, 310px)',
           aspectRatio: '1024 / 776',
         }}
         className="relative z-20 pointer-events-none select-none flex items-end justify-center mb-0.5 drop-shadow-[0_16px_36px_rgba(0,0,0,0.75)]"

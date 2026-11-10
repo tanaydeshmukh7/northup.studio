@@ -139,7 +139,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
         TOP STICKY BREADCRUMB / BACK-TO-WORK NAVIGATION BAR
         ========================================================================
       */}
-      <nav aria-label="Breadcrumb" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-12">
+      <nav aria-label="Breadcrumb" className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-8 sm:mb-12">
         <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-b border-black/10">
           
           {/* Back button */}
@@ -170,7 +170,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
         SECTION 01 — CINEMATIC HERO: DUAL DISCIPLINE FLAGSHIP
         ========================================================================
       */}
-      <header className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24">
+      <header className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-16 sm:mb-24">
         
         {/* Editorial Eyebrow & Hero Title */}
         <div className="max-w-[1100px] mb-8 sm:mb-12">
@@ -360,7 +360,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
         SECTION 02 — PROJECT OVERVIEW & SCOPE ARCHITECTURE
         ========================================================================
       */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28">
+      <section className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-20 sm:mb-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           
           {/* Strategic Narrative (lg:col-span-8) */}
@@ -512,7 +512,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
         SECTION 03 — BRAND IDENTITY & ARCHITECTURAL PRESENCE
         ========================================================================
       */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28">
+      <section className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-20 sm:mb-28">
         
         {/* Section Header */}
         <div className="max-w-[800px] mb-12 sm:mb-16">
@@ -806,7 +806,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
         A deliberate editorial bridge connecting physical luxury to web precision
         ========================================================================
       */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 my-20 sm:my-28">
+      <section className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 my-20 sm:my-28">
         <div className="relative rounded-[28px] sm:rounded-[36px] bg-[#0A241B] text-white p-8 sm:p-16 lg:p-20 overflow-hidden border border-[#0F3D2E]/30 shadow-2xl">
           
           {/* Subtle champagne radial aura */}
@@ -855,7 +855,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
         Showcasing Northup Studio's end-to-end design and code execution
         ========================================================================
       */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28">
+      <section className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-20 sm:mb-28">
         
         {/* Section Header */}
         <div className="max-w-[800px] mb-12 sm:mb-16">
@@ -1032,7 +1032,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
         Central configuration driven via ARULIS_LIVE_URL constant
         ========================================================================
       */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 my-20 sm:my-28">
+      <section className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 my-20 sm:my-28">
         <div className="p-8 sm:p-14 lg:p-16 rounded-[28px] sm:rounded-[36px] bg-white border border-black/10 shadow-lg relative overflow-hidden">
           
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
@@ -1111,7 +1111,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
         Combining the strongest assets from brand identity, collateral, and web
         ========================================================================
       */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28">
+      <section className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-20 sm:mb-28">
         
         {/* Gallery Header */}
         <div className="max-w-[800px] mb-12 sm:mb-16">
@@ -1210,7 +1210,7 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
         SECTION 10 — CLOSING EDITORIAL & NEXT PROJECT ROUTING
         ========================================================================
       */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24">
+      <section className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-16 sm:mb-24">
         <div className="p-8 sm:p-16 rounded-[28px] sm:rounded-[36px] bg-[#15100E] text-white border border-white/10 shadow-2xl relative overflow-hidden">
           
           {/* Ambient burnt orange aura */}

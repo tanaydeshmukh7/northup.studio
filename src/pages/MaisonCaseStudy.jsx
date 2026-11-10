@@ -201,7 +201,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
         TOP BREADCRUMB & DIRECT LIVE SITE BAR
         ========================================================================
       */}
-      <nav aria-label="Breadcrumb" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-12">
+      <nav aria-label="Breadcrumb" className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-8 sm:mb-12">
         <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-b border-[#252321]/10">
           
           {/* Back to work */}
@@ -254,7 +254,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
         - Prominent Primary Live Website CTA (within first viewport)
         ========================================================================
       */}
-      <header className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24">
+      <header className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-16 sm:mb-24">
         
         <div className="max-w-[1100px] mb-8 sm:mb-12">
           
@@ -609,7 +609,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
         - Compact labels, typography, fine dividers
         ========================================================================
       */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28">
+      <section className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-20 sm:mb-28">
         <div className="p-8 sm:p-14 lg:p-16 rounded-[28px] sm:rounded-[36px] bg-[#EFE9DF] border border-[#252321]/10 shadow-sm">
           
           <div className="max-w-[800px] mb-12 sm:mb-16">
@@ -691,7 +691,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
         - Prioritizes real cake photography and website interface details
         ========================================================================
       */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28">
+      <section className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-20 sm:mb-28">
         
         {/* Editorial Top Heading */}
         <div className="max-w-[880px] mb-12 sm:mb-16">
@@ -826,7 +826,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
       >
         
         {/* Section Heading & Context */}
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16">
+        <div className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-12 sm:mb-16">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-[800px]">
               <div className="inline-flex items-center gap-2 font-mono text-[#B87F83] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#B87F83]/10 border border-[#B87F83]/20">
@@ -903,7 +903,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
         </div>
 
         {/* Marquee Footer Navigation Hint */}
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-[11px] text-[#7A6E6A]">
+        <div className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-[11px] text-[#7A6E6A]">
           <div className="flex items-center gap-2">
             <span className="font-bold text-[#392A27]">VERIFIED BREAKPOINTS:</span>
             <span>Desktop (1440px) &middot; Tablet (768px) &middot; Mobile (390px)</span>
@@ -937,7 +937,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
         - Restrained reveals, minimal captions
         ========================================================================
       */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+      <section className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-20 sm:py-28">
         
         {/* Section Header */}
         <div className="max-w-[800px] mb-12 sm:mb-16">
@@ -1075,7 +1075,7 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
         - Subtle navigation link back to selected work & next projects
         ========================================================================
       */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24">
+      <section className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-16 sm:mb-24">
         <div className="p-8 sm:p-16 lg:p-20 rounded-[28px] sm:rounded-[40px] bg-[#392A27] text-white border border-white/10 shadow-2xl relative overflow-hidden">
           
           {/* Subtle rose ambient glow */}

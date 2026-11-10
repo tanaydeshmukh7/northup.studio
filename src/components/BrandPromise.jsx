@@ -98,7 +98,7 @@ export default function BrandPromise() {
     <section 
       id="promise" 
       ref={containerRef}
-      className="relative z-10 py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-10 max-w-[1400px] mx-auto select-none"
+      className="relative z-10 py-10 sm:py-16 lg:py-20 xl:py-24 px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 max-w-[1720px] 2xl:max-w-[1820px] mx-auto select-none"
       aria-label="Northup Studio Brand Promise"
     >
       {/* 
@@ -108,17 +108,17 @@ export default function BrandPromise() {
       */}
       <div 
         ref={cardRef}
-        className="relative rounded-[24px] sm:rounded-[36px] overflow-hidden bg-gradient-to-b from-[#FAF8F5] via-[#F8F5F0] to-[#F5F1EB] border border-[#E7E2D8] shadow-[0_24px_70px_rgba(0,0,0,0.45)] px-5 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 text-[#0F0E0C] text-center flex flex-col items-center"
+        className="relative rounded-[24px] sm:rounded-[36px] xl:rounded-[44px] overflow-hidden bg-gradient-to-b from-[#FAF8F5] via-[#F8F5F0] to-[#F5F1EB] border border-[#E7E2D8] shadow-[0_24px_70px_rgba(0,0,0,0.45)] px-5 sm:px-10 lg:px-14 xl:px-20 py-12 sm:py-16 lg:py-20 xl:py-24 text-[#0F0E0C] text-center flex flex-col items-center"
       >
         {/* Subtle architectural coordinates in corners for editorial studio monograph aesthetic */}
         <div 
-          className="absolute top-4 sm:top-5 left-5 sm:left-6 font-mono text-[9px] sm:text-[10px] text-[#8C827A] uppercase tracking-widest hidden sm:block select-none" 
+          className="absolute top-4 sm:top-5 xl:top-7 left-5 sm:left-6 xl:left-9 font-mono text-[9px] sm:text-[10px] xl:text-[11px] text-[#8C827A] uppercase tracking-widest hidden sm:block select-none" 
           aria-hidden="true"
         >
           [ PHILOSOPHY &times; 360&deg; N ]
         </div>
         <div 
-          className="absolute top-4 sm:top-5 right-5 sm:right-6 font-mono text-[9px] sm:text-[10px] text-[#8C827A] uppercase tracking-widest hidden sm:block select-none" 
+          className="absolute top-4 sm:top-5 xl:top-7 right-5 sm:right-6 xl:right-9 font-mono text-[9px] sm:text-[10px] xl:text-[11px] text-[#8C827A] uppercase tracking-widest hidden sm:block select-none" 
           aria-hidden="true"
         >
           [ 2026 REF. 01 ]
@@ -127,7 +127,7 @@ export default function BrandPromise() {
         {/* Studio Promise Eyebrow Marker */}
         <div
           ref={badgeRef}
-          className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/[0.04] border border-black/[0.09] mb-5 sm:mb-7 font-mono text-[10px] sm:text-[11px] font-semibold text-[#1F1D1A] uppercase tracking-[0.22em]"
+          className="inline-flex items-center gap-2.5 px-3.5 py-1.5 xl:px-4 xl:py-2 rounded-full bg-black/[0.04] border border-black/[0.09] mb-5 sm:mb-7 xl:mb-9 font-mono text-[10px] sm:text-[11px] xl:text-[12px] font-semibold text-[#1F1D1A] uppercase tracking-[0.22em]"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#FF5500] animate-pulse" />
           <span>STUDIO PROMISE</span>
@@ -139,13 +139,13 @@ export default function BrandPromise() {
           2. Considered design. (Warm Dark Grey Secondary)
           3. Built to work long after launch. (Deep Charcoal + Northup Orange Highlight)
         */}
-        <div className="space-y-1 sm:space-y-2 max-w-[1100px] w-full">
+        <div className="space-y-1 sm:space-y-2 xl:space-y-3 max-w-[1100px] xl:max-w-[1300px] 2xl:max-w-[1450px] w-full">
           
           {/* Line 1: Clear thinking. */}
           <div className="overflow-hidden">
             <div
               ref={line1Ref}
-              className="font-hammer text-[clamp(2.4rem,6.6vw,6.2rem)] leading-[0.92] tracking-tight uppercase text-[#0F0E0C]"
+              className="font-hammer text-[clamp(2.4rem,6vw,6.2rem)] xl:text-[clamp(4rem,5.6vw,7.6rem)] leading-[0.92] tracking-tight uppercase text-[#0F0E0C]"
             >
               Clear thinking.
             </div>
@@ -155,7 +155,7 @@ export default function BrandPromise() {
           <div className="overflow-hidden">
             <div
               ref={line2Ref}
-              className="font-hammer text-[clamp(2.4rem,6.6vw,6.2rem)] leading-[0.92] tracking-tight uppercase text-[#544E48]"
+              className="font-hammer text-[clamp(2.4rem,6vw,6.2rem)] xl:text-[clamp(4rem,5.6vw,7.6rem)] leading-[0.92] tracking-tight uppercase text-[#544E48]"
             >
               Considered design.
             </div>
@@ -164,7 +164,7 @@ export default function BrandPromise() {
           {/* Line 3: Built to work long after launch. */}
           <div className="overflow-hidden pt-0.5">
             <div
-              className="font-hammer text-[clamp(2.4rem,6.6vw,6.2rem)] leading-[0.92] tracking-tight uppercase text-[#0F0E0C]"
+              className="font-hammer text-[clamp(2.4rem,6vw,6.2rem)] xl:text-[clamp(4rem,5.6vw,7.6rem)] leading-[0.92] tracking-tight uppercase text-[#0F0E0C]"
             >
               <span ref={line3BaseRef} className="inline-block">
                 Built to work{' '}
@@ -183,14 +183,14 @@ export default function BrandPromise() {
         {/* Fine Architectural Divider Line */}
         <div
           ref={dividerRef}
-          className="w-full max-w-[340px] sm:max-w-[480px] h-[1.5px] bg-gradient-to-r from-transparent via-[#FF5500]/70 to-transparent my-6 sm:my-8 origin-center"
+          className="w-full max-w-[340px] sm:max-w-[480px] xl:max-w-[620px] h-[1.5px] bg-gradient-to-r from-transparent via-[#FF5500]/70 to-transparent my-6 sm:my-8 xl:my-10 origin-center"
           aria-hidden="true"
         />
 
         {/* Supporting Metadata with High-Contrast Muted Charcoal */}
         <div
           ref={metaRef}
-          className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 font-mono text-[11px] sm:text-[12px] font-semibold text-[#5C554E] tracking-[0.2em] uppercase"
+          className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 xl:gap-6 font-mono text-[11px] sm:text-[12px] xl:text-[13px] font-semibold text-[#5C554E] tracking-[0.2em] uppercase"
         >
           <span>ENGINEERED FOR RESILIENCE</span>
           <span className="hidden sm:inline text-black/25">&middot;</span>

@@ -169,14 +169,14 @@ export default function CreativeTechnologyService({ onNavigate, onOpenContact, o
         1. BREADCRUMBS & HERO SECTION
         ========================================================================
       */}
-      <section className="relative px-4 sm:px-8 lg:px-12 pt-6 pb-16 sm:pb-24 border-b border-white/10 overflow-hidden">
+      <section className="relative px-4 sm:px-8 lg:px-12 xl:px-16 pt-6 pb-16 sm:pb-24 xl:pb-32 border-b border-white/10 overflow-hidden">
         {/* Ambient Warm Atmosphere Glow */}
         <div 
           className="absolute -top-32 right-1/4 w-[500px] h-[500px] bg-[#FF4D0A]/10 blur-[150px] rounded-full pointer-events-none" 
           aria-hidden="true" 
         />
         
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-[1500px] xl:max-w-[1680px] 2xl:max-w-[1760px] mx-auto">
           
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumbs" className="mb-6 font-mono text-[11px] sm:text-xs text-[#A6A09A] tracking-wider uppercase flex items-center gap-2 flex-wrap">
@@ -280,8 +280,8 @@ export default function CreativeTechnologyService({ onNavigate, onOpenContact, o
         2. CAPABILITIES GRID (WHAT WE CREATE)
         ========================================================================
       */}
-      <section className="px-4 sm:px-8 lg:px-12 py-16 sm:py-24 border-b border-white/10 bg-[#0C0C0C]">
-        <div className="max-w-6xl mx-auto">
+      <section className="px-4 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-24 xl:py-32 border-b border-white/10 bg-[#0C0C0C]">
+        <div className="max-w-[1500px] xl:max-w-[1680px] 2xl:max-w-[1760px] mx-auto">
           
           <div className="mb-12 sm:mb-16">
             <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-3">
@@ -345,8 +345,8 @@ export default function CreativeTechnologyService({ onNavigate, onOpenContact, o
         3. TECHNOLOGY & IMPLEMENTATION STACK
         ========================================================================
       */}
-      <section className="px-4 sm:px-8 lg:px-12 py-16 sm:py-24 border-b border-white/10 bg-[#0E0E0E]">
-        <div className="max-w-6xl mx-auto">
+      <section className="px-4 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-24 xl:py-32 border-b border-white/10 bg-[#0E0E0E]">
+        <div className="max-w-[1500px] xl:max-w-[1680px] 2xl:max-w-[1760px] mx-auto">
           
           <div className="mb-12">
             <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-3">
@@ -406,8 +406,8 @@ export default function CreativeTechnologyService({ onNavigate, onOpenContact, o
         4. CREATIVE ENGINEERING PROCESS (4 PHASES)
         ========================================================================
       */}
-      <section className="px-4 sm:px-8 lg:px-12 py-16 sm:py-24 border-b border-white/10 bg-[#0C0C0C]">
-        <div className="max-w-6xl mx-auto">
+      <section className="px-4 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-24 xl:py-32 border-b border-white/10 bg-[#0C0C0C]">
+        <div className="max-w-[1500px] xl:max-w-[1680px] 2xl:max-w-[1760px] mx-auto">
           
           <div className="mb-12 sm:mb-16">
             <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-3">
@@ -474,8 +474,8 @@ export default function CreativeTechnologyService({ onNavigate, onOpenContact, o
         5. SELECTED WORK (EVIDENCE & DEMONSTRATIONS)
         ========================================================================
       */}
-      <section className="px-4 sm:px-8 lg:px-12 py-16 sm:py-24 border-b border-white/10 bg-[#0E0E0E]">
-        <div className="max-w-6xl mx-auto">
+      <section className="px-4 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-24 xl:py-32 border-b border-white/10 bg-[#0E0E0E]">
+        <div className="max-w-[1500px] xl:max-w-[1680px] 2xl:max-w-[1760px] mx-auto">
           
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16">
             <div>
@@ -549,8 +549,8 @@ export default function CreativeTechnologyService({ onNavigate, onOpenContact, o
         6. FREQUENTLY ASKED QUESTIONS (ACCORDION)
         ========================================================================
       */}
-      <section className="px-4 sm:px-8 lg:px-12 py-16 sm:py-24 border-b border-white/10 bg-[#0C0C0C]">
-        <div className="max-w-4xl mx-auto">
+      <section className="px-4 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-24 xl:py-32 border-b border-white/10 bg-[#0C0C0C]">
+        <div className="max-w-4xl xl:max-w-5xl 2xl:max-w-6xl mx-auto">
           
           <div className="text-center mb-12 sm:mb-16">
             <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-3">
@@ -611,13 +611,13 @@ export default function CreativeTechnologyService({ onNavigate, onOpenContact, o
         7. CONVERSION BANNER & CROSS-SERVICE LINKS
         ========================================================================
       */}
-      <section className="px-4 sm:px-8 lg:px-12 py-16 sm:py-24 bg-[#0E0E0E] text-center relative overflow-hidden">
+      <section className="px-4 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-24 xl:py-32 bg-[#0E0E0E] text-center relative overflow-hidden">
         <div 
           className="absolute inset-0 bg-radial-gradient from-[#FF4D0A]/10 to-transparent pointer-events-none" 
           aria-hidden="true" 
         />
         
-        <div className="max-w-3xl mx-auto relative z-10">
+        <div className="max-w-3xl xl:max-w-4xl 2xl:max-w-5xl mx-auto relative z-10">
           <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-4">
             [ BRING YOUR CONCEPT TO LIFE ]
           </div>

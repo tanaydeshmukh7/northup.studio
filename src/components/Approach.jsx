@@ -276,7 +276,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
   ]
 
   return (
-    <section id="services" className="relative py-8 sm:py-16 px-2 sm:px-4 lg:px-6 max-w-[1400px] mx-auto scroll-mt-28 select-none">
+    <section id="services" className="relative py-8 sm:py-16 xl:py-20 px-2 sm:px-4 lg:px-6 xl:px-8 2xl:px-12 max-w-[1720px] 2xl:max-w-[1820px] mx-auto scroll-mt-28 select-none">
       
       {/* 
         ========================================================================
@@ -284,7 +284,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
         Contains Capabilities Showcase, IDEAS INTO IMPACT, Process Cards, Team & Toolkit
         ========================================================================
       */}
-      <div className="relative rounded-[26px] sm:rounded-[34px] overflow-hidden bg-[#080808] border border-white/[0.06] shadow-[0_24px_60px_rgba(0,0,0,0.95)] text-[#F5F1ED] px-4 sm:px-8 lg:px-12 py-10 sm:py-16 lg:py-20">
+      <div className="relative rounded-[26px] sm:rounded-[34px] overflow-hidden bg-[#080808] border border-white/[0.06] shadow-[0_24px_60px_rgba(0,0,0,0.95)] text-[#F5F1ED] px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-10 sm:py-16 lg:py-20 xl:py-24">
         
         {/* Pure deep near-black luxury atmosphere with subtle tonal variation — zero radial glows */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-[#080808]">
@@ -312,7 +312,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
           className="relative z-10 mb-12 sm:mb-16"
         >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-[740px]">
+            <div className="max-w-[740px] xl:max-w-[860px] 2xl:max-w-[960px]">
               <motion.div 
                 initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10, letterSpacing: '0.26em' }}
                 whileInView={{ opacity: 1, y: 0, letterSpacing: '0.18em' }}
@@ -325,7 +325,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
                   CAPABILITIES / WHAT WE DO
                 </span>
               </motion.div>
-              <h2 className="font-hammer text-[34px] sm:text-[46px] lg:text-[54px] text-[#F5F1ED] tracking-tight leading-[1.06] overflow-hidden">
+              <h2 className="font-hammer text-[34px] sm:text-[46px] lg:text-[54px] xl:text-[62px] 2xl:text-[70px] text-[#F5F1ED] tracking-tight leading-[1.06] overflow-hidden">
                 <span className="sr-only">Everything we create moves your business forward.</span>
                 <span aria-hidden="true" className="block overflow-hidden">
                   <motion.span
@@ -352,13 +352,13 @@ export default function Approach({ onOpenContact, onNavigate }) {
               </h2>
             </div>
             
-            <div className="max-w-[420px] lg:pb-2">
+            <div className="max-w-[420px] xl:max-w-[480px] lg:pb-2">
               <motion.p 
                 initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: 16, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.7, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="font-mono text-white/60 text-[13.5px] sm:text-[14px] leading-relaxed"
+                className="font-mono text-white/60 text-[13.5px] sm:text-[14px] xl:text-[15px] leading-relaxed"
               >
                 Six disciplines. One creative-tech studio. From building your identity to developing digital experiences and intelligent systems.
               </motion.p>
@@ -388,7 +388,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
                   prevCard()
                 }
               }}
-              className="relative w-full h-[470px] sm:h-[500px] flex items-center justify-center cursor-grab active:cursor-grabbing [perspective:1400px] select-none [transform-style:preserve-3d] touch-pan-y"
+              className="relative w-full h-[470px] sm:h-[500px] xl:h-[540px] 2xl:h-[580px] flex items-center justify-center cursor-grab active:cursor-grabbing [perspective:1400px] select-none [transform-style:preserve-3d] touch-pan-y"
             >
               {disciplines.map((service, index) => {
                 const offset = getOffset(index, activeIndex)
@@ -400,7 +400,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
                     key={service.id}
                     animate={style}
                     transition={
-                      shouldReduceMotion 
+                       shouldReduceMotion 
                         ? { duration: 0 } 
                         : { duration: 0.52, ease: [0.22, 1, 0.36, 1] }
                     }
@@ -414,7 +414,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
                     tabIndex={0}
                     role="button"
                     aria-label={`${service.title} discipline. ${isCenter ? 'Active. Click to inquire.' : 'Click to select.'}`}
-                    className={`absolute w-[290px] sm:w-[340px] lg:w-[375px] h-[410px] sm:h-[440px] rounded-2xl sm:rounded-[24px] p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 outline-none focus-visible:ring-1 focus-visible:ring-white/40 select-none ${
+                    className={`absolute w-[290px] sm:w-[340px] lg:w-[375px] xl:w-[410px] 2xl:w-[440px] h-[410px] sm:h-[440px] xl:h-[475px] 2xl:h-[510px] rounded-2xl sm:rounded-[24px] p-6 sm:p-8 xl:p-9 flex flex-col justify-between transition-colors duration-300 outline-none focus-visible:ring-1 focus-visible:ring-white/40 select-none ${
                       isCenter
                         ? 'bg-[#151311] border border-white/[0.12] hover:border-white/20 shadow-[0_24px_50px_rgba(0,0,0,0.85)] cursor-pointer'
                         : 'bg-[#11100F] border border-white/[0.05] hover:border-white/12 shadow-[0_16px_36px_rgba(0,0,0,0.6)] cursor-pointer'
@@ -436,7 +436,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
                     <div className="relative z-10 my-auto py-2">
                       <div className="flex items-baseline justify-between">
                         {/* Monumental, elegant discipline number */}
-                        <span className={`font-hammer text-[54px] sm:text-[66px] lg:text-[76px] leading-none tracking-tighter transition-colors duration-300 ${
+                        <span className={`font-hammer text-[54px] sm:text-[66px] lg:text-[76px] xl:text-[84px] leading-none tracking-tighter transition-colors duration-300 ${
                           isCenter ? 'text-white/90' : 'text-white/20'
                         }`}>
                           {service.index}
@@ -466,7 +466,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
                           initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: '100%', opacity: 0 }}
                           animate={{ y: '0%', opacity: 1 }}
                           transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                          className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] uppercase text-[#F5F1ED] tracking-wide leading-tight mb-2.5 group-hover:translate-x-1.5 transition-transform duration-300"
+                          className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] xl:text-[34px] uppercase text-[#F5F1ED] tracking-wide leading-tight mb-2.5 group-hover:translate-x-1.5 transition-transform duration-300"
                         >
                           {service.title}
                         </motion.h3>
@@ -563,10 +563,10 @@ export default function Approach({ onOpenContact, onNavigate }) {
         <ImpactStorytelling />
 
         {/* 4. Methodology & Process Grid: 3 Stats Badges + [01] OUR APPROACH + [02] HOW WE WORK */}
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch mb-10 sm:mb-14">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 xl:gap-8 items-stretch mb-10 sm:mb-14">
           
           {/* Left Column: 3 Stacked Badges (03, 03, ∞) */}
-          <div className="lg:col-span-3 flex flex-row lg:flex-col gap-3.5 sm:gap-4 justify-between">
+          <div className="lg:col-span-3 flex flex-row lg:flex-col gap-3.5 sm:gap-4 xl:gap-5 justify-between">
             {stats.map((s, idx) => (
               <motion.div 
                 key={idx}
@@ -574,12 +574,12 @@ export default function Approach({ onOpenContact, onNavigate }) {
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.65, delay: shouldReduceMotion ? 0 : idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="flex-1 p-4 sm:p-5 rounded-2xl bg-[#11100F] border border-white/[0.06] hover:border-white/20 hover:-translate-y-1.5 flex flex-col justify-center items-center text-center shadow-lg hover:shadow-[0_16px_36px_rgba(0,0,0,0.8)] transition-all duration-300 group"
+                className="flex-1 p-4 sm:p-5 xl:p-6 rounded-2xl bg-[#11100F] border border-white/[0.06] hover:border-white/20 hover:-translate-y-1.5 flex flex-col justify-center items-center text-center shadow-lg hover:shadow-[0_16px_36px_rgba(0,0,0,0.8)] transition-all duration-300 group"
               >
-                <div className="font-mono text-[32px] sm:text-[40px] lg:text-[46px] font-normal text-white group-hover:text-[#FF8738] transition-colors leading-none mb-1">
+                <div className="font-mono text-[32px] sm:text-[40px] lg:text-[46px] xl:text-[52px] font-normal text-white group-hover:text-[#FF8738] transition-colors leading-none mb-1">
                   {s.value}
                 </div>
-                <div className="font-mono text-[11px] sm:text-[12px] text-white/70 tracking-wide">
+                <div className="font-mono text-[11px] sm:text-[12px] xl:text-[13px] text-white/70 tracking-wide">
                   {s.label}
                 </div>
               </motion.div>
@@ -592,14 +592,14 @@ export default function Approach({ onOpenContact, onNavigate }) {
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.75, delay: shouldReduceMotion ? 0 : 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-4 relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 bg-[#11100F] border border-white/[0.06] hover:border-white/20 hover:-translate-y-1.5 shadow-xl hover:shadow-[0_24px_50px_rgba(0,0,0,0.85)] flex flex-col justify-between transition-all duration-300"
+            className="lg:col-span-4 relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 xl:p-8 2xl:p-10 bg-[#11100F] border border-white/[0.06] hover:border-white/20 hover:-translate-y-1.5 shadow-xl hover:shadow-[0_24px_50px_rgba(0,0,0,0.85)] flex flex-col justify-between transition-all duration-300"
           >
             <div>
               <div className="inline-block px-3 py-1 rounded-md bg-white/[0.04] text-[#FF8738] font-mono text-[11px] sm:text-[12px] tracking-wider mb-3.5 border border-white/[0.08]">
                 [ 01 ] OUR APPROACH
               </div>
 
-              <h3 className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] leading-tight text-white mb-2 uppercase overflow-hidden">
+              <h3 className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] xl:text-[34px] leading-tight text-white mb-2 uppercase overflow-hidden">
                 <span className="sr-only">Your vision. Our execution.</span>
                 <span aria-hidden="true" className="block overflow-hidden">
                   <motion.span
@@ -627,23 +627,23 @@ export default function Approach({ onOpenContact, onNavigate }) {
 
               <div className="w-8 h-px bg-[#FF4D0A] my-3" />
 
-              <p className="font-mono text-[12px] sm:text-[13px] text-white/70 leading-relaxed mb-5">
+              <p className="font-mono text-[12px] sm:text-[13px] xl:text-[14px] text-white/70 leading-relaxed mb-5">
                 We take the time to understand your business, audience, and goals before shaping a digital experience around them. Collaborating seamlessly with founders and teams across India through structured remote sprints.
               </p>
             </div>
 
             {/* Approach Pillars */}
-            <div className="space-y-2">
+            <div className="space-y-2 xl:space-y-2.5">
               {approachPillars.map((pillar, i) => (
                 <div 
                   key={i}
-                  className="p-2.5 sm:p-3 rounded-xl bg-black/40 border border-white/[0.05] hover:border-white/15 transition-all text-left"
+                  className="p-2.5 sm:p-3 xl:p-3.5 rounded-xl bg-black/40 border border-white/[0.05] hover:border-white/15 transition-all text-left"
                 >
                   <div className="flex items-center gap-2 text-white font-mono text-[11px] sm:text-[12px] font-bold tracking-wider">
                     <span className="text-[#FF4D0A]">|</span>
                     <span>{pillar.title}</span>
                   </div>
-                  <p className="font-mono text-[10px] sm:text-[11px] text-white/60 mt-0.5 pl-3 leading-snug">
+                  <p className="font-mono text-[10px] sm:text-[11px] xl:text-[11.5px] text-white/60 mt-0.5 pl-3 leading-snug">
                     {pillar.desc}
                   </p>
                 </div>
@@ -657,14 +657,14 @@ export default function Approach({ onOpenContact, onNavigate }) {
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.75, delay: shouldReduceMotion ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 bg-[#11100F] border border-white/[0.06] hover:border-white/20 hover:-translate-y-1.5 shadow-xl hover:shadow-[0_24px_50px_rgba(0,0,0,0.85)] flex flex-col justify-between transition-all duration-300"
+            className="lg:col-span-5 relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 xl:p-8 2xl:p-10 bg-[#11100F] border border-white/[0.06] hover:border-white/20 hover:-translate-y-1.5 shadow-xl hover:shadow-[0_24px_50px_rgba(0,0,0,0.85)] flex flex-col justify-between transition-all duration-300"
           >
             <div>
               <div className="inline-block px-3 py-1 rounded-md bg-white/[0.04] text-[#FF8738] font-mono text-[11px] sm:text-[12px] tracking-wider mb-3.5 border border-white/[0.08]">
                 [ 02 ] HOW WE WORK
               </div>
 
-              <h3 className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] leading-tight text-white mb-2 uppercase overflow-hidden">
+              <h3 className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] xl:text-[34px] leading-tight text-white mb-2 uppercase overflow-hidden">
                 <span className="sr-only">A clear process. From idea to launch.</span>
                 <span aria-hidden="true" className="block overflow-hidden">
                   <motion.span
@@ -692,7 +692,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
 
               <div className="w-8 h-px bg-[#FF4D0A] my-3" />
 
-              <p className="font-mono text-[12px] sm:text-[13px] text-white/70 leading-relaxed mb-4">
+              <p className="font-mono text-[12px] sm:text-[13px] xl:text-[14px] text-white/70 leading-relaxed mb-4">
                 Four step, structured, iterative, and clear at every step.
               </p>
             </div>
@@ -749,10 +749,10 @@ export default function Approach({ onOpenContact, onNavigate }) {
           5. Inner Container: Team & Everyday Toolkit (Figma Rectangle 15)
           ========================================================================
         */}
-        <div id="about" className="relative z-10 rounded-[22px] sm:rounded-[28px] p-5 sm:p-8 lg:p-10 bg-[#0D0C0B] border border-white/[0.06] shadow-2xl scroll-mt-28">
+        <div id="about" className="relative z-10 rounded-[22px] sm:rounded-[28px] p-5 sm:p-8 lg:p-10 xl:p-12 bg-[#0D0C0B] border border-white/[0.06] shadow-2xl scroll-mt-28">
           
           {/* 3 Team Member Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-10 sm:mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 xl:gap-8 mb-10 sm:mb-14 xl:mb-16">
             {teamMembers.map((member, idx) => (
               <motion.div
                 key={idx}
@@ -779,11 +779,11 @@ export default function Approach({ onOpenContact, onNavigate }) {
                 </div>
 
                 {/* Info Bottom */}
-                <div className="p-4 sm:p-5 pt-2 flex flex-col items-start bg-black/60">
-                  <h4 className="font-mono text-[18px] sm:text-[20px] font-bold text-white group-hover:text-[#FF8738] transition-colors">
+                <div className="p-4 sm:p-5 xl:p-6 pt-2 flex flex-col items-start bg-black/60">
+                  <h4 className="font-mono text-[18px] sm:text-[20px] xl:text-[22px] font-bold text-white group-hover:text-[#FF8738] transition-colors">
                     {member.name}
                   </h4>
-                  <p className="font-mono text-[11px] text-white/70 tracking-wider uppercase mt-1">
+                  <p className="font-mono text-[11px] xl:text-[12px] text-white/70 tracking-wider uppercase mt-1">
                     {member.role}
                   </p>
                 </div>
@@ -792,14 +792,14 @@ export default function Approach({ onOpenContact, onNavigate }) {
           </div>
 
           {/* Typography Banner */}
-          <div className="text-center max-w-[900px] mx-auto mb-10 sm:mb-12">
-            <h3 className="font-mono text-[22px] sm:text-[30px] lg:text-[36px] font-bold text-white uppercase tracking-tight leading-tight mb-2.5">
+          <div className="text-center max-w-[900px] xl:max-w-[1080px] mx-auto mb-10 sm:mb-12 xl:mb-16">
+            <h3 className="font-mono text-[22px] sm:text-[30px] lg:text-[36px] xl:text-[44px] 2xl:text-[50px] font-bold text-white uppercase tracking-tight leading-tight mb-2.5">
               WE MAKE IDEAS<br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FF8738] to-[#FF4D0A]">
                 IMPOSSIBLE TO IGNORE
               </span>
             </h3>
-            <p className="font-mono text-[12px] sm:text-[14px] lg:text-[15px] text-white/75 font-normal leading-relaxed max-w-[760px] mx-auto">
+            <p className="font-mono text-[12px] sm:text-[14px] lg:text-[15px] xl:text-[16px] text-white/75 font-normal leading-relaxed max-w-[760px] xl:max-w-[880px] mx-auto">
               An independent creative studio engineering distinctive brand identities, high-performance websites, and digital products for founders and ambitious brands across India and global markets.
             </p>
           </div>
@@ -810,19 +810,19 @@ export default function Approach({ onOpenContact, onNavigate }) {
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="relative rounded-2xl p-5 sm:p-6 bg-black/60 border border-white/[0.08] hover:border-white/18 hover:-translate-y-1 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 shadow-lg hover:shadow-[0_20px_45px_rgba(0,0,0,0.85)] transition-all duration-300 overflow-hidden"
+            className="relative rounded-2xl p-5 sm:p-6 xl:p-8 bg-black/60 border border-white/[0.08] hover:border-white/18 hover:-translate-y-1 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 xl:gap-8 shadow-lg hover:shadow-[0_20px_45px_rgba(0,0,0,0.85)] transition-all duration-300 overflow-hidden"
           >
-            <div className="flex-shrink-0 lg:max-w-[340px]">
-              <h4 className="font-mono text-[16px] sm:text-[18px] font-bold text-white">
+            <div className="flex-shrink-0 lg:max-w-[340px] xl:max-w-[380px]">
+              <h4 className="font-mono text-[16px] sm:text-[18px] xl:text-[20px] font-bold text-white">
                 Our Everyday Toolkit
               </h4>
-              <p className="font-mono text-[11px] sm:text-[12px] text-white/70 mt-1 max-w-[340px]">
+              <p className="font-mono text-[11px] sm:text-[12px] xl:text-[13px] text-white/70 mt-1 max-w-[340px] xl:max-w-[380px]">
                 The tools behind our process, from the first sketch to the final launch.
               </p>
             </div>
 
             {/* Seamless Infinite Marquee Track */}
-            <div className="relative w-full lg:max-w-[560px] xl:max-w-[650px] overflow-hidden select-none py-1">
+            <div className="relative w-full lg:max-w-[560px] xl:max-w-[720px] 2xl:max-w-[850px] overflow-hidden select-none py-1">
               {/* Subtle edge fades to blend icons into the dark container */}
               <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-12 bg-gradient-to-r from-black/80 via-black/40 to-transparent z-10 pointer-events-none" />
               <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-12 bg-gradient-to-l from-black/80 via-black/40 to-transparent z-10 pointer-events-none" />

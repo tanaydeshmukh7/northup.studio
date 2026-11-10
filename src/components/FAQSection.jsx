@@ -78,18 +78,18 @@ export default function FAQSection({ onOpenContact }) {
   return (
     <section
       id="faq"
-      className="relative z-10 py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-10 max-w-[1400px] mx-auto select-none"
+      className="relative z-10 py-10 sm:py-16 lg:py-20 xl:py-24 px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 max-w-[1720px] 2xl:max-w-[1820px] mx-auto select-none"
       aria-label="Frequently Asked Questions"
     >
       {/* 
         Warm Architectural White Monograph Card 
         Seamlessly integrates with the BrandPromise monograph aesthetic directly above it.
       */}
-      <div className="relative rounded-[24px] sm:rounded-[36px] overflow-hidden bg-gradient-to-b from-[#FAF8F5] via-[#F8F5F0] to-[#F5F1EB] border border-[#E7E2D8] shadow-[0_24px_70px_rgba(0,0,0,0.45)] px-5 sm:px-10 lg:px-14 py-10 sm:py-14 lg:py-18">
+      <div className="relative rounded-[24px] sm:rounded-[36px] xl:rounded-[44px] overflow-hidden bg-gradient-to-b from-[#FAF8F5] via-[#F8F5F0] to-[#F5F1EB] border border-[#E7E2D8] shadow-[0_24px_70px_rgba(0,0,0,0.45)] px-5 sm:px-10 lg:px-14 xl:px-20 py-10 sm:py-14 lg:py-18 xl:py-22">
         
         {/* Subtle architectural coordinates in corner */}
         <div 
-          className="absolute top-4 sm:top-5 right-5 sm:right-6 font-mono text-[9px] sm:text-[10px] text-[#8C827A] uppercase tracking-widest hidden sm:block select-none" 
+          className="absolute top-4 sm:top-5 xl:top-7 right-5 sm:right-6 xl:right-9 font-mono text-[9px] sm:text-[10px] xl:text-[11px] text-[#8C827A] uppercase tracking-widest hidden sm:block select-none" 
           aria-hidden="true"
         >
           [ 12 DIRECT QUESTIONS ]
@@ -101,7 +101,7 @@ export default function FAQSection({ onOpenContact }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.65, ease: easeCurve }}
-          className="mb-8 sm:mb-12"
+          className="mb-8 sm:mb-12 xl:mb-16"
         >
           {/* Eyebrow with Animated Tracking */}
           <motion.div 
@@ -109,17 +109,17 @@ export default function FAQSection({ onOpenContact }) {
             whileInView={{ opacity: 1, y: 0, letterSpacing: '0.22em' }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.6, ease: easeCurve }}
-            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/[0.04] border border-black/[0.09] mb-4 sm:mb-5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#1F1D1A] uppercase"
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 xl:px-4 xl:py-2 rounded-full bg-black/[0.04] border border-black/[0.09] mb-4 sm:mb-5 font-mono text-[10px] sm:text-[11px] xl:text-[12px] font-semibold text-[#1F1D1A] uppercase"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#FF5500] animate-pulse" />
             <span>COMMON QUESTIONS</span>
           </motion.div>
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8 xl:gap-12">
             {/* Heading with Line-by-Line Masked Typography Reveal */}
             <h2 
               id="faq-heading"
-              className="font-hammer text-[clamp(2.1rem,4.5vw,3.8rem)] leading-[1.04] tracking-tight uppercase text-[#0F0E0C] max-w-[760px] overflow-hidden"
+              className="font-hammer text-[clamp(2.1rem,4.5vw,3.8rem)] xl:text-[clamp(3.2rem,4.2vw,4.6rem)] leading-[1.04] tracking-tight uppercase text-[#0F0E0C] max-w-[760px] xl:max-w-[920px] 2xl:max-w-[1000px] overflow-hidden"
             >
               <span className="sr-only">Before we build something together.</span>
               <span aria-hidden="true" className="block overflow-hidden">
@@ -151,7 +151,7 @@ export default function FAQSection({ onOpenContact }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: 0.2, ease: easeCurve }}
-              className="font-mono text-[13px] sm:text-[14px] text-[#544E48] max-w-[380px] leading-relaxed font-normal"
+              className="font-mono text-[13px] sm:text-[14px] xl:text-[16px] text-[#544E48] max-w-[380px] xl:max-w-[460px] leading-relaxed font-normal"
             >
               A few things worth knowing before we get started.
             </motion.p>
@@ -162,7 +162,7 @@ export default function FAQSection({ onOpenContact }) {
         <div 
           role="region" 
           aria-label="Frequently Asked Questions" 
-          className="space-y-3 sm:space-y-3.5"
+          className="space-y-3 sm:space-y-3.5 xl:space-y-4"
         >
           {faqItems.map((item, index) => {
             const isOpen = openIndex === index
@@ -178,7 +178,7 @@ export default function FAQSection({ onOpenContact }) {
                   delay: shouldReduceMotion ? 0 : Math.min(index * 0.05, 0.4), 
                   ease: easeCurve 
                 }}
-                className={`group relative rounded-2xl sm:rounded-3xl border transition-all duration-300 overflow-hidden ${
+                className={`group relative rounded-2xl sm:rounded-3xl xl:rounded-[28px] border transition-all duration-300 overflow-hidden ${
                   isOpen 
                     ? 'bg-white border-[#FF5500]/50 shadow-[0_12px_36px_rgba(0,0,0,0.08)]' 
                     : 'bg-[#FBF9F6] border-[#E5DFD7] hover:border-[#FF5500]/40 hover:bg-white shadow-[0_4px_16px_rgba(0,0,0,0.03)]'
@@ -198,12 +198,12 @@ export default function FAQSection({ onOpenContact }) {
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${index}`}
                   onClick={() => toggleItem(index)}
-                  className="w-full text-left p-5 sm:p-7 md:p-8 flex items-start sm:items-center justify-between gap-4 sm:gap-8 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#FF5500] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5]"
+                  className="w-full text-left p-5 sm:p-7 md:p-8 xl:p-9 flex items-start sm:items-center justify-between gap-4 sm:gap-8 xl:gap-12 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#FF5500] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5]"
                 >
                   {/* Left: Number & Question */}
-                  <div className="flex items-start sm:items-center gap-4 sm:gap-6 flex-1 min-w-0">
+                  <div className="flex items-start sm:items-center gap-4 sm:gap-6 xl:gap-8 flex-1 min-w-0">
                     <span 
-                      className={`font-mono text-[12px] sm:text-[14px] font-bold tracking-wider pt-0.5 sm:pt-0 transition-colors duration-200 shrink-0 ${
+                      className={`font-mono text-[12px] sm:text-[14px] xl:text-[16px] font-bold tracking-wider pt-0.5 sm:pt-0 transition-colors duration-200 shrink-0 ${
                         isOpen ? 'text-[#FF5500]' : 'text-[#8C827A] group-hover:text-[#FF5500]'
                       }`}
                     >
@@ -217,7 +217,7 @@ export default function FAQSection({ onOpenContact }) {
                         whileInView={{ y: 0, opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.06 + index * 0.02, ease: easeCurve }}
-                        className={`font-hammer text-[18px] sm:text-[22px] md:text-[25px] leading-snug tracking-normal transition-colors duration-200 ${
+                        className={`font-hammer text-[18px] sm:text-[22px] md:text-[25px] xl:text-[28px] leading-snug tracking-normal transition-colors duration-200 ${
                           isOpen ? 'text-[#0F0E0C]' : 'text-[#1F1D1A] group-hover:text-[#0F0E0C]'
                         }`}
                       >
@@ -228,14 +228,14 @@ export default function FAQSection({ onOpenContact }) {
 
                   {/* Right: Custom Animated Indicator */}
                   <div 
-                    className={`shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center transition-all duration-300 ${
+                    className={`shrink-0 w-9 h-9 sm:w-11 sm:h-11 xl:w-12 xl:h-12 rounded-full border flex items-center justify-center transition-all duration-300 ${
                       isOpen 
                         ? 'bg-[#FF5500] border-[#FF5500] text-white rotate-45 shadow-[0_0_16px_rgba(255,85,0,0.35)]' 
                         : 'bg-black/[0.04] border-black/10 text-[#0F0E0C] group-hover:border-[#FF5500]/40 group-hover:text-[#FF5500] rotate-0'
                     }`}
                     aria-hidden="true"
                   >
-                    <Plus className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300" />
+                    <Plus className="w-4 h-4 sm:w-5 sm:h-5 xl:w-6 xl:h-6 transition-transform duration-300" />
                   </div>
                 </button>
 
@@ -265,9 +265,9 @@ export default function FAQSection({ onOpenContact }) {
                       }}
                       className="overflow-hidden"
                     >
-                      <div className="px-5 sm:px-7 md:px-8 pb-6 sm:pb-8 pt-1">
-                        <div className="pl-0 sm:pl-[42px] md:pl-[50px] border-l-2 border-[#FF5500]/30 ml-2 sm:ml-4">
-                          <p className="font-mono text-[13.5px] sm:text-[15px] leading-relaxed text-[#2B2724] font-normal pl-4">
+                      <div className="px-5 sm:px-7 md:px-8 xl:px-9 pb-6 sm:pb-8 xl:pb-9 pt-1">
+                        <div className="pl-0 sm:pl-[42px] md:pl-[50px] xl:pl-[60px] border-l-2 border-[#FF5500]/30 ml-2 sm:ml-4">
+                          <p className="font-mono text-[13.5px] sm:text-[15px] xl:text-[16.5px] leading-relaxed text-[#2B2724] font-normal pl-4">
                             {item.answer}
                           </p>
                         </div>
@@ -281,7 +281,7 @@ export default function FAQSection({ onOpenContact }) {
         </div>
 
         {/* Bottom Direct Studio Line */}
-        <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-[#E5DFD7] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[12px] sm:text-[13px] text-[#544E48]">
+        <div className="mt-8 sm:mt-12 xl:mt-16 pt-6 sm:pt-8 xl:pt-10 border-t border-[#E5DFD7] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[12px] sm:text-[13px] xl:text-[14px] text-[#544E48]">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FF5500]" />
             <span>Have a question not listed here?</span>

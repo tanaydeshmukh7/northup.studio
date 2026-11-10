@@ -142,7 +142,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
         TOP BREADCRUMB & DIRECT LIVE SITE BAR
         ========================================================================
       */}
-      <nav aria-label="Breadcrumb" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-12">
+      <nav aria-label="Breadcrumb" className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-8 sm:mb-12">
         <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-b border-black/10">
           
           {/* Back to work */}
@@ -190,7 +190,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
         Includes High-Priority Primary Live Website CTA in Initial Viewport
         ========================================================================
       */}
-      <header className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24">
+      <header className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-16 sm:mb-24">
         
         {/* Editorial Eyebrow & Hero Title */}
         <div className="max-w-[1100px] mb-8 sm:mb-12">
@@ -637,7 +637,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
         SECTION 02 — PROJECT OVERVIEW & ARCHITECTURAL SCOPE
         ========================================================================
       */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28">
+      <section className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-20 sm:mb-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           
           {/* Strategic Narrative (lg:col-span-8) */}
@@ -804,7 +804,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
         SECTION 03 — THE ATELIER / OUR POINT OF VIEW (FIGMA SCREENSHOT 210309)
         ========================================================================
       */}
-      <section id="point-of-view" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28">
+      <section id="point-of-view" className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-20 sm:mb-28">
         <div className="p-8 sm:p-14 lg:p-16 rounded-[28px] sm:rounded-[36px] bg-[#FAF8F5] border border-black/10 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
             
@@ -865,7 +865,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
         SECTION 04 — MATERIAL STUDY: ARCHITECTURE IN MOTION (FIGMA SCREENSHOT 210450)
         ========================================================================
       */}
-      <section id="material-study" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28">
+      <section id="material-study" className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-20 sm:mb-28">
         
         {/* Section Header */}
         <div className="max-w-[800px] mb-12 sm:mb-16">
@@ -962,7 +962,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
         SECTION 05 — PRIVATE ADVISORY DESK & ENQUIRY FORM (FIGMA SCREENSHOT 210348)
         ========================================================================
       */}
-      <section id="advisory-desk" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28">
+      <section id="advisory-desk" className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-20 sm:mb-28">
         
         {/* Section Header */}
         <div className="max-w-[800px] mb-12 sm:mb-16">
@@ -1162,7 +1162,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
         SECTION 06 — INTERNATIONAL DESKS & PRIVATE ENQUIRIES (FIGMA SCREENSHOT 210322)
         ========================================================================
       */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28">
+      <section className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-20 sm:mb-28">
         <div className="p-8 sm:p-16 lg:p-20 rounded-[28px] sm:rounded-[40px] bg-[#171514] text-white border border-white/10 shadow-2xl relative overflow-hidden">
           
           {/* Subtle bronze radial glow */}
@@ -1297,7 +1297,7 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
         SECTION 07 — CLOSING & NEXT PROJECT LINKING
         ========================================================================
       */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24">
+      <section className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-16 sm:mb-24">
         <div className="p-8 sm:p-16 rounded-[28px] sm:rounded-[36px] bg-[#15100E] text-white border border-white/10 shadow-2xl relative overflow-hidden">
           
           {/* Ambient burnt bronze aura */}

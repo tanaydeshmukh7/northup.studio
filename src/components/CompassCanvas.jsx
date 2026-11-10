@@ -45,7 +45,7 @@ export default function CompassCanvas({ className = '' }) {
           transformPerspective: 1200,
           transformOrigin: 'bottom center'
         }}
-        className="relative z-10 w-full h-full object-contain lg:object-fill object-bottom pointer-events-none select-none drop-shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
+        className="relative z-10 w-full h-full object-contain object-bottom pointer-events-none select-none drop-shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
       />
 
     </div>

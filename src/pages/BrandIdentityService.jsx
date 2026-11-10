@@ -178,14 +178,14 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
         1. BREADCRUMBS & HERO SECTION
         ========================================================================
       */}
-      <section className="relative px-4 sm:px-8 lg:px-12 pt-6 pb-16 sm:pb-24 border-b border-white/10 overflow-hidden">
+      <section className="relative px-4 sm:px-8 lg:px-12 xl:px-16 pt-6 pb-16 sm:pb-24 xl:pb-32 border-b border-white/10 overflow-hidden">
         {/* Ambient Warm Atmosphere Glow */}
         <div 
           className="absolute -top-32 left-1/4 w-[500px] h-[500px] bg-[#FF4D0A]/10 blur-[150px] rounded-full pointer-events-none" 
           aria-hidden="true" 
         />
         
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-[1500px] xl:max-w-[1680px] 2xl:max-w-[1760px] mx-auto">
           
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumbs" className="mb-6 font-mono text-[11px] sm:text-xs text-[#A6A09A] tracking-wider uppercase flex items-center gap-2 flex-wrap">
@@ -289,8 +289,8 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
         2. CORE CAPABILITIES (H2)
         ========================================================================
       */}
-      <section id="capabilities" className="px-4 sm:px-8 lg:px-12 py-16 sm:py-24 border-b border-white/10">
-        <div className="max-w-6xl mx-auto">
+      <section id="capabilities" className="px-4 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-24 xl:py-32 border-b border-white/10">
+        <div className="max-w-[1500px] xl:max-w-[1680px] 2xl:max-w-[1760px] mx-auto">
           
           <div className="max-w-2xl mb-12 sm:mb-16">
             <span className="font-mono text-xs font-bold text-[#FF8A3D] uppercase tracking-widest block mb-2">
@@ -345,8 +345,8 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
         3. PROCESS & METHODOLOGY (H2)
         ========================================================================
       */}
-      <section className="px-4 sm:px-8 lg:px-12 py-16 sm:py-24 border-b border-white/10 bg-[#090A09]">
-        <div className="max-w-6xl mx-auto">
+      <section className="px-4 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-24 xl:py-32 border-b border-white/10 bg-[#090A09]">
+        <div className="max-w-[1500px] xl:max-w-[1680px] 2xl:max-w-[1760px] mx-auto">
           
           <div className="max-w-2xl mb-12 sm:mb-16">
             <span className="font-mono text-xs font-bold text-[#FF8A3D] uppercase tracking-widest block mb-2">
@@ -430,8 +430,8 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
         4. FEATURED BRAND IDENTITY CASE STUDIES (H2)
         ========================================================================
       */}
-      <section className="px-4 sm:px-8 lg:px-12 py-16 sm:py-24 border-b border-white/10">
-        <div className="max-w-6xl mx-auto">
+      <section className="px-4 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-24 xl:py-32 border-b border-white/10">
+        <div className="max-w-[1500px] xl:max-w-[1680px] 2xl:max-w-[1760px] mx-auto">
           
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 gap-4">
             <div>
@@ -510,8 +510,8 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
         5. FREQUENTLY ASKED QUESTIONS (H2)
         ========================================================================
       */}
-      <section className="px-4 sm:px-8 lg:px-12 py-16 sm:py-24 border-b border-white/10 bg-[#090A09]">
-        <div className="max-w-4xl mx-auto">
+      <section className="px-4 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-24 xl:py-32 border-b border-white/10 bg-[#090A09]">
+        <div className="max-w-4xl xl:max-w-5xl 2xl:max-w-6xl mx-auto">
           
           <div className="text-center mb-12 sm:mb-16">
             <span className="font-mono text-xs font-bold text-[#FF8A3D] uppercase tracking-widest block mb-2">
@@ -562,8 +562,8 @@ export default function BrandIdentityService({ onNavigate, onOpenContact, onOpen
         6. PROMINENT ENQUIRY CTA & CROSS-SERVICE NAVIGATION
         ========================================================================
       */}
-      <section className="px-4 sm:px-8 lg:px-12 py-16 sm:py-24 relative overflow-hidden">
-        <div className="max-w-5xl mx-auto text-center relative z-10">
+      <section className="px-4 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-24 xl:py-32 relative overflow-hidden">
+        <div className="max-w-5xl xl:max-w-6xl 2xl:max-w-7xl mx-auto text-center relative z-10">
           
           <span className="font-mono text-xs font-bold text-[#FF8A3D] uppercase tracking-widest block mb-3">
             [ BEGIN YOUR ENGAGEMENT ]

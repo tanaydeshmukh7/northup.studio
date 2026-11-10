@@ -65,9 +65,9 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
       initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
-      className="fixed top-0 left-0 right-0 w-full z-50 flex justify-center px-3 sm:px-6 pt-[calc(0.625rem+env(safe-area-inset-top,0px))] sm:pt-4 select-none pointer-events-none"
+      className="fixed top-0 left-0 right-0 w-full z-50 flex justify-center px-3 sm:px-6 xl:px-8 2xl:px-12 pt-[calc(0.625rem+env(safe-area-inset-top,0px))] sm:pt-4 select-none pointer-events-none"
     >
-      <nav className={`pointer-events-auto relative w-full max-w-[1333px] h-[54px] sm:h-[72px] rounded-full px-4 sm:px-8 flex items-center justify-between transition-all duration-300 ${
+      <nav className={`pointer-events-auto relative w-full max-w-[1680px] 2xl:max-w-[1780px] h-[54px] sm:h-[72px] xl:h-[76px] 2xl:h-[80px] rounded-full px-4 sm:px-8 xl:px-10 2xl:px-12 flex items-center justify-between transition-all duration-300 ${
         isScrolled 
           ? 'bg-[#181414]/95 backdrop-blur-xl border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.65)]' 
           : 'bg-[#272424]/90 backdrop-blur-md border border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.5)]'
@@ -83,17 +83,17 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
           <img 
             src="/assets/logo.png" 
             alt="Northup Studio logo" 
-            className="h-8 sm:h-10 lg:h-11 w-auto object-contain transition-all"
+            className="h-8 sm:h-10 lg:h-11 xl:h-12 w-auto object-contain transition-all"
           />
         </a>
 
         {/* Center: Desktop Nav Links (Keania One 22px) */}
-        <div className="hidden md:flex items-center gap-8 lg:gap-14">
+        <div className="hidden md:flex items-center gap-8 lg:gap-12 xl:gap-16 2xl:gap-20">
           <a 
             href="/#work" 
             onClick={(e) => handleLinkClick(e, '/#work')}
             data-cursor="hover"
-            className="font-keania text-[18px] lg:text-[22px] text-white hover:text-[#ff7c00] tracking-wider transition-colors duration-200 uppercase"
+            className="font-keania text-[18px] lg:text-[21px] xl:text-[22px] 2xl:text-[23px] text-white hover:text-[#ff7c00] tracking-wider transition-colors duration-200 uppercase"
           >
             WORK
           </a>
@@ -101,7 +101,7 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
             href="/#services" 
             onClick={(e) => handleLinkClick(e, '/#services')}
             data-cursor="hover"
-            className="font-keania text-[18px] lg:text-[22px] text-white hover:text-[#ff7c00] tracking-wider transition-colors duration-200 uppercase"
+            className="font-keania text-[18px] lg:text-[21px] xl:text-[22px] 2xl:text-[23px] text-white hover:text-[#ff7c00] tracking-wider transition-colors duration-200 uppercase"
           >
             SERVICES
           </a>
@@ -109,16 +109,16 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
             href="/#about" 
             onClick={(e) => handleLinkClick(e, '/#about')}
             data-cursor="hover"
-            className="font-keania text-[18px] lg:text-[22px] text-white hover:text-[#ff7c00] tracking-wider transition-colors duration-200 uppercase"
+            className="font-keania text-[18px] lg:text-[21px] xl:text-[22px] 2xl:text-[23px] text-white hover:text-[#ff7c00] tracking-wider transition-colors duration-200 uppercase"
           >
             ABOUT US
           </a>
         </div>
 
         {/* Right: Language Pill + Start Project Button */}
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-3 xl:gap-4">
           {/* Language Selector Pill */}
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1c1818] border border-white/15 text-white font-keania text-[13px] tracking-wider">
+          <div className="flex items-center gap-2 px-3.5 py-1.5 xl:px-4 xl:py-2 rounded-full bg-[#1c1818] border border-white/15 text-white font-keania text-[13px] xl:text-[14px] tracking-wider">
             <img 
               src="/favicon-32x32.png" 
               alt="" 
@@ -133,7 +133,7 @@ export default function Navbar({ onOpenContact, onNavigate, currentRoute = "/" }
             type="button"
             onClick={() => onOpenContact('Start Project')}
             data-cursor="hover"
-            className="flex items-center gap-1.5 px-5 py-2 rounded-full bg-white text-black font-keania text-[13px] tracking-wider hover:bg-[#ff7c00] hover:text-white transition-all duration-300 shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7c00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#181414]"
+            className="flex items-center gap-1.5 px-5 py-2 xl:px-6 xl:py-2.5 2xl:px-7 2xl:py-2.5 rounded-full bg-white text-black font-keania text-[13px] xl:text-[14px] tracking-wider hover:bg-[#ff7c00] hover:text-white transition-all duration-300 shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7c00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#181414]"
           >
             <span>Start Project</span>
             <span className="font-mono text-xs font-bold leading-none tracking-tighter">»</span>

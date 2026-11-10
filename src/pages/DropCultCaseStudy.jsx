@@ -216,7 +216,7 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
       {/* SECTION 01 — COVER STORY                                            */}
       {/* Editorial Fashion-Magazine Opening with Prominent Viewport CTA      */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      <section className="relative px-3 sm:px-6 lg:px-12 pb-16 sm:pb-24 max-w-[1440px] mx-auto border-b border-white/10">
+      <section className="relative px-4 sm:px-8 lg:px-12 xl:px-16 pb-16 sm:pb-24 max-w-[1600px] 2xl:max-w-[1720px] mx-auto border-b border-white/10">
         
         {/* Top Editorial Index Bar & Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-b border-white/15 text-[10px] sm:text-[11px] font-mono tracking-widest uppercase text-[#C9C7BF]">
@@ -463,8 +463,8 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
       {/* SECTION 02 — THE CULTURE                                            */}
       {/* Editorial Spread: Warm Off-White Surface with Deep Charcoal Type    */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      <section className="relative bg-[#F1EFE8] text-[#242522] py-20 sm:py-28 px-3 sm:px-6 lg:px-12 border-b border-[#242522]/15">
-        <div className="max-w-[1440px] mx-auto">
+      <section className="relative bg-[#F1EFE8] text-[#242522] py-20 sm:py-28 px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-[#242522]/15">
+        <div className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto">
           
           {/* Section Marker */}
           <RevealBlock delay={0.05}>
@@ -597,7 +597,7 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
       <section className="relative bg-[#1F201D] text-[#F1EFE8] py-20 sm:py-28 border-b border-white/10">
         
         {/* Section Header */}
-        <div className="px-3 sm:px-6 lg:px-12 max-w-[1440px] mx-auto mb-10 sm:mb-14">
+        <div className="px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] 2xl:max-w-[1720px] mx-auto mb-10 sm:mb-14">
           <RevealBlock delay={0.05}>
             <div className="flex items-center justify-between pb-6 border-b border-white/15 font-mono text-[11px] tracking-widest text-[#C9C7BF] uppercase">
               <div className="flex items-center gap-3">
@@ -704,7 +704,7 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
         </div>
 
         {/* ── INTERACTIVE LOOKBOOK EDITORIAL INSPECTOR ────────────────────── */}
-        <div className="px-3 sm:px-6 lg:px-12 max-w-[1440px] mx-auto mt-16 sm:mt-24">
+        <div className="px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] 2xl:max-w-[1720px] mx-auto mt-16 sm:mt-24">
           <RevealBlock delay={0.1}>
             <div className="border border-white/20 bg-[#242522] p-4 sm:p-8">
               
@@ -818,8 +818,8 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
       {/* SECTION 04 — RESPONSIVE STREET                                      */}
       {/* Editorial Device Composition: Desktop 1440 · Tablet 768 · Mobile 390 */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      <section className="relative bg-[#E5E3DC] text-[#242522] py-20 sm:py-28 px-3 sm:px-6 lg:px-12 border-b border-[#242522]/15">
-        <div className="max-w-[1440px] mx-auto">
+      <section className="relative bg-[#E5E3DC] text-[#242522] py-20 sm:py-28 px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-[#242522]/15">
+        <div className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto">
           
           {/* Section Marker */}
           <RevealBlock delay={0.05}>
@@ -1083,8 +1083,8 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
       {/* SECTION 05 — DETAILS & INTERACTIONS                                 */}
       {/* Asymmetric Collage of Real Interface Details & Micro-Interactions   */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      <section className="relative bg-[#242522] text-[#F1EFE8] py-20 sm:py-28 px-3 sm:px-6 lg:px-12 border-b border-white/10">
-        <div className="max-w-[1440px] mx-auto">
+      <section className="relative bg-[#242522] text-[#F1EFE8] py-20 sm:py-28 px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-white/10">
+        <div className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto">
           
           {/* Section Marker */}
           <RevealBlock delay={0.05}>

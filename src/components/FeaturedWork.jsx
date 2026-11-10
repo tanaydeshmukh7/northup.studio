@@ -58,7 +58,7 @@ function StandardProjectCard({
       <div className="absolute inset-0 bg-gradient-to-t from-[#0B0908] via-[#0B0908]/75 via-40% to-transparent pointer-events-none" />
 
       {/* Bottom Information Area: One intentional, balanced composition */}
-      <div className="relative z-20 w-full p-5 sm:p-6 lg:p-6 flex flex-col justify-end pointer-events-none">
+      <div className="relative z-20 w-full p-5 sm:p-6 lg:p-7 xl:p-8 flex flex-col justify-end pointer-events-none">
         <div className="w-full flex flex-col pointer-events-auto">
           {/* 1. Project Title Area (Consistent top row of information area, wraps naturally) */}
           <div className="overflow-hidden w-full mb-2.5 sm:mb-3">
@@ -67,7 +67,7 @@ function StandardProjectCard({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: 0.05, ease: cardEase }}
-              className="font-hammer text-[20px] sm:text-[22px] lg:text-[24px] text-[#F5F1ED] tracking-wide leading-tight group-hover:translate-x-1 transition-transform duration-300"
+              className="font-hammer text-[20px] sm:text-[22px] lg:text-[24px] xl:text-[26px] 2xl:text-[28px] text-[#F5F1ED] tracking-wide leading-tight group-hover:translate-x-1 transition-transform duration-300"
             >
               {card.title}
             </motion.h4>
@@ -85,7 +85,7 @@ function StandardProjectCard({
             >
               <span
                 title={card.categoryTag}
-                className="inline-flex items-center max-w-full truncate h-[34px] px-3.5 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#BDB4AE] font-mono text-[10.5px] sm:text-[11px] lg:text-[11.5px] tracking-normal"
+                className="inline-flex items-center max-w-full truncate h-[34px] xl:h-[38px] px-3.5 xl:px-4 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#BDB4AE] font-mono text-[10.5px] sm:text-[11px] lg:text-[11.5px] xl:text-[12px] tracking-normal"
               >
                 <span className="truncate">{card.categoryTag}</span>
               </span>
@@ -106,7 +106,7 @@ function StandardProjectCard({
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
                   aria-label={`Visit ${card.title} live website (opens in new tab)`}
-                  className="inline-flex items-center justify-center gap-1.5 h-[34px] px-3.5 sm:px-4 rounded-full bg-[#FF4D0A] hover:bg-[#ff6224] text-white font-mono text-[11px] font-bold uppercase tracking-wider transition-all duration-200 shadow-md hover:shadow-[0_0_16px_rgba(255,77,10,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="inline-flex items-center justify-center gap-1.5 h-[34px] xl:h-[38px] px-3.5 sm:px-4 xl:px-5 rounded-full bg-[#FF4D0A] hover:bg-[#ff6224] text-white font-mono text-[11px] xl:text-[12px] font-bold uppercase tracking-wider transition-all duration-200 shadow-md hover:shadow-[0_0_16px_rgba(255,77,10,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <span>Visit Site</span>
                   <ArrowUpRight className="w-3.5 h-3.5 flex-shrink-0" />
@@ -115,7 +115,7 @@ function StandardProjectCard({
                 <span
                   aria-disabled="true"
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center justify-center gap-1.5 h-[34px] px-3.5 sm:px-4 rounded-full bg-white/10 text-white/40 font-mono text-[11px] font-bold uppercase tracking-wider select-none border border-white/10 pointer-events-none cursor-default"
+                  className="inline-flex items-center justify-center gap-1.5 h-[34px] xl:h-[38px] px-3.5 sm:px-4 xl:px-5 rounded-full bg-white/10 text-white/40 font-mono text-[11px] xl:text-[12px] font-bold uppercase tracking-wider select-none border border-white/10 pointer-events-none cursor-default"
                 >
                   <span>Live Site Soon</span>
                 </span>
@@ -251,14 +251,14 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
   }
 
   return (
-    <section id="work" ref={sectionRef} className="relative py-12 sm:py-20 px-3 sm:px-4 lg:px-6 max-w-[1400px] mx-auto scroll-mt-24 select-none overflow-hidden">
+    <section id="work" ref={sectionRef} className="relative py-12 sm:py-20 xl:py-24 px-3 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 max-w-[1720px] 2xl:max-w-[1820px] mx-auto scroll-mt-24 select-none overflow-hidden">
       {/* Featured Work Glass Cursor */}
       <FeaturedWorkCursor containerRef={sectionRef} />
       
       {/* Section Header & Interactive Filter Bar */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
         <div className="flex items-center gap-3 sm:gap-4">
-          <h2 className="font-hammer text-[38px] sm:text-[50px] lg:text-[62px] font-bold text-black tracking-tight leading-none overflow-hidden">
+          <h2 className="font-hammer text-[38px] sm:text-[50px] lg:text-[62px] xl:text-[72px] font-bold text-black tracking-tight leading-none overflow-hidden">
             <span className="sr-only">Featured Work</span>
             <span aria-hidden="true" className="inline-flex gap-x-2.5 sm:gap-x-3.5">
               <motion.span
@@ -347,7 +347,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                 data-cursor-text="VIEW PROJECT ↗"
                 className={`${
                   matchesFilter(projects[1]) ? 'lg:col-span-8' : 'lg:col-span-12'
-                } relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/50 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_rgba(0,0,0,0.95)] transition-all duration-500 group featured-project-card min-h-[400px] sm:min-h-[460px] lg:min-h-0 lg:h-[632px] shadow-xl flex flex-col justify-end ${
+                } relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/50 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_rgba(0,0,0,0.95)] transition-all duration-500 group featured-project-card min-h-[400px] sm:min-h-[460px] lg:min-h-0 lg:h-[580px] xl:h-[650px] 2xl:h-[720px] shadow-xl flex flex-col justify-end ${
                   hoveredId && hoveredId !== 'atelier' ? 'opacity-65 filter brightness-90' : 'opacity-100'
                 }`}
               >
@@ -370,7 +370,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B0908] via-[#0B0908]/60 via-35% to-transparent pointer-events-none" />
 
                 {/* Bottom Content Bar: Title & Category on Left, Visit Site CTA on Right */}
-                <div className="relative z-20 w-full p-6 sm:p-8 lg:p-10 flex flex-col justify-end pointer-events-none">
+                <div className="relative z-20 w-full p-6 sm:p-8 lg:p-10 xl:p-12 flex flex-col justify-end pointer-events-none">
                   <div className="w-full flex flex-col sm:flex-row sm:items-end justify-between gap-4 pointer-events-auto">
                     <div className="flex flex-col items-start gap-2.5 sm:gap-3">
                       {/* Project Title Revealed with Clipping Mask */}
@@ -380,7 +380,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true }}
                           transition={{ duration: 0.5, delay: 0.05, ease: cardEase }}
-                          className="font-hammer text-[32px] sm:text-[44px] lg:text-[54px] text-[#F5F1ED] tracking-tight leading-none drop-shadow-md group-hover:translate-x-1 transition-transform duration-300"
+                          className="font-hammer text-[32px] sm:text-[44px] lg:text-[52px] xl:text-[60px] 2xl:text-[68px] text-[#F5F1ED] tracking-tight leading-none drop-shadow-md group-hover:translate-x-1 transition-transform duration-300"
                         >
                           Atelier
                         </motion.h3>
@@ -392,7 +392,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.45, delay: 0.12, ease: cardEase }}
-                        className="inline-flex items-center px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#F5F1ED] font-hammer text-[13px] sm:text-[16px] lg:text-[19px] tracking-wide"
+                        className="inline-flex items-center px-4 sm:px-5 xl:px-6 py-1.5 sm:py-2 xl:py-2.5 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#F5F1ED] font-hammer text-[13px] sm:text-[16px] lg:text-[18px] xl:text-[20px] tracking-wide"
                       >
                         Webdesign &amp; development
                       </motion.div>
@@ -412,7 +412,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         aria-label="Visit Atelier Estates live website (opens in new tab)"
-                        className="inline-flex items-center justify-center gap-1.5 h-[36px] sm:h-[40px] px-4 sm:px-5 rounded-full bg-[#FF4D0A] hover:bg-[#ff6224] text-white font-mono text-[11px] sm:text-[13px] font-bold uppercase tracking-wider transition-all duration-200 shadow-lg hover:shadow-[0_0_20px_rgba(255,77,10,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        className="inline-flex items-center justify-center gap-1.5 h-[36px] sm:h-[40px] xl:h-[44px] px-4 sm:px-5 xl:px-6 rounded-full bg-[#FF4D0A] hover:bg-[#ff6224] text-white font-mono text-[11px] sm:text-[13px] xl:text-[14px] font-bold uppercase tracking-wider transition-all duration-200 shadow-lg hover:shadow-[0_0_20px_rgba(255,77,10,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                       >
                         <span>Visit Site</span>
                         <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
@@ -453,7 +453,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                 data-cursor-text="VIEW PROJECT ↗"
                 className={`${
                   matchesFilter(projects[0]) ? 'lg:col-span-4' : 'lg:col-span-12'
-                } relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/50 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_rgba(0,0,0,0.95)] transition-all duration-500 group featured-project-card cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-2 focus-visible:ring-offset-black min-h-[460px] lg:min-h-0 lg:h-[632px] shadow-xl flex flex-col justify-end ${
+                } relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/50 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_rgba(0,0,0,0.95)] transition-all duration-500 group featured-project-card cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] focus-visible:ring-offset-2 focus-visible:ring-offset-black min-h-[460px] lg:min-h-0 lg:h-[580px] xl:h-[650px] 2xl:h-[720px] shadow-xl flex flex-col justify-end ${
                   hoveredId && hoveredId !== 'posters' ? 'opacity-65 filter brightness-90' : 'opacity-100'
                 }`}
               >
@@ -473,14 +473,14 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                 </div>
 
                 {/* Bottom Content Area */}
-                <div className="relative z-20 w-full p-6 sm:p-8 flex items-end justify-between pointer-events-none">
+                <div className="relative z-20 w-full p-6 sm:p-8 lg:p-10 xl:p-12 flex items-end justify-between pointer-events-none">
                   <div className="overflow-hidden pointer-events-auto">
                     <motion.h3 
                       initial={shouldReduceMotion ? { y: 0, opacity: 1 } : { opacity: 0, y: 12 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: 0.05, ease: cardEase }}
-                      className="font-jaro text-[32px] sm:text-[42px] leading-tight text-[#F5F1ED] uppercase tracking-wider group-hover:translate-x-1 transition-transform duration-300"
+                      className="font-jaro text-[32px] sm:text-[42px] xl:text-[48px] 2xl:text-[54px] leading-tight text-[#F5F1ED] uppercase tracking-wider group-hover:translate-x-1 transition-transform duration-300"
                     >
                       POSTER<br />
                       <span className="text-[#FF8738]">DESIGN</span>
@@ -515,7 +515,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
             onMouseLeave={() => setHoveredId(null)}
             data-featured-card="true"
             data-cursor-text="VIEW PROJECT ↗"
-            className={`relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/50 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_rgba(0,0,0,0.95)] transition-all duration-500 group featured-project-card min-h-[420px] sm:min-h-[480px] lg:min-h-0 lg:h-[632px] shadow-xl flex flex-col justify-end ${
+            className={`relative rounded-3xl overflow-hidden bg-[#15100E] border border-white/[0.1] hover:border-[#FF4D0A]/50 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_rgba(0,0,0,0.95)] transition-all duration-500 group featured-project-card min-h-[420px] sm:min-h-[480px] lg:min-h-0 lg:h-[540px] xl:h-[620px] 2xl:h-[700px] shadow-xl flex flex-col justify-end ${
               hoveredId && hoveredId !== 'aurelis' ? 'opacity-65 filter brightness-90' : 'opacity-100'
             }`}
           >
@@ -538,7 +538,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
             <div className="absolute inset-0 bg-gradient-to-t from-[#0B0908] via-[#0B0908]/60 via-35% to-transparent pointer-events-none" />
 
             {/* Bottom Content Area: Visit Site on bottom-left, Title & Badge anchored on bottom-right */}
-            <div className="relative z-20 w-full p-6 sm:p-8 lg:p-10 flex flex-col justify-end pointer-events-none">
+            <div className="relative z-20 w-full p-6 sm:p-8 lg:p-10 xl:p-12 flex flex-col justify-end pointer-events-none">
               <div className="w-full flex flex-col-reverse sm:flex-row sm:items-end justify-between gap-5 sm:gap-6">
                 
                 {/* Left: Visit Site CTA Button */}
@@ -556,7 +556,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       aria-label="Visit Aurelis Dental Clinic live website (opens in new tab)"
-                      className="inline-flex items-center justify-center gap-1.5 h-[36px] sm:h-[40px] px-4 sm:px-5 rounded-full bg-[#FF4D0A] hover:bg-[#ff6224] text-white font-mono text-[11px] sm:text-[13px] font-bold uppercase tracking-wider transition-all duration-200 shadow-lg hover:shadow-[0_0_20px_rgba(255,77,10,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      className="inline-flex items-center justify-center gap-1.5 h-[36px] sm:h-[40px] xl:h-[44px] px-4 sm:px-5 xl:px-6 rounded-full bg-[#FF4D0A] hover:bg-[#ff6224] text-white font-mono text-[11px] sm:text-[13px] xl:text-[14px] font-bold uppercase tracking-wider transition-all duration-200 shadow-lg hover:shadow-[0_0_20px_rgba(255,77,10,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       <span>Visit Site</span>
                       <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
@@ -565,7 +565,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                     <span
                       aria-disabled="true"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center justify-center gap-1.5 h-[36px] sm:h-[40px] px-4 sm:px-5 rounded-full bg-white/10 text-white/40 font-mono text-[11px] sm:text-[13px] font-bold uppercase tracking-wider select-none border border-white/10 pointer-events-none cursor-default"
+                      className="inline-flex items-center justify-center gap-1.5 h-[36px] sm:h-[40px] xl:h-[44px] px-4 sm:px-5 xl:px-6 rounded-full bg-white/10 text-white/40 font-mono text-[11px] sm:text-[13px] xl:text-[14px] font-bold uppercase tracking-wider select-none border border-white/10 pointer-events-none cursor-default"
                     >
                       <span>Live Site Soon</span>
                     </span>
@@ -581,7 +581,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: 0.05, ease: cardEase }}
-                      className="font-hammer text-[32px] sm:text-[44px] lg:text-[54px] text-[#F5F1ED] tracking-tight leading-none drop-shadow-md group-hover:-translate-x-1 transition-transform duration-300"
+                      className="font-hammer text-[32px] sm:text-[44px] lg:text-[52px] xl:text-[60px] 2xl:text-[68px] text-[#F5F1ED] tracking-tight leading-none drop-shadow-md group-hover:-translate-x-1 transition-transform duration-300"
                     >
                       Aurelis
                     </motion.h3>
@@ -593,7 +593,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.45, delay: 0.12, ease: cardEase }}
-                    className="inline-flex items-center px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#F5F1ED] font-hammer text-[13px] sm:text-[16px] lg:text-[19px] tracking-wide"
+                    className="inline-flex items-center px-4 sm:px-5 xl:px-6 py-1.5 sm:py-2 xl:py-2.5 rounded-full bg-[#15100E]/85 backdrop-blur-md border border-white/[0.15] text-[#F5F1ED] font-hammer text-[13px] sm:text-[16px] lg:text-[18px] xl:text-[20px] tracking-wide"
                   >
                     Brand identity &amp; web development
                   </motion.div>
@@ -611,7 +611,7 @@ export default function FeaturedWork({ onOpenContact, onNavigate }) {
 
         {/* Row 3: 3-Card Grid (Maison de Sucre, Drop Cult, AUREX) */}
         {(matchesFilter(projects[3]) || matchesFilter(projects[4]) || matchesFilter(projects[5])) && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 xl:gap-10">
             {[projects[3], projects[4], projects[5]].map((card, cardIdx) => {
               if (!matchesFilter(card)) return null
               return (

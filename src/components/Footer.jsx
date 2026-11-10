@@ -22,7 +22,7 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
   }
 
   return (
-    <footer className="w-full px-2 sm:px-4 lg:px-6 pt-4 pb-8 select-none bg-white">
+    <footer className="w-full px-2 sm:px-4 lg:px-6 xl:px-8 2xl:px-12 pt-4 pb-8 sm:pb-12 xl:pb-16 select-none bg-white">
       {/* 
         ========================================================================
         Northup Studio Premium Master Footer
@@ -32,7 +32,7 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
       */}
       <div 
         ref={footerContainerRef}
-        className="relative w-full max-w-[1400px] mx-auto rounded-[24px] sm:rounded-[32px] overflow-hidden border border-white/10 shadow-[0_24px_65px_rgba(0,0,0,0.85)] bg-[#090504] px-5 sm:px-10 lg:px-16 pt-10 sm:pt-16 lg:pt-20 pb-8 sm:pb-12 lg:pb-14 text-white"
+        className="relative w-full max-w-[1720px] 2xl:max-w-[1820px] mx-auto rounded-[24px] sm:rounded-[32px] xl:rounded-[44px] overflow-hidden border border-white/10 shadow-[0_24px_65px_rgba(0,0,0,0.85)] bg-[#090504] px-5 sm:px-10 lg:px-16 xl:px-20 pt-10 sm:pt-16 lg:pt-20 xl:pt-24 pb-8 sm:pb-12 lg:pb-14 xl:pb-16 text-white"
       >
         
         {/* Background Atmospheric Layers: Cinematic Dark-Burgundy-to-Orange Gradient */}
@@ -62,7 +62,7 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
           1. TOP SECTION — CONTACT AND BRAND (Spacious Two-Column Editorial Grid)
           ========================================================================
         */}
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-10 sm:mb-14">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-start mb-10 sm:mb-14 xl:mb-18">
           
           {/* LEFT COLUMN: Project Enquiry Headline & CTA (lg:col-span-7) */}
           <motion.div 
@@ -73,17 +73,17 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
             className="lg:col-span-7 flex flex-col items-start"
           >
             {/* Small uppercase label */}
-            <div className="inline-block font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-bold tracking-widest uppercase mb-3 px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/20">
+            <div className="inline-block font-mono text-[#FF8738] text-[11px] sm:text-[12px] xl:text-[13px] font-bold tracking-widest uppercase mb-3 px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/20">
               [ LET'S BUILD SOMETHING ]
             </div>
 
             {/* Large editorial headline */}
-            <h2 className="font-anton text-[34px] sm:text-[50px] lg:text-[62px] font-normal text-white uppercase tracking-tight leading-[0.95] mb-3.5">
+            <h2 className="font-anton text-[34px] sm:text-[50px] lg:text-[62px] xl:text-[74px] 2xl:text-[84px] font-normal text-white uppercase tracking-tight leading-[0.95] mb-3.5 xl:mb-5">
               HAVE A PROJECT<br className="hidden sm:block" /> IN MIND?
             </h2>
 
             {/* Short supporting copy */}
-            <p className="font-mono text-white/75 text-[13px] sm:text-[15px] lg:text-[16px] max-w-[520px] leading-relaxed mb-6 sm:mb-8">
+            <p className="font-mono text-white/75 text-[13px] sm:text-[15px] lg:text-[16px] xl:text-[18px] max-w-[520px] xl:max-w-[620px] leading-relaxed mb-6 sm:mb-8 xl:mb-10">
               Let's turn your next big idea into something people remember.
             </p>
 
@@ -92,10 +92,10 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
               type="button"
               onClick={handleStartProject}
               data-cursor="hover"
-              className="group relative inline-flex items-center justify-center gap-2.5 px-7 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#FF4D0A] hover:bg-[#ff6426] text-white font-mono text-[12px] sm:text-[13px] font-bold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_24px_rgba(255,77,10,0.38)] hover:shadow-[0_8px_36px_rgba(255,77,10,0.58)] active:scale-95 border border-[#FF8738]/30"
+              className="group relative inline-flex items-center justify-center gap-2.5 px-7 sm:px-9 xl:px-11 py-3.5 sm:py-4 xl:py-5 rounded-full bg-[#FF4D0A] hover:bg-[#ff6426] text-white font-mono text-[12px] sm:text-[13px] xl:text-[15px] font-bold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_24px_rgba(255,77,10,0.38)] hover:shadow-[0_8px_36px_rgba(255,77,10,0.58)] active:scale-95 border border-[#FF8738]/30"
             >
               <span>START A PROJECT</span>
-              <ArrowUpRight className="w-4 h-4 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+              <ArrowUpRight className="w-4 h-4 xl:w-5 xl:h-5 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
             </button>
           </motion.div>
 
@@ -108,12 +108,12 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
             className="lg:col-span-5 flex flex-col items-start lg:items-end text-left lg:text-right gap-3 pt-2 lg:pt-3"
           >
             {/* Brand name */}
-            <h3 className="font-jaro text-[32px] sm:text-[42px] lg:text-[48px] uppercase text-white tracking-wide leading-none">
+            <h3 className="font-jaro text-[32px] sm:text-[42px] lg:text-[48px] xl:text-[58px] uppercase text-white tracking-wide leading-none">
               northup.studio
             </h3>
 
             {/* Location */}
-            <div className="font-mono text-[12px] sm:text-[14px] text-white/60 tracking-wider uppercase">
+            <div className="font-mono text-[12px] sm:text-[14px] xl:text-[15px] text-white/60 tracking-wider uppercase">
               Pune, India
             </div>
 
@@ -121,12 +121,12 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
             <a 
               href="mailto:northup4work@gmail.com" 
               data-cursor="hover"
-              className="group inline-flex items-center gap-2 font-mono text-[13px] sm:text-[15px] text-white/90 hover:text-[#FF8738] transition-colors py-1 outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] rounded-lg"
+              className="group inline-flex items-center gap-2 font-mono text-[13px] sm:text-[15px] xl:text-[16px] text-white/90 hover:text-[#FF8738] transition-colors py-1 outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] rounded-lg"
             >
               <span className="underline decoration-white/30 underline-offset-4 group-hover:decoration-[#FF8738] transition-all">
                 northup4work@gmail.com
               </span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#FF8738] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <ArrowUpRight className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#FF8738] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
 
             {/* Official Instagram Handle Link */}
@@ -135,16 +135,16 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
               target="_blank" 
               rel="noreferrer" 
               data-cursor="hover"
-              className="group inline-flex items-center gap-2 font-mono text-[12px] sm:text-[14px] text-white/75 hover:text-[#FF8738] transition-colors py-0.5 outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] rounded-lg"
+              className="group inline-flex items-center gap-2 font-mono text-[12px] sm:text-[14px] xl:text-[15px] text-white/75 hover:text-[#FF8738] transition-colors py-0.5 outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D0A] rounded-lg"
             >
               <span className="underline decoration-white/30 underline-offset-4 group-hover:decoration-[#FF8738] transition-all">
                 @northup.studio
               </span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#FF8738] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <ArrowUpRight className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#FF8738] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
 
             {/* Availability Pill */}
-            <div className="mt-1 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-[10px] sm:text-[11px] tracking-wider uppercase">
+            <div className="mt-1 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-[10px] sm:text-[11px] xl:text-[12px] tracking-wider uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>Available for New Projects</span>
             </div>
@@ -153,21 +153,21 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
         </div>
 
         {/* Thin Divider Line between Top & Middle Sections */}
-        <div className="relative z-10 w-full h-px bg-white/10 my-8 sm:my-12" />
+        <div className="relative z-10 w-full h-px bg-white/10 my-8 sm:my-12 xl:my-14" />
 
         {/* 
           ========================================================================
           2. MIDDLE SECTION — ORGANIZED LINK COLUMNS (Studio, Case Studies, Information, Follow Us)
           ========================================================================
         */}
-        <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 mb-10 sm:mb-14">
+        <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 xl:gap-16 mb-10 sm:mb-14 xl:mb-18">
           
           {/* Column 1: SERVICES */}
           <div className="flex flex-col items-start gap-3">
-            <h4 className="font-mono text-[11px] sm:text-[12px] font-bold text-[#FF8738] tracking-widest uppercase mb-1">
+            <h4 className="font-mono text-[11px] sm:text-[12px] xl:text-[13px] font-bold text-[#FF8738] tracking-widest uppercase mb-1">
               SERVICES
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-2 xl:space-y-2.5">
               {[
                 { name: 'Web Design & Dev', href: '/services/web-design-development' },
                 { name: 'Brand Identity', href: '/services/brand-identity-design' },
@@ -185,7 +185,7 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
                       }
                     }}
                     data-cursor="hover" 
-                    className="group inline-flex items-center gap-1.5 font-mono text-[13px] sm:text-[14px] text-white/70 hover:text-white transition-all duration-200"
+                    className="group inline-flex items-center gap-1.5 font-mono text-[13px] sm:text-[14px] xl:text-[15.5px] text-white/70 hover:text-white transition-all duration-200"
                   >
                     <span className="text-[#FF4D0A] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">
                       ›
@@ -201,10 +201,10 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
 
           {/* Column 2: CASE STUDIES */}
           <div className="flex flex-col items-start gap-3">
-            <h4 className="font-mono text-[11px] sm:text-[12px] font-bold text-[#FF8738] tracking-widest uppercase mb-1">
+            <h4 className="font-mono text-[11px] sm:text-[12px] xl:text-[13px] font-bold text-[#FF8738] tracking-widest uppercase mb-1">
               CASE STUDIES
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-2 xl:space-y-2.5">
               {[
                 { name: 'Atelier Estates', href: '/work/atelier-estates' },
                 { name: 'Aurelis Dental', href: '/work/arulis-dental-clinic' },
@@ -222,7 +222,7 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
                       }
                     }}
                     data-cursor="hover" 
-                    className="group inline-flex items-center gap-1.5 font-mono text-[13px] sm:text-[14px] text-white/70 hover:text-white transition-all duration-200"
+                    className="group inline-flex items-center gap-1.5 font-mono text-[13px] sm:text-[14px] xl:text-[15.5px] text-white/70 hover:text-white transition-all duration-200"
                   >
                     <span className="text-[#FF4D0A] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">
                       ›
@@ -238,10 +238,10 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
 
           {/* Column 3: STUDIO & LEGAL */}
           <div className="flex flex-col items-start gap-3">
-            <h4 className="font-mono text-[11px] sm:text-[12px] font-bold text-[#FF8738] tracking-widest uppercase mb-1">
+            <h4 className="font-mono text-[11px] sm:text-[12px] xl:text-[13px] font-bold text-[#FF8738] tracking-widest uppercase mb-1">
               STUDIO &amp; LEGAL
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-2 xl:space-y-2.5">
               {[
                 { name: 'Home', href: '/' },
                 { name: 'Work', href: '/#work' },
@@ -261,7 +261,7 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
                       }
                     }}
                     data-cursor="hover" 
-                    className="group inline-flex items-center gap-1.5 font-mono text-[13px] sm:text-[14px] text-white/70 hover:text-white transition-all duration-200"
+                    className="group inline-flex items-center gap-1.5 font-mono text-[13px] sm:text-[14px] xl:text-[15.5px] text-white/70 hover:text-white transition-all duration-200"
                   >
                     <span className="text-[#FF4D0A] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">
                       ›
@@ -277,7 +277,7 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
 
           {/* Column 4: FOLLOW US */}
           <div className="col-span-2 md:col-span-1 flex flex-col items-start gap-3 pt-2 md:pt-0">
-            <h4 className="font-mono text-[11px] sm:text-[12px] font-bold text-[#FF8738] tracking-widest uppercase mb-1">
+            <h4 className="font-mono text-[11px] sm:text-[12px] xl:text-[13px] font-bold text-[#FF8738] tracking-widest uppercase mb-1">
               CONNECT
             </h4>
             <ul className="flex flex-row md:flex-col items-center md:items-start gap-5 md:gap-2">
@@ -291,7 +291,7 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
                     target={item.href.startsWith('mailto:') ? undefined : '_blank'} 
                     rel={item.href.startsWith('mailto:') ? undefined : 'noreferrer'} 
                     data-cursor="hover" 
-                    className="group inline-flex items-center gap-1.5 font-mono text-[13px] sm:text-[14px] text-white/70 hover:text-white transition-all duration-200"
+                    className="group inline-flex items-center gap-1.5 font-mono text-[13px] sm:text-[14px] xl:text-[15.5px] text-white/70 hover:text-white transition-all duration-200"
                   >
                     <span className="group-hover:translate-x-0.5 transition-transform duration-200">
                       {item.name} {item.handle && <span className="text-[#FF8738] text-[12px] opacity-90">({item.handle})</span>}
@@ -317,7 +317,7 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="relative z-10 w-full overflow-hidden my-4 sm:my-8 select-none"
         >
-          <div className="font-anton text-[clamp(3.3rem,16.5vw,13.8rem)] uppercase leading-[0.82] tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-[#F5F1ED] to-white/30 whitespace-nowrap drop-shadow-[0_12px_40px_rgba(0,0,0,0.85)] flex items-start justify-center sm:justify-start">
+          <div className="font-anton text-[clamp(3.3rem,16.5vw,13.8rem)] xl:text-[clamp(10.5rem,15.5vw,17.5rem)] 2xl:text-[clamp(12.5rem,15vw,19.5rem)] uppercase leading-[0.82] tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-[#F5F1ED] to-white/30 whitespace-nowrap drop-shadow-[0_12px_40px_rgba(0,0,0,0.85)] flex items-start justify-center sm:justify-start">
             <span>NORTHUP</span>
             <span className="font-mono text-[0.32em] text-[#FF8738] ml-1.5 sm:ml-3 pt-1 sm:pt-2 font-bold tracking-normal select-none">
               ®
