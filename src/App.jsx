@@ -62,6 +62,22 @@ export default function App({ initialRoute = '' } = {}) {
   })
   
   const lenisRef = useRef(null)
+  const lastTrackedRouteRef = useRef(currentRoute)
+
+  // Push SPA route changes to GTM dataLayer (skipping initial mount so GTM All Pages handles initial page_view)
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    if (lastTrackedRouteRef.current === currentRoute) return
+    lastTrackedRouteRef.current = currentRoute
+
+    window.dataLayer = window.dataLayer || []
+    window.dataLayer.push({
+      event: 'spa_page_view',
+      page_path: window.location.pathname + window.location.search,
+      page_location: window.location.href,
+      page_title: document.title,
+    })
+  }, [currentRoute])
 
   // Initialize smooth inertia scrolling with Lenis
   useEffect(() => {
