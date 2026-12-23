@@ -246,21 +246,9 @@ export default function Approach({ onOpenContact, onNavigate }) {
   const teamMembers = [
     {
       name: "Tanay Deshmukh",
-      role: "Design & Technical",
+      role: "Founder — Design & Technical",
       image: "/assets/tanay.png",
-      tag: "Design & Technical",
-    },
-    {
-      name: "Vikranth Dixit",
-      role: "Social Media & creative",
-      image: "/assets/vikranth.png",
-      tag: "Creative",
-    },
-    {
-      name: "TANMAY SHORI",
-      role: "Social Media & creative",
-      image: "/assets/tanmay.png",
-      tag: "Creative",
+      tag: "Founder",
     },
   ]
 
@@ -751,8 +739,8 @@ export default function Approach({ onOpenContact, onNavigate }) {
         */}
         <div id="about" className="relative z-10 rounded-[22px] sm:rounded-[28px] p-5 sm:p-8 lg:p-10 xl:p-12 bg-[#0D0C0B] border border-white/[0.06] shadow-2xl scroll-mt-28">
           
-          {/* 3 Team Member Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 xl:gap-8 mb-10 sm:mb-14 xl:mb-16">
+          {/* Founder Card */}
+          <div className="flex justify-center mb-10 sm:mb-14 xl:mb-16">
             {teamMembers.map((member, idx) => (
               <motion.div
                 key={idx}
@@ -760,7 +748,7 @@ export default function Approach({ onOpenContact, onNavigate }) {
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.75, delay: shouldReduceMotion ? 0 : idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative rounded-2xl overflow-hidden bg-black/50 border border-white/[0.08] hover:border-[#FF4D0A]/50 hover:-translate-y-2 shadow-xl hover:shadow-[0_24px_50px_rgba(0,0,0,0.9)] transition-all duration-500 flex flex-col"
+                className="group relative w-full max-w-[360px] sm:max-w-[390px] xl:max-w-[420px] rounded-2xl overflow-hidden bg-black/50 border border-white/[0.08] hover:border-[#FF4D0A]/50 hover:-translate-y-2 shadow-xl hover:shadow-[0_24px_50px_rgba(0,0,0,0.9)] transition-all duration-500 flex flex-col"
               >
                 {/* Portrait with glowing orange ambiance */}
                 <div className="relative aspect-[4/5] overflow-hidden bg-black">

@@ -4,21 +4,9 @@ export default function Team() {
   const teamMembers = [
     {
       name: "Tanay Deshmukh",
-      role: "Design & Technical",
+      role: "Founder — Design & Technical",
       image: "/assets/tanay.png",
-      tag: "Design & Technical",
-    },
-    {
-      name: "Vikranth Dixit",
-      role: "Social Media & creative",
-      image: "/assets/vikranth.png",
-      tag: "Creative",
-    },
-    {
-      name: "TANMAY SHORI",
-      role: "Social Media & creative",
-      image: "/assets/tanmay.png",
-      tag: "Creative",
+      tag: "Founder",
     },
   ]
 
@@ -41,12 +29,12 @@ export default function Team() {
         {/* Subtle Ambient Top Glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-56 bg-gradient-to-b from-[#26130E] via-[#FF4D0A]/10 to-transparent blur-3xl pointer-events-none opacity-50" />
 
-        {/* 3 Team Member Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-16 relative z-10">
+        {/* Founder Card */}
+        <div className="flex justify-center mb-16 relative z-10">
           {teamMembers.map((member, idx) => (
             <div
               key={idx}
-              className="group relative rounded-2xl overflow-hidden bg-[#1E1613] border border-white/[0.08] hover:border-[#FF4D0A]/40 shadow-xl transition-all duration-300 flex flex-col"
+              className="group relative w-full max-w-[380px] rounded-2xl overflow-hidden bg-[#1E1613] border border-white/[0.08] hover:border-[#FF4D0A]/40 shadow-xl transition-all duration-300 flex flex-col"
             >
               {/* Portrait Image with warm rim lighting */}
               <div className="relative aspect-[4/5] overflow-hidden bg-black">
