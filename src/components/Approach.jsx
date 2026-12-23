@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import ServiceModal from './ServiceModal'
 import ImpactStorytelling from './ImpactStorytelling'
+import FounderSection from './FounderSection'
 
 export default function Approach({ onOpenContact, onNavigate }) {
   const shouldReduceMotion = useReducedMotion()
@@ -241,15 +242,6 @@ export default function Approach({ onOpenContact, onNavigate }) {
     { num: "02", title: "PLAN", desc: "Define architecture, visual style, and roadmap." },
     { num: "03", title: "CREATE", desc: "Design and build, refining with your feedback." },
     { num: "04", title: "DELIVER", desc: "Launch the final asset and prepare for scale." },
-  ]
-
-  const teamMembers = [
-    {
-      name: "Tanay Deshmukh",
-      role: "Founder — Design & Technical",
-      image: "/assets/tanay.png",
-      tag: "Founder",
-    },
   ]
 
   const toolkit = [
@@ -737,47 +729,10 @@ export default function Approach({ onOpenContact, onNavigate }) {
           5. Inner Container: Team & Everyday Toolkit (Figma Rectangle 15)
           ========================================================================
         */}
-        <div id="about" className="relative z-10 rounded-[22px] sm:rounded-[28px] p-5 sm:p-8 lg:p-10 xl:p-12 bg-[#0D0C0B] border border-white/[0.06] shadow-2xl scroll-mt-28">
+        <div id="about" className="relative z-10 rounded-[22px] sm:rounded-[28px] p-5 sm:p-8 lg:p-10 xl:p-12 bg-[#0D0C0B] border border-white/[0.06] shadow-2xl scroll-mt-28 overflow-hidden">
           
-          {/* Founder Card */}
-          <div className="flex justify-center mb-10 sm:mb-14 xl:mb-16">
-            {teamMembers.map((member, idx) => (
-              <motion.div
-                key={idx}
-                initial={shouldReduceMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 45, scale: 0.985 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.75, delay: shouldReduceMotion ? 0 : idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative w-full max-w-[360px] sm:max-w-[390px] xl:max-w-[420px] rounded-2xl overflow-hidden bg-black/50 border border-white/[0.08] hover:border-[#FF4D0A]/50 hover:-translate-y-2 shadow-xl hover:shadow-[0_24px_50px_rgba(0,0,0,0.9)] transition-all duration-500 flex flex-col"
-              >
-                {/* Portrait with glowing orange ambiance */}
-                <div className="relative aspect-[4/5] overflow-hidden bg-black">
-                  <img 
-                    src={member.image} 
-                    alt={`${member.name} - ${member.role} at Northup Studio`}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90" />
-                  
-                  <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/[0.12] text-[11px] font-mono text-[#FF8738]">
-                    {member.tag}
-                  </div>
-                </div>
-
-                {/* Info Bottom */}
-                <div className="p-4 sm:p-5 xl:p-6 pt-2 flex flex-col items-start bg-black/60">
-                  <h4 className="font-mono text-[18px] sm:text-[20px] xl:text-[22px] font-bold text-white group-hover:text-[#FF8738] transition-colors">
-                    {member.name}
-                  </h4>
-                  <p className="font-mono text-[11px] xl:text-[12px] text-white/70 tracking-wider uppercase mt-1">
-                    {member.role}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          {/* Editorial Founder Section */}
+          <FounderSection onOpenContact={onOpenContact} />
 
           {/* Typography Banner */}
           <div className="text-center max-w-[900px] xl:max-w-[1080px] mx-auto mb-10 sm:mb-12 xl:mb-16">
