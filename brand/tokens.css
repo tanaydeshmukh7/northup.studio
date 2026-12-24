@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Northup Studio — Brand Design System Tokens (CSS Custom Properties)
+   Source of truth synced with brand/tokens.json and tailwind.config.js
+   ========================================================================== */
+
+:root {
+  /* Surface & Canvas Polarity (Dark-First Obsidian) */
+  --nu-bg-obsidian: #0B0908;
+  --nu-bg-void: #080302;
+  --nu-bg-secondary: #15100E;
+  --nu-bg-surface: #1E1613;
+  --nu-bg-pill: #241A16;
+  --nu-bg-bronze: #26130E;
+
+  /* Fire Scale (Unified Brand Accents) */
+  --nu-fire-primary: #FF4D0A;
+  --nu-fire-amber: #FF8738;
+  --nu-fire-crimson: #D41600;
+  --nu-fire-ember: #760900;
+  --nu-fire-ember-dark: #380702;
+
+  /* Editorial Contrast Mode (Warm Ivory Manifesto Cards) */
+  --nu-ivory-top: #FAF8F5;
+  --nu-ivory-mid: #F8F5F0;
+  --nu-ivory-base: #F5F1EB;
+  --nu-ivory-border: #E7E2D8;
+  --nu-ivory-ink: #0F0E0C;
+  --nu-ivory-ink-secondary: #544E48;
+  --nu-ivory-ink-muted: #8C827A;
+
+  /* Text & Hairline Borders */
+  --nu-text-primary: #F5F1ED;
+  --nu-text-pure: #FFFFFF;
+  --nu-text-muted: #BDB4AE;
+  --nu-border-hairline: rgba(255, 255, 255, 0.12);
+  --nu-border-subtle: rgba(255, 255, 255, 0.10);
+  --nu-border-focus: rgba(255, 135, 56, 0.30);
+
+  /* Typography */
+  --nu-font-display: 'Jaro', sans-serif;
+  --nu-font-callout: 'Anton', sans-serif;
+  --nu-font-mono: 'IBM Plex Mono', monospace;
+
+  /* Radii */
+  --nu-radius-pill: 9999px;
+  --nu-radius-frame-sm: 20px;
+  --nu-radius-frame-md: 28px;
+  --nu-radius-frame-lg: 36px;
+  --nu-radius-frame-xl: 44px;
+
+  /* Motion */
+  --nu-ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --nu-duration-fast: 200ms;
+  --nu-duration-reveal: 500ms;
+
+  /* Shadows & Glows */
+  --nu-glow-warm: 0 0 40px -8px rgba(255, 77, 10, 0.25);
+  --nu-glow-ambient: 0 0 60px -12px rgba(255, 135, 56, 0.20);
+  --nu-glow-cta: 0 4px 24px rgba(255, 77, 10, 0.38);
+  --nu-frame-shadow: 0 16px 50px rgba(0, 0, 0, 0.85);
+
+  /* Signature Gradients */
+  --nu-gradient-fire: linear-gradient(90deg, #FF4D0A 0%, #FF8738 100%);
+  --nu-gradient-aura-hero: radial-gradient(circle at 74% 58%, #FF4D0A 0%, #D41600 30%, #760900 58%, #15100E 85%, #080302 100%);
+  --nu-gradient-aura-footer: radial-gradient(circle at 82% 65%, #FF4D0A 0%, #D41600 32%, #380702 62%, #080302 100%);
+}

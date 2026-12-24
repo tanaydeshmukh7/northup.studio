@@ -9,12 +9,21 @@ export default {
       colors: {
         northup: {
           bg: "#0B0908",
+          void: "#080302",
           secondary: "#15100E",
           brown: "#26130E",
           orange: "#FF4D0A",
           amber: "#FF8738",
+          crimson: "#D41600",
+          ember: "#760900",
+          emberDark: "#380702",
           white: "#F5F1ED",
           muted: "#BDB4AE",
+          ivory: "#F5F1EB",
+          ivoryTop: "#FAF8F5",
+          ivoryBorder: "#E7E2D8",
+          ink: "#0F0E0C",
+          inkSecondary: "#544E48",
           border: "rgba(255, 255, 255, 0.12)",
           card: "#15100E",
           surface: "#1E1613",
@@ -34,6 +43,8 @@ export default {
         }
       },
       fontFamily: {
+        display: ["'Jaro'", "sans-serif"],
+        callout: ["'Anton'", "sans-serif"],
         keania: ["'Keania One'", "cursive"],
         mono: ["'IBM Plex Mono'", "monospace"],
         jaro: ["'Jaro'", "sans-serif"],
@@ -45,6 +56,9 @@ export default {
         syne: ["'Syne'", "sans-serif"],
         oswald: ["'Oswald'", "sans-serif"],
         jetbrains: ["'JetBrains Mono'", "monospace"],
+      },
+      transitionTimingFunction: {
+        editorial: "cubic-bezier(0.16, 1, 0.3, 1)",
       },
       keyframes: {
         marquee: {

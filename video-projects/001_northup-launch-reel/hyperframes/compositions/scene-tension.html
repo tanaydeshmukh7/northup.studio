@@ -1,0 +1,185 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Anton';
+      src: url('assets/fonts/anton.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0B0908;
+    }
+    .tension-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 90px 90px;
+    }
+    .tension-card {
+      position: absolute;
+      left: 124px;
+      top: 300px;
+      width: 646px;
+      height: 920px;
+      border-radius: 28px;
+      background: #15100E;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .tension-layer {
+      position: absolute;
+      inset: 0;
+      padding: 56px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 28px;
+    }
+    .tension-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #BDB4AE;
+    }
+    .tension-old {
+      font-family: 'Anton', sans-serif;
+      font-size: 84px;
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: #BDB4AE;
+    }
+    .tension-new-layer {
+      background: radial-gradient(circle at 80% 25%, rgba(255, 77, 10, 0.28) 0%, #15100E 65%, #0B0908 100%);
+    }
+    .tension-scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #FF4D0A, #FF8738, transparent);
+      box-shadow: 0 0 28px 6px rgba(255, 77, 10, 0.65);
+      pointer-events: none;
+    }
+    .tension-new-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 88px;
+      line-height: 0.94;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+    .tension-accent {
+      color: #FF4D0A;
+    }
+    .tension-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 30px;
+      line-height: 1.45;
+      color: #F5F1ED;
+    }
+    .tension-footer {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 28px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FF8738;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-tension" data-width="1080" data-height="1920">
+    <div class="tension-grid" data-layout-ignore></div>
+
+    <div id="tension-card" class="tension-card">
+      <!-- Outgoing state (0 - 1.25s) -->
+      <div id="tension-old-clip" class="clip" data-start="0" data-duration="1.25" data-track-index="0" style="position:absolute;inset:0;">
+        <div id="tension-old-layer" class="tension-layer">
+          <div class="tension-tag">[ THE PROBLEM ]</div>
+          <div id="tension-old-copy" class="tension-old">
+            GENERIC<br />TEMPLATES.
+          </div>
+          <div class="tension-tag">SLOW · FORGETTABLE</div>
+        </div>
+      </div>
+
+      <!-- Incoming Northup Standard state (1.15 - 3.0s) -->
+      <div id="tension-new-clip" class="clip" data-start="1.15" data-duration="1.85" data-track-index="1" style="position:absolute;inset:0;">
+        <div id="tension-new-layer" class="tension-layer tension-new-layer">
+          <div class="tension-footer">[ NORTHUP STANDARD ]</div>
+          <div>
+            <div id="tension-new-title" class="tension-new-title">
+              SYSTEMS<br />THAT <span class="tension-accent">STAND<br />APART.</span>
+            </div>
+            <div id="tension-sub" class="tension-sub" style="margin-top:26px;">
+              Sharper brands. Engineered systems.
+            </div>
+          </div>
+          <div class="tension-footer">EST. 2026 · PUNE</div>
+        </div>
+        <div id="tension-scanline" class="tension-scanline" data-layout-ignore></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#tension-card",
+      { y: 28, opacity: 0.92 },
+      { y: 0, opacity: 1, duration: 0.28, ease: "expo.out" },
+      0
+    );
+
+    tl.fromTo(
+      "#tension-old-layer",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.14, ease: "power2.in" },
+      1.1
+    );
+
+    // Wipe in Northup Standard at t=1.15s via clip-path + fiery scanline
+    tl.fromTo(
+      "#tension-new-layer",
+      { clipPath: "inset(0 0 100% 0)" },
+      { clipPath: "inset(0 0 0% 0)", duration: 0.36, ease: "expo.out" },
+      1.15
+    );
+    tl.fromTo(
+      "#tension-scanline",
+      { y: 0, opacity: 1 },
+      { y: 920, opacity: 0, duration: 0.38, ease: "expo.out" },
+      1.15
+    );
+    tl.fromTo(
+      "#tension-new-title",
+      { y: 18, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.26, ease: "expo.out" },
+      1.22
+    );
+    tl.fromTo(
+      "#tension-sub",
+      { y: 14, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.24, ease: "expo.out" },
+      1.28
+    );
+
+    // Crisp upward exit without going fully black before cut at 3.0s
+    tl.fromTo(
+      "#tension-card",
+      { y: 0, opacity: 1 },
+      { y: -32, opacity: 0.25, duration: 0.22, ease: "power3.in", immediateRender: false },
+      2.78
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-tension"] = tl;
+  </script>
+</template>

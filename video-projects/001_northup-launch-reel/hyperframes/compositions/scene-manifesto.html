@@ -1,0 +1,190 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Anton';
+      src: url('assets/fonts/anton.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0B0908;
+    }
+    .ivory-flood {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #FAF8F5 0%, #F8F5F0 55%, #F5F1EB 100%);
+    }
+    .manifesto-card {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      width: 650px;
+      height: 920px;
+      border-radius: 32px;
+      background: #FAF8F5;
+      border: 2px solid #E7E2D8;
+      box-shadow: 0 28px 70px rgba(15, 14, 12, 0.14);
+      padding: 52px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .manifesto-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      align-self: flex-start;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      background: rgba(15, 14, 12, 0.05);
+      border: 1px solid rgba(15, 14, 12, 0.12);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0F0E0C;
+    }
+    .manifesto-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: #FF4D0A;
+    }
+    .manifesto-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .m-mask {
+      overflow: hidden;
+      padding-bottom: 6px;
+    }
+    .m-line {
+      font-family: 'Anton', sans-serif;
+      font-size: 74px;
+      line-height: 0.94;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+    .m-ink {
+      color: #0F0E0C;
+    }
+    .m-sec {
+      color: #544E48;
+    }
+    .m-fire {
+      color: #FF4D0A;
+    }
+    .m-divider {
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #FF4D0A 0%, rgba(255, 77, 10, 0.25) 100%);
+      transform-origin: left center;
+    }
+    .manifesto-meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #544E48;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-manifesto" data-width="1080" data-height="1920">
+    <div id="manifesto-stage" class="clip" data-start="0" data-duration="4.5" data-track-index="0" style="position:absolute;inset:0;">
+      <div id="ivory-flood" class="ivory-flood" data-layout-ignore></div>
+
+      <div id="manifesto-card" class="manifesto-card">
+        <div id="manifesto-pill" class="manifesto-pill">
+          <span class="manifesto-dot"></span>
+          <span>STUDIO PROMISE</span>
+        </div>
+
+        <div class="manifesto-lines">
+          <div class="m-mask">
+            <div id="m-l1" class="m-line m-ink">CLEAR THINKING.</div>
+          </div>
+          <div class="m-mask">
+            <div id="m-l2" class="m-line m-sec">CONSIDERED DESIGN.</div>
+          </div>
+          <div class="m-mask">
+            <div id="m-l3" class="m-line m-ink">
+              BUILT TO WORK <span class="m-fire">LONG AFTER LAUNCH.</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div id="m-divider" class="m-divider" style="margin-bottom:22px;"></div>
+          <div id="m-meta" class="manifesto-meta">ZERO CODE OBSOLESCENCE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Colour flood from top completes cleanly by 0.24s
+    tl.fromTo(
+      "#ivory-flood",
+      { clipPath: "inset(100% 0 0 0)" },
+      { clipPath: "inset(0% 0 0 0)", duration: 0.24, ease: "power2.inOut" },
+      0
+    );
+    tl.fromTo(
+      "#manifesto-card",
+      { y: 28, opacity: 0.8 },
+      { y: 0, opacity: 1, duration: 0.34, ease: "expo.out" },
+      0
+    );
+
+    tl.fromTo(
+      "#m-l1",
+      { yPercent: 100, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 0.36, ease: "expo.out" },
+      0.16
+    );
+    tl.fromTo(
+      "#m-l2",
+      { yPercent: 100, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 0.36, ease: "expo.out" },
+      0.48
+    );
+    tl.fromTo(
+      "#m-l3",
+      { yPercent: 100, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 0.42, ease: "expo.out" },
+      0.8
+    );
+    tl.fromTo(
+      "#m-divider",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.42, ease: "power2.inOut" },
+      1.12
+    );
+    tl.fromTo(
+      "#m-meta",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.32, ease: "expo.out" },
+      1.26
+    );
+
+    // Exit into obsidian endcard (immediateRender: false preserves baseline)
+    tl.fromTo(
+      "#manifesto-card",
+      { scale: 1, opacity: 1 },
+      { scale: 0.96, opacity: 0.25, duration: 0.22, ease: "power3.in", immediateRender: false },
+      4.28
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-manifesto"] = tl;
+  </script>
+</template>

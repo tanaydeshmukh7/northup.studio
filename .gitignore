@@ -46,3 +46,32 @@ verify_*.cjs
 
 
 .vercel
+
+# Video Production Workspace (keep structure, scripts, briefs, and _assets/brand tracked; ignore heavy raw media/caches/exports)
+video-projects/**/01_footage/**
+!video-projects/**/01_footage/**/
+!video-projects/**/01_footage/**/.gitkeep
+video-projects/**/02_audio/**
+!video-projects/**/02_audio/**/
+!video-projects/**/02_audio/**/.gitkeep
+video-projects/**/03_ae/renders/**
+!video-projects/**/03_ae/renders/.gitkeep
+video-projects/**/04_resolve/cache/**
+!video-projects/**/04_resolve/cache/.gitkeep
+video-projects/**/05_exports/**
+!video-projects/**/05_exports/**/
+!video-projects/**/05_exports/**/.gitkeep
+video-projects/_music/*
+!video-projects/_music/.gitkeep
+video-projects/_luts/*
+!video-projects/_luts/.gitkeep
+video-projects/**/*.mp4
+video-projects/**/*.mov
+video-projects/**/*.mkv
+video-projects/**/*.avi
+video-projects/**/*.wav
+video-projects/**/*.mp3
+video-projects/**/*.aep
+video-projects/**/*.drp
+video-projects/**/*.drt
+

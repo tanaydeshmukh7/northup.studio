@@ -105,7 +105,7 @@ async function runBrowserTests() {
   assert(await page.locator('input[name="email"]').isVisible(), 'Work Email input is present');
   assert(await page.locator('input[name="company"]').isVisible(), 'Company input is present');
   assert(await page.locator('button:has-text("Website Design")').isVisible(), 'Service choice buttons are present');
-  assert(await page.locator('select[name="budget"]').isVisible(), 'Budget selector is present');
+  assert((await page.locator('select[name="budget"]').count()) === 0, 'Estimated Budget selector is removed');
   assert(await page.locator('select[name="timeline"]').isVisible(), 'Timeline selector is present');
   assert(await page.locator('textarea[name="project_description"]').isVisible(), 'Project description textarea is present');
   assert(await page.locator('input[name="privacy_consent"]').isVisible(), 'Privacy consent checkbox is present');

@@ -1,0 +1,135 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"eyebrow","type":"string","label":"Eyebrow","default":"BRANDING × WEB × AI"},
+    {"id":"hookLine1","type":"string","label":"Hook Line 1","default":"Lost online?"},
+    {"id":"wordmark","type":"string","label":"Studio Wordmark","default":"northup.studio"},
+    {"id":"ctaLabel","type":"string","label":"CTA Label","default":"START A PROJECT ↗"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: 'Jaro';
+        src: url('assets/fonts/jaro.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Anton';
+        src: url('assets/fonts/anton.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      :root {
+        --nu-obsidian: #0B0908;
+        --nu-void: #080302;
+        --nu-secondary: #15100E;
+        --nu-fire: #FF4D0A;
+        --nu-amber: #FF8738;
+        --nu-crimson: #D41600;
+        --nu-ember: #760900;
+        --nu-ivory: #F5F1EB;
+        --nu-white: #F5F1ED;
+        --nu-muted: #BDB4AE;
+        --nu-ink: #0F0E0C;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0B0908;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0B0908;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="24"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="scene-hook"
+        data-composition-id="scene-hook"
+        data-composition-src="compositions/scene-hook.html"
+        data-start="0"
+        data-duration="3"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="scene-tension"
+        data-composition-id="scene-tension"
+        data-composition-src="compositions/scene-tension.html"
+        data-start="3"
+        data-duration="3"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="scene-proof"
+        data-composition-id="scene-proof"
+        data-composition-src="compositions/scene-proof.html"
+        data-start="6"
+        data-duration="9"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="scene-manifesto"
+        data-composition-id="scene-manifesto"
+        data-composition-src="compositions/scene-manifesto.html"
+        data-start="15"
+        data-duration="4.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="scene-endcard"
+        data-composition-id="scene-endcard"
+        data-composition-src="compositions/scene-endcard.html"
+        data-start="19.5"
+        data-duration="4.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

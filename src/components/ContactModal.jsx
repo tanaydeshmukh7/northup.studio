@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X, Check, Copy, Mail, Send, ArrowUpRight, AlertCircle, Loader2 } from 'lucide-react'
 import {
   CONTACT_SERVICES,
-  CONTACT_BUDGETS,
   CONTACT_TIMELINES,
   validateContactForm,
   submitContactEnquiry,
@@ -31,7 +30,6 @@ export default function ContactModal({
     email: '',
     company: '',
     service: resolveInitialService(initialSubject),
-    budget: '₹50,000 – ₹1,00,000',
     timeline: '1 – 2 months',
     project_description: '',
     privacy_consent: false,
@@ -79,7 +77,6 @@ export default function ContactModal({
         email: '',
         company: '',
         service: resolveInitialService(initialSubject),
-        budget: '₹50,000 – ₹1,00,000',
         timeline: '1 – 2 months',
         project_description: '',
         privacy_consent: false,
@@ -104,7 +101,6 @@ export default function ContactModal({
           email: '',
           company: '',
           service: resolveInitialService(initialSubject),
-          budget: '₹50,000 – ₹1,00,000',
           timeline: '1 – 2 months',
           project_description: '',
           privacy_consent: false,
@@ -571,55 +567,28 @@ export default function ContactModal({
                       )}
                     </div>
 
-                    {/* Estimated Budget & Timeline Row */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {/* Budget */}
-                      <div>
-                        <div className="flex justify-between items-center mb-1.5">
-                          <label htmlFor="contact-budget" className="block text-xs font-mono font-medium text-[#BDB4AE]">
-                            Estimated Budget
-                          </label>
-                          <span className="text-[11px] font-mono text-white/40">Optional</span>
-                        </div>
-                        <select
-                          id="contact-budget"
-                          name="budget"
-                          disabled={isSubmitting}
-                          value={formData.budget}
-                          onChange={(e) => handleChange('budget', e.target.value)}
-                          className="w-full px-4 py-3 rounded-xl bg-[#1B1411] border border-white/[0.08] text-[#F5F1ED] text-xs font-mono focus:outline-none focus:border-[#FF4D0A] transition-colors cursor-pointer"
-                        >
-                          {CONTACT_BUDGETS.map((b) => (
-                            <option key={b} value={b} className="bg-[#140F0D] text-white">
-                              {b}
-                            </option>
-                          ))}
-                        </select>
+                    {/* Desired Timeline (Optional) */}
+                    <div>
+                      <div className="flex justify-between items-center mb-1.5">
+                        <label htmlFor="contact-timeline" className="block text-xs font-mono font-medium text-[#BDB4AE]">
+                          Desired Timeline
+                        </label>
+                        <span className="text-[11px] font-mono text-white/40">Optional</span>
                       </div>
-
-                      {/* Timeline */}
-                      <div>
-                        <div className="flex justify-between items-center mb-1.5">
-                          <label htmlFor="contact-timeline" className="block text-xs font-mono font-medium text-[#BDB4AE]">
-                            Desired Timeline
-                          </label>
-                          <span className="text-[11px] font-mono text-white/40">Optional</span>
-                        </div>
-                        <select
-                          id="contact-timeline"
-                          name="timeline"
-                          disabled={isSubmitting}
-                          value={formData.timeline}
-                          onChange={(e) => handleChange('timeline', e.target.value)}
-                          className="w-full px-4 py-3 rounded-xl bg-[#1B1411] border border-white/[0.08] text-[#F5F1ED] text-xs font-mono focus:outline-none focus:border-[#FF4D0A] transition-colors cursor-pointer"
-                        >
-                          {CONTACT_TIMELINES.map((t) => (
-                            <option key={t} value={t} className="bg-[#140F0D] text-white">
-                              {t}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                      <select
+                        id="contact-timeline"
+                        name="timeline"
+                        disabled={isSubmitting}
+                        value={formData.timeline}
+                        onChange={(e) => handleChange('timeline', e.target.value)}
+                        className="w-full px-4 py-3 rounded-xl bg-[#1B1411] border border-white/[0.08] text-[#F5F1ED] text-xs font-mono focus:outline-none focus:border-[#FF4D0A] transition-colors cursor-pointer"
+                      >
+                        {CONTACT_TIMELINES.map((t) => (
+                          <option key={t} value={t} className="bg-[#140F0D] text-white">
+                            {t}
+                          </option>
+                        ))}
+                      </select>
                     </div>
 
                     {/* Project Description */}

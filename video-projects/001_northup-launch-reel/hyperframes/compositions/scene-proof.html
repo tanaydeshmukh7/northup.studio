@@ -1,0 +1,274 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Anton';
+      src: url('assets/fonts/anton.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0B0908;
+    }
+    .proof-aura {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 25% 30%, rgba(255, 77, 10, 0.18) 0%, #0B0908 62%, #080302 100%);
+    }
+    .proof-card {
+      position: absolute;
+      left: 120px;
+      top: 296px;
+      width: 650px;
+      height: 940px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .proof-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .proof-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FF8738;
+    }
+    .proof-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 74px;
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+    .proof-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 28px;
+      color: #BDB4AE;
+    }
+    .device-stage {
+      position: relative;
+      width: 650px;
+      height: 670px;
+      border-radius: 24px;
+      background: #15100E;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .desktop-frame {
+      width: 100%;
+      height: 360px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0B0908;
+    }
+    .desktop-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .mobile-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      height: 240px;
+    }
+    .mobile-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 12px;
+    }
+    .mobile-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #FF4D0A;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .mobile-desc {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 28px;
+      line-height: 1.3;
+      color: #F5F1ED;
+    }
+    .mobile-frame {
+      width: 170px;
+      height: 240px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 135, 56, 0.35);
+      background: #0B0908;
+      flex-shrink: 0;
+    }
+    .mobile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-proof" data-width="1080" data-height="1920">
+    <div class="proof-aura" data-layout-ignore></div>
+
+    <!-- Beat 1: 01 / ARULIS (0 - 3s local) -->
+    <div id="proof-arulis" class="clip" data-start="0" data-duration="3" data-track-index="0" style="position:absolute;inset:0;">
+      <div id="arulis-card" class="proof-card">
+        <div class="proof-header">
+          <div class="proof-kicker">01 / SHIPPED WORK</div>
+          <div class="proof-title">ARULIS</div>
+          <div class="proof-sub">Luxury Identity &amp; Flagship Web</div>
+        </div>
+        <div id="arulis-stage" class="device-stage">
+          <div class="desktop-frame">
+            <img id="arulis-desk-img" src="assets/arulis-desktop.png" alt="Arulis desktop UI" />
+          </div>
+          <div class="mobile-row">
+            <div class="mobile-meta">
+              <div class="mobile-badge">BRAND + WEB</div>
+              <div class="mobile-desc">Custom design language &amp; mobile flagship</div>
+            </div>
+            <div class="mobile-frame">
+              <img src="assets/arulis-mobile.png" alt="Arulis mobile UI" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 2: 02 / ATELIER (3 - 6s local) -->
+    <div id="proof-atelier" class="clip" data-start="3" data-duration="3" data-track-index="0" style="position:absolute;inset:0;">
+      <div id="atelier-card" class="proof-card">
+        <div class="proof-header">
+          <div class="proof-kicker">02 / SHIPPED WORK</div>
+          <div class="proof-title">ATELIER</div>
+          <div class="proof-sub">Bespoke Digital Architecture</div>
+        </div>
+        <div id="atelier-stage" class="device-stage">
+          <div class="desktop-frame">
+            <img id="atelier-desk-img" src="assets/atelier-desktop.png" alt="Atelier desktop UI" />
+          </div>
+          <div class="mobile-row">
+            <div class="mobile-meta">
+              <div class="mobile-badge">UI / SYSTEM</div>
+              <div class="mobile-desc">Editorial layout built for real conversion</div>
+            </div>
+            <div class="mobile-frame">
+              <img src="assets/atelier-mobile.png" alt="Atelier mobile UI" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 3: 03 / DROPCULT (6 - 9s local) -->
+    <div id="proof-dropcult" class="clip" data-start="6" data-duration="3" data-track-index="0" style="position:absolute;inset:0;">
+      <div id="dropcult-card" class="proof-card">
+        <div class="proof-header">
+          <div class="proof-kicker">03 / SHIPPED WORK</div>
+          <div class="proof-title">DROPCULT</div>
+          <div class="proof-sub">High-Craft Commerce Experience</div>
+        </div>
+        <div id="dropcult-stage" class="device-stage">
+          <div class="desktop-frame">
+            <img id="dropcult-desk-img" src="assets/dropcult-desktop.png" alt="DropCult desktop UI" />
+          </div>
+          <div class="mobile-row">
+            <div class="mobile-meta">
+              <div class="mobile-badge">COMMERCE</div>
+              <div class="mobile-desc">Interactive lookbook &amp; responsive store</div>
+            </div>
+            <div class="mobile-frame">
+              <img src="assets/dropcult-mobile.png" alt="DropCult mobile UI" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Beat 1: Arulis (0 - 3s) — enters visible immediately at t=0
+    tl.fromTo(
+      "#arulis-card",
+      { x: 64, opacity: 0.85 },
+      { x: 0, opacity: 1, duration: 0.36, ease: "expo.out" },
+      0
+    );
+    tl.fromTo(
+      "#arulis-desk-img",
+      { scale: 1.08 },
+      { scale: 1, duration: 2.3, ease: "power2.out" },
+      0.15
+    );
+    tl.fromTo(
+      "#arulis-card",
+      { x: 0, opacity: 1 },
+      { x: -72, opacity: 0.25, duration: 0.22, ease: "power3.in", immediateRender: false },
+      2.78
+    );
+
+    // Beat 2: Atelier (3 - 6s)
+    tl.fromTo(
+      "#atelier-card",
+      { x: 72, opacity: 0.85 },
+      { x: 0, opacity: 1, duration: 0.36, ease: "expo.out" },
+      3
+    );
+    tl.fromTo(
+      "#atelier-desk-img",
+      { scale: 1.08 },
+      { scale: 1, duration: 2.3, ease: "power2.out" },
+      3.15
+    );
+    tl.fromTo(
+      "#atelier-card",
+      { x: 0, opacity: 1 },
+      { x: -72, opacity: 0.25, duration: 0.22, ease: "power3.in", immediateRender: false },
+      5.78
+    );
+
+    // Beat 3: DropCult (6 - 9s)
+    tl.fromTo(
+      "#dropcult-card",
+      { x: 72, opacity: 0.85 },
+      { x: 0, opacity: 1, duration: 0.36, ease: "expo.out" },
+      6
+    );
+    tl.fromTo(
+      "#dropcult-desk-img",
+      { scale: 1.08 },
+      { scale: 1, duration: 2.3, ease: "power2.out" },
+      6.15
+    );
+    tl.fromTo(
+      "#dropcult-card",
+      { scale: 1, opacity: 1 },
+      { scale: 0.96, opacity: 0.3, duration: 0.22, ease: "power3.in", immediateRender: false },
+      8.78
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-proof"] = tl;
+  </script>
+</template>

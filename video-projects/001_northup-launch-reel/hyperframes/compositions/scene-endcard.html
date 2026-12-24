@@ -1,0 +1,172 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Jaro';
+      src: url('assets/fonts/jaro.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0B0908;
+    }
+    .end-aura {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 60% 42%, #FF4D0A 0%, #D41600 28%, #380702 60%, #080302 100%);
+    }
+    .end-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: screen;
+      opacity: 0.78;
+    }
+    .end-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(11,9,8,0.86) 0%, rgba(11,9,8,0.58) 55%, rgba(11,9,8,0.22) 100%),
+                  linear-gradient(180deg, rgba(11,9,8,0.72) 0%, rgba(11,9,8,0.24) 45%, rgba(11,9,8,0.90) 100%);
+    }
+    .end-safe {
+      position: absolute;
+      left: 132px;
+      top: 310px;
+      width: 636px;
+      height: 900px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .end-emblem {
+      width: 270px;
+      height: 270px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 38px rgba(255, 77, 10, 0.58));
+    }
+    .end-lockup {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .end-logo {
+      height: 64px;
+      width: auto;
+      object-fit: contain;
+      align-self: flex-start;
+    }
+    .end-wordmark {
+      font-family: 'Jaro', sans-serif;
+      font-size: 86px;
+      line-height: 0.94;
+      color: #FFFFFF;
+    }
+    .end-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 30px;
+      color: #F5F1ED;
+      line-height: 1.4;
+    }
+    .end-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 44px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #D41600 0%, #E84000 100%);
+      color: #FFFFFF;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 36px rgba(255, 77, 10, 0.45);
+    }
+    .end-coords {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 28px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #BDB4AE;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-endcard" data-width="1080" data-height="1920">
+    <div id="end-stage" class="clip" data-start="0" data-duration="4.5" data-track-index="0" style="position:absolute;inset:0;">
+      <div class="end-aura" data-layout-ignore></div>
+      <img class="end-bg" src="assets/hero-bg.png" alt="" data-layout-ignore />
+      <div class="end-vignette" data-layout-ignore></div>
+
+      <div class="end-safe">
+        <img id="end-emblem" class="end-emblem" src="assets/compass-hero.png" alt="Northup Compass Emblem" />
+
+        <div class="end-lockup">
+          <img id="end-logo" class="end-logo" src="assets/logo.png" alt="Northup Studio Logo" />
+          <div id="end-wordmark" class="end-wordmark" data-var-text="wordmark">northup.studio</div>
+          <div id="end-sub" class="end-sub">Clear thinking. Considered design.</div>
+        </div>
+
+        <div id="end-cta-wrap" style="display:flex;flex-direction:column;gap:22px;align-items:flex-start;">
+          <div id="end-cta" class="end-cta" data-var-text="ctaLabel">START A PROJECT ↗</div>
+          <div id="end-coords" class="end-coords">18.52° N · PUNE, INDIA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#end-emblem",
+      { scale: 0.78, rotation: -12, opacity: 0.8 },
+      { scale: 1, rotation: 0, opacity: 1, duration: 0.45, ease: "expo.out" },
+      0
+    );
+
+    tl.fromTo(
+      "#end-logo",
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.38, ease: "expo.out" },
+      0.28
+    );
+
+    tl.fromTo(
+      "#end-wordmark",
+      { clipPath: "inset(0 100% 0 0)" },
+      { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "expo.out" },
+      0.42
+    );
+
+    tl.fromTo(
+      "#end-sub",
+      { y: 16, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.38, ease: "expo.out" },
+      0.65
+    );
+
+    tl.fromTo(
+      "#end-cta",
+      { scale: 0.88, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.42, ease: "expo.out" },
+      0.92
+    );
+
+    tl.fromTo(
+      "#end-coords",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.35, ease: "power2.out" },
+      1.15
+    );
+
+    // Held completely steady from 1.5s to 4.5s (3.0s clean hold)
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-endcard"] = tl;
+  </script>
+</template>
