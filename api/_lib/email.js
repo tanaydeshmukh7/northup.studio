@@ -509,13 +509,14 @@ ${adminNotificationEmail}
  */
 export async function sendLeadEmails({ lead, siteUrl = 'https://northupstudio.tech' }) {
   const resendApiKey = process.env.RESEND_API_KEY
-  const adminNotificationEmail =
-    process.env.RESEND_TO_EMAIL ||
-    process.env.CONTACT_NOTIFICATION_EMAIL ||
+  const adminNotificationEmail = normalizeReplyTo(
+    process.env.RESEND_TO_EMAIL || process.env.CONTACT_NOTIFICATION_EMAIL,
     'northup4work@gmail.com'
-  const fromSender =
-    process.env.RESEND_FROM_EMAIL ||
-    'Northup Studio <enquiries@northupstudio.vercel.app>'
+  )
+  const fromSender = normalizeFromSender(
+    process.env.RESEND_FROM_EMAIL,
+    'Northup Studio <onboarding@resend.dev>'
+  )
 
   if (!resendApiKey) {
     return {
@@ -531,7 +532,7 @@ export async function sendLeadEmails({ lead, siteUrl = 'https://northupstudio.te
   }
 
   const clientName = (lead.name || '').trim() || 'Website Visitor'
-  const adminSubject = `New Project Enquiry — ${clientName} | Northup Studio`
+  const adminSubject = `New Project Inquiry — ${clientName}`
   const { html: adminHtml, text: adminText } = buildAdminNotificationEmail({ lead, siteUrl })
 
   // 1. Email A: Admin Notification (Agency-Branded)

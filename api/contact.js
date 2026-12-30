@@ -267,14 +267,23 @@ export default async function handler(req, res) {
         },
         siteUrl,
       })
+      if (emailStatus?.skipped) {
+        console.warn('[Server API /api/contact] Email notification skipped:', emailStatus.reason)
+      } else if (!emailStatus?.results?.adminEmail?.sent) {
+        console.warn(
+          '[Server API /api/contact] Admin email notification failed:',
+          emailStatus?.results?.adminEmail?.error || 'Unknown Resend error'
+        )
+      }
     } catch (emailErr) {
       // Ensure failure never disrupts successful lead persistence
-      console.warn('[Server API /api/contact] Email notification error (lead was saved).')
+      console.warn('[Server API /api/contact] Email notification error (lead was saved):', emailErr.message)
     }
 
     return res.status(200).json({
       success: true,
       leadId: data.id,
+      emailSent: Boolean(emailStatus?.results?.adminEmail?.sent),
       message:
         'Thank you! Your project enquiry has been securely received. The Northup Studio team will review and respond within 24–48 hours.',
     })

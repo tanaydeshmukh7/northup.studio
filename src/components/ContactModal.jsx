@@ -217,8 +217,18 @@ export default function ContactModal({
     setSubmitResult(response)
 
     if (response.success) {
-      // Capture submitted summary data for confirmation screen
+      // Capture submitted summary data for confirmation screen and immediately reset form fields
       setSubmittedData({ ...formData })
+      setFormData({
+        name: '',
+        email: '',
+        company: '',
+        service: resolveInitialService(initialSubject),
+        timeline: '1 – 2 months',
+        project_description: '',
+        privacy_consent: false,
+        website_hp: '',
+      })
       setErrors({})
       setTouched({})
     } else if (response.validationErrors) {
