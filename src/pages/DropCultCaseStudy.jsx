@@ -469,10 +469,6 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
           {/* Section Marker */}
           <RevealBlock delay={0.05}>
             <div className="flex items-center justify-between pb-6 mb-12 border-b border-[#242522]/20 font-mono text-[11px] tracking-widest text-[#777B61] uppercase">
-              <div className="flex items-center gap-3">
-                <span className="w-2.5 h-2.5 bg-[#242522]" />
-                <span>02 // CREATIVE DIRECTION: STREETWEAR MANIFESTO</span>
-              </div>
               <span>EDITORIAL MANIFESTO & ATTITUDE</span>
             </div>
           </RevealBlock>
@@ -600,11 +596,7 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
         <div className="px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] 2xl:max-w-[1720px] mx-auto mb-10 sm:mb-14">
           <RevealBlock delay={0.05}>
             <div className="flex items-center justify-between pb-6 border-b border-white/15 font-mono text-[11px] tracking-widest text-[#C9C7BF] uppercase">
-              <div className="flex items-center gap-3">
-                <span className="w-2.5 h-2.5 bg-[#D8FF00]" />
-                <span>03 // EXPERIENCE &amp; FUNCTIONALITY: EDITORIAL LOOKBOOK</span>
-              </div>
-              <span>CONTINUOUS RUNWAY TRACK & ARCHIVE</span>
+              <span className="text-[#C9C7BF]">CONTINUOUS RUNWAY TRACK & ARCHIVE</span>
             </div>
           </RevealBlock>
 
@@ -824,10 +816,6 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
           {/* Section Marker */}
           <RevealBlock delay={0.05}>
             <div className="flex items-center justify-between pb-6 mb-12 border-b border-[#242522]/20 font-mono text-[11px] tracking-widest text-[#777B61] uppercase">
-              <div className="flex items-center gap-3">
-                <span className="w-2.5 h-2.5 bg-[#242522]" />
-                <span>04 // DESIGN &amp; DEVELOPMENT: RESPONSIVE BREAKPOINT PARITY</span>
-              </div>
               <span>GENUINE VIEWPORT BREAKPOINTS</span>
             </div>
           </RevealBlock>
@@ -1089,10 +1077,6 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
           {/* Section Marker */}
           <RevealBlock delay={0.05}>
             <div className="flex items-center justify-between pb-6 mb-12 border-b border-white/15 font-mono text-[11px] tracking-widest text-[#C9C7BF] uppercase">
-              <div className="flex items-center gap-3">
-                <span className="w-2.5 h-2.5 bg-[#D8FF00]" />
-                <span>05 // INTERFACE ANATOMY: RAPID E-COMMERCE ERGONOMICS</span>
-              </div>
               <span>MICRO-ERGONOMICS & INTERFACE ARCHITECTURE</span>
             </div>
           </RevealBlock>
@@ -1261,13 +1245,6 @@ export default function DropCultCaseStudy({ onNavigate, onOpenContact }) {
 
         <div className="max-w-[1200px] mx-auto text-center relative z-10">
           
-          <RevealBlock delay={0.05}>
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#242522] border border-white/15 font-mono text-[11px] text-[#D8FF00] uppercase tracking-widest mb-8">
-                <span>06 // DELIVERED OUTCOME: STREETWEAR CULTURE IN PRODUCTION</span>
-              <span>•</span>
-              <span>NORTHUP STUDIO EDITORIAL</span>
-            </div>
-          </RevealBlock>
 
           {/* Huge Bold Closing Headline */}
           <RevealBlock delay={0.1}>

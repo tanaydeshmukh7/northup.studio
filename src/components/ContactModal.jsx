@@ -267,9 +267,6 @@ export default function ContactModal({
             {/* Pinned Header */}
             <div className="relative z-10 px-6 sm:px-10 pt-6 pb-4 border-b border-white/[0.08] flex items-start justify-between flex-shrink-0 bg-[#140F0D]/95 backdrop-blur-sm">
               <div>
-                <div className="inline-block font-mono text-[11px] sm:text-[12px] font-bold text-[#FF8738] tracking-widest uppercase mb-1">
-                  {submitResult?.success ? '{ENQUIRY CONFIRMED}' : '{LET\'S TALK}'}
-                </div>
                 <h3
                   id="contact-modal-title"
                   className="font-jaro text-[26px] sm:text-[34px] uppercase tracking-wide text-white leading-tight"
@@ -313,9 +310,6 @@ export default function ContactModal({
 
                   {/* Exact Required Heading & Description */}
                   <div className="space-y-2 max-w-md mx-auto">
-                    <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF8738]">
-                      TRANSMISSION RECORDED
-                    </div>
                     <h3 className="font-jaro text-2xl sm:text-3xl uppercase tracking-wide text-white leading-tight">
                       Your enquiry has been received!
                     </h3>

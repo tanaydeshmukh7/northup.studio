@@ -72,11 +72,6 @@ export default function Footer({ onOpenContact, onOpenPrivacy, onNavigate }) {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="lg:col-span-7 flex flex-col items-start"
           >
-            {/* Small uppercase label */}
-            <div className="inline-block font-mono text-[#FF8738] text-[11px] sm:text-[12px] xl:text-[13px] font-bold tracking-widest uppercase mb-3 px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/20">
-              [ LET'S BUILD SOMETHING ]
-            </div>
-
             {/* Large editorial headline */}
             <h2 className="font-anton text-[34px] sm:text-[50px] lg:text-[62px] xl:text-[74px] 2xl:text-[84px] font-normal text-white uppercase tracking-tight leading-[0.95] mb-3.5 xl:mb-5">
               HAVE A PROJECT<br className="hidden sm:block" /> IN MIND?

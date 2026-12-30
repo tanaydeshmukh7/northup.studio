@@ -293,18 +293,6 @@ export default function Approach({ onOpenContact, onNavigate }) {
         >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-[740px] xl:max-w-[860px] 2xl:max-w-[960px]">
-              <motion.div 
-                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10, letterSpacing: '0.26em' }}
-                whileInView={{ opacity: 1, y: 0, letterSpacing: '0.18em' }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="flex items-center gap-2.5 mb-4"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D0A]" />
-                <span className="font-mono text-[#FF8738] text-[11px] sm:text-[12px] font-semibold tracking-[0.18em] uppercase">
-                  CAPABILITIES / WHAT WE DO
-                </span>
-              </motion.div>
               <h2 className="font-hammer text-[34px] sm:text-[46px] lg:text-[54px] xl:text-[62px] 2xl:text-[70px] text-[#F5F1ED] tracking-tight leading-[1.06] overflow-hidden">
                 <span className="sr-only">Everything we create moves your business forward.</span>
                 <span aria-hidden="true" className="block overflow-hidden">
@@ -575,10 +563,6 @@ export default function Approach({ onOpenContact, onNavigate }) {
             className="lg:col-span-4 relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 xl:p-8 2xl:p-10 bg-[#11100F] border border-white/[0.06] hover:border-white/20 hover:-translate-y-1.5 shadow-xl hover:shadow-[0_24px_50px_rgba(0,0,0,0.85)] flex flex-col justify-between transition-all duration-300"
           >
             <div>
-              <div className="inline-block px-3 py-1 rounded-md bg-white/[0.04] text-[#FF8738] font-mono text-[11px] sm:text-[12px] tracking-wider mb-3.5 border border-white/[0.08]">
-                [ 01 ] OUR APPROACH
-              </div>
-
               <h3 className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] xl:text-[34px] leading-tight text-white mb-2 uppercase overflow-hidden">
                 <span className="sr-only">Your vision. Our execution.</span>
                 <span aria-hidden="true" className="block overflow-hidden">
@@ -640,10 +624,6 @@ export default function Approach({ onOpenContact, onNavigate }) {
             className="lg:col-span-5 relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 xl:p-8 2xl:p-10 bg-[#11100F] border border-white/[0.06] hover:border-white/20 hover:-translate-y-1.5 shadow-xl hover:shadow-[0_24px_50px_rgba(0,0,0,0.85)] flex flex-col justify-between transition-all duration-300"
           >
             <div>
-              <div className="inline-block px-3 py-1 rounded-md bg-white/[0.04] text-[#FF8738] font-mono text-[11px] sm:text-[12px] tracking-wider mb-3.5 border border-white/[0.08]">
-                [ 02 ] HOW WE WORK
-              </div>
-
               <h3 className="font-hammer text-[24px] sm:text-[28px] lg:text-[30px] xl:text-[34px] leading-tight text-white mb-2 uppercase overflow-hidden">
                 <span className="sr-only">A clear process. From idea to launch.</span>
                 <span aria-hidden="true" className="block overflow-hidden">

@@ -197,11 +197,6 @@ export default function DigitalExperiencesService({ onNavigate, onOpenContact, o
             <span className="text-[#FF8A3D] font-bold">DIGITAL EXPERIENCES</span>
           </nav>
 
-          {/* Kicker Tag */}
-          <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-6">
-            [ END-TO-END USER JOURNEYS, INTERFACE DESIGN &amp; STORYTELLING ]
-          </div>
-
           {/* Single Main H1 */}
           <h1 className="font-anton text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight text-white leading-[0.98] max-w-5xl mb-6">
             DIGITAL EXPERIENCES &amp; END-TO-END INTERFACE DESIGN IN INDIA
@@ -282,9 +277,6 @@ export default function DigitalExperiencesService({ onNavigate, onOpenContact, o
         <div className="max-w-[1500px] xl:max-w-[1680px] 2xl:max-w-[1760px] mx-auto">
           
           <div className="mb-12 sm:mb-16">
-            <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-3">
-              [ SYSTEMIC CAPABILITIES ]
-            </div>
             <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4">
               EXPERIENCE STRATEGY &amp; INTERFACE DESIGN
             </h2>
@@ -347,9 +339,6 @@ export default function DigitalExperiencesService({ onNavigate, onOpenContact, o
         <div className="max-w-[1500px] xl:max-w-[1680px] 2xl:max-w-[1760px] mx-auto">
           
           <div className="mb-12">
-            <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-3">
-              [ STRATEGIC DISTINCTION ]
-            </div>
             <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4">
               WHY DIGITAL EXPERIENCES TRANSCEND BASIC WEBSITES
             </h2>
@@ -399,9 +388,6 @@ export default function DigitalExperiencesService({ onNavigate, onOpenContact, o
         <div className="max-w-[1500px] xl:max-w-[1680px] 2xl:max-w-[1760px] mx-auto">
           
           <div className="mb-12 sm:mb-16">
-            <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-3">
-              [ STRUCTURED METHODOLOGY ]
-            </div>
             <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4">
               THE DIGITAL EXPERIENCE PROCESS
             </h2>
@@ -468,9 +454,6 @@ export default function DigitalExperiencesService({ onNavigate, onOpenContact, o
           
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16">
             <div>
-              <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-3">
-                [ DEMONSTRATED EVIDENCE ]
-              </div>
               <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4">
                 SELECTED DIGITAL EXPERIENCE CASE STUDIES
               </h2>
@@ -542,9 +525,6 @@ export default function DigitalExperiencesService({ onNavigate, onOpenContact, o
         <div className="max-w-4xl xl:max-w-5xl 2xl:max-w-6xl mx-auto">
           
           <div className="text-center mb-12 sm:mb-16">
-            <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-3">
-              [ CLARITY &amp; ANSWERS ]
-            </div>
             <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4">
               DIGITAL EXPERIENCES FAQS
             </h2>
@@ -607,9 +587,6 @@ export default function DigitalExperiencesService({ onNavigate, onOpenContact, o
         />
         
         <div className="max-w-3xl xl:max-w-4xl 2xl:max-w-5xl mx-auto relative z-10">
-          <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-4">
-            [ ELEVATE YOUR CUSTOMER JOURNEY ]
-          </div>
           <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4">
             READY TO ARCHITECT AN UNFORGETTABLE EXPERIENCE?
           </h2>

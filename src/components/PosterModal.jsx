@@ -23,7 +23,6 @@ export default function PosterModal({ isOpen, onClose }) {
         {/* Header */}
         <div className="p-6 border-b border-white/[0.08] flex items-center justify-between flex-shrink-0 bg-[#15100E]">
           <div>
-            <div className="font-keania text-[#FF8738] text-sm tracking-widest uppercase">Northup Design Studio</div>
             <h3 className="font-mono text-2xl font-bold text-[#F5F1ED]">Poster Design Collection (01 / 06)</h3>
           </div>
           <button 

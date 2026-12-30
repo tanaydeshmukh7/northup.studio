@@ -226,21 +226,6 @@ export default function Ticker({ onOpenContact, onNavigate }) {
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         className="max-w-[1720px] 2xl:max-w-[1820px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-5 sm:mb-7 xl:mb-9"
       >
-        {/* Top Meta Row */}
-        <div className="flex items-center justify-between gap-4 mb-2.5 sm:mb-3">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-[2px] bg-[#FF4D0A] inline-block flex-shrink-0" />
-            <span className="font-mono text-[10px] sm:text-[12px] uppercase tracking-[0.22em] font-semibold text-[#706863]">
-              01 // STUDIO CAPABILITIES &amp; SCOPE
-            </span>
-          </div>
-          <div className="hidden sm:flex items-center gap-3 font-mono text-[11px] text-[#706863] tracking-wider uppercase">
-            <span>MULTI-DISCIPLINARY STUDIO</span>
-            <span className="text-[#FF4D0A] font-bold">//</span>
-            <span>DEPLOYED NATIONWIDE</span>
-          </div>
-        </div>
-
         {/* Section Title & Supporting Narrative */}
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 sm:gap-6">
           <div className="font-mono text-[26px] xs:text-[30px] sm:text-[36px] lg:text-[42px] xl:text-[48px] font-bold text-[#0B0908] tracking-tight leading-none">

@@ -212,9 +212,6 @@ export default function ArulisIdCardSection() {
       */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
         <div>
-          <div className="inline-block font-mono text-[#0F3D2E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3 py-1 rounded-md bg-[#0F3D2E]/5 border border-[#0F3D2E]/15">
-            [ 03 · STAFF IDENTITY &amp; DYNAMIC MOTION ]
-          </div>
           <h2 className="font-playfair text-[32px] sm:text-[46px] lg:text-[54px] font-normal text-[#1A1D1A] tracking-tight leading-[1.05]">
             Tactile Credentials &amp; <span className="italic font-normal text-[#0F3D2E]">Motion Identity</span>
           </h2>

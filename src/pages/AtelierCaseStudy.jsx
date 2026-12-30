@@ -643,10 +643,6 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
           {/* Strategic Narrative (lg:col-span-8) */}
           <div className="lg:col-span-8 space-y-8">
             <div>
-              <div className="inline-flex items-center gap-2 font-mono text-[#9B5D3E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#9B5D3E]/10 border border-[#9B5D3E]/20">
-                <Layers className="w-3.5 h-3.5 text-[#9B5D3E]" />
-                <span>[ 01 · PROJECT OVERVIEW & THE CHALLENGE ]</span>
-              </div>
               <h2 className="font-playfair text-[32px] sm:text-[46px] lg:text-[52px] font-normal text-[#1E1B18] tracking-tight leading-[1.08] mb-6">
                 Curating Significant Residences <span className="italic text-[#9B5D3E]">with Editorial Restraint</span>
               </h2>
@@ -810,10 +806,6 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
             
             {/* Left Column: Authentic Text from Figma Screen 2 */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 font-mono text-[#9B5D3E] text-[11px] font-semibold tracking-widest uppercase">
-                <span className="w-2 h-2 rounded-full bg-[#9B5D3E]" />
-                <span>02 · CREATIVE DIRECTION & ARCHITECTURAL MANIFESTO</span>
-              </div>
 
               <h2 className="font-playfair text-[36px] sm:text-[50px] lg:text-[60px] font-normal text-[#1E1B18] tracking-tight leading-[1.04]">
                 A slower, more considered way to find home.
@@ -869,10 +861,6 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
         
         {/* Section Header */}
         <div className="max-w-[800px] mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 font-mono text-[#9B5D3E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#9B5D3E]/10 border border-[#9B5D3E]/20">
-            <Compass className="w-3.5 h-3.5 text-[#9B5D3E]" />
-            <span>03 / EXPERIENCE & FUNCTIONALITY: MATERIAL STUDY</span>
-          </div>
           <h2 className="font-playfair text-[34px] sm:text-[48px] lg:text-[56px] font-normal text-[#1E1B18] tracking-tight leading-[1.06] mb-4">
             Architecture in <span className="italic text-[#9B5D3E]">motion.</span>
           </h2>
@@ -966,10 +954,6 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
         
         {/* Section Header */}
         <div className="max-w-[800px] mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 font-mono text-[#9B5D3E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#9B5D3E]/10 border border-[#9B5D3E]/20">
-            <Mail className="w-3.5 h-3.5 text-[#9B5D3E]" />
-            <span>04 / PRIVATE ADVISORY DESK & CONVERSION ARCHITECTURE</span>
-          </div>
           <h2 className="font-playfair text-[34px] sm:text-[48px] lg:text-[56px] font-normal text-[#1E1B18] tracking-tight leading-[1.06] mb-4">
             Tell us what you are <span className="italic text-[#9B5D3E]">looking for.</span>
           </h2>
@@ -1177,10 +1161,6 @@ export default function AtelierCaseStudy({ onNavigate, onOpenContact }) {
             
             {/* Atelier Brand Intro */}
             <div>
-              <div className="inline-flex items-center gap-2 font-mono text-[#D8CDBC] text-[11px] tracking-widest uppercase mb-3">
-                <Globe className="w-3.5 h-3.5 text-[#9B5D3E]" />
-                <span>GLOBAL ADVISORY PORTFOLIO</span>
-              </div>
               <h2 className="font-playfair text-[38px] sm:text-[54px] font-normal text-white tracking-tight mb-4">
                 Global Advisory Portfolio & International Desks
               </h2>

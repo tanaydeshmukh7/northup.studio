@@ -9,7 +9,6 @@ if (typeof window !== 'undefined') {
 export default function BrandPromise() {
   const containerRef = useRef(null)
   const cardRef = useRef(null)
-  const badgeRef = useRef(null)
   const line1Ref = useRef(null)
   const line2Ref = useRef(null)
   const line3BaseRef = useRef(null)
@@ -40,14 +39,7 @@ export default function BrandPromise() {
         }
       })
 
-      // 1. Studio Promise Eyebrow marker reveal & letter-spacing
-      tl.fromTo(badgeRef.current,
-        { y: 14, opacity: 0.6, letterSpacing: '0.28em' },
-        { y: 0, opacity: 1, letterSpacing: '0.22em', duration: 0.25, ease: 'power2.out' },
-        0
-      )
-
-      // 2. Line 1: "CLEAR THINKING." upward reveal & color shift
+      // 1. Line 1: "CLEAR THINKING." upward reveal & color shift
       tl.fromTo(line1Ref.current,
         { yPercent: 65, color: '#544E48', opacity: 0.6 },
         { yPercent: 0, color: '#0F0E0C', opacity: 1, duration: 0.4, ease: 'power3.out' },
@@ -122,15 +114,6 @@ export default function BrandPromise() {
           aria-hidden="true"
         >
           [ 2026 REF. 01 ]
-        </div>
-
-        {/* Studio Promise Eyebrow Marker */}
-        <div
-          ref={badgeRef}
-          className="inline-flex items-center gap-2.5 px-3.5 py-1.5 xl:px-4 xl:py-2 rounded-full bg-black/[0.04] border border-black/[0.09] mb-5 sm:mb-7 xl:mb-9 font-mono text-[10px] sm:text-[11px] xl:text-[12px] font-semibold text-[#1F1D1A] uppercase tracking-[0.22em]"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#FF5500] animate-pulse" />
-          <span>STUDIO PROMISE</span>
         </div>
 
         {/* 

@@ -19,39 +19,28 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
         
         {/* Background Layer: Dramatic Cinematic Crimson-to-Golden Gradient */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          {/* Base Layered CSS Gradients for rich saturation */}
+          {/* Calm, Grounded Editorial Gradient Background */}
           <div 
             className="absolute inset-0"
             style={{
-              background: 'radial-gradient(circle at 74% 58%, #ff4d00 0%, #d41600 30%, #760900 58%, #140503 85%, #080302 100%)'
+              background: 'radial-gradient(circle at 74% 58%, #9a2f0c 0%, #5c1608 28%, #260906 55%, #110605 80%, #090605 100%)'
             }}
           />
 
-          {/* Exact Figma Background Gradient Asset */}
+          {/* Subtle Background Texture Asset (dialed back for calm, high-end warmth) */}
           <img 
             src="/assets/hero-bg-figma.png" 
             alt="" 
             aria-hidden="true"
             fetchPriority="high"
-            className="w-full h-full object-cover mix-blend-screen opacity-95 scale-105"
+            className="w-full h-full object-cover mix-blend-screen opacity-40 scale-105"
           />
 
-          {/* Soft dark vignette on the far left to keep text contrast razor sharp */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/35 to-transparent w-full lg:w-1/2" />
-          <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-black/50 to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black/50 to-transparent" />
+          {/* Soft dark editorial vignette to ground the scene and sharpen text contrast */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#090605]/90 via-[#090605]/50 to-transparent w-full lg:w-3/5" />
+          <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-[#090605]/65 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-[#090605]/65 to-transparent" />
         </div>
-
-        {/* Studio Signature: EST. 2026 (Upper corner editorial marker with animated letter-spacing) */}
-        <motion.div 
-          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -8, letterSpacing: '0.36em' }}
-          animate={{ opacity: 1, y: 0, letterSpacing: '0.24em' }}
-          transition={{ duration: 0.5, delay: 0.0, ease: easeCurve }}
-          className="absolute top-[68px] sm:top-[86px] lg:top-[96px] xl:top-[104px] left-5 sm:left-8 lg:left-12 xl:left-16 z-30 pointer-events-none select-none flex items-center gap-2 text-white/55 font-mono text-[10px] sm:text-[11px] tracking-[0.24em] uppercase"
-        >
-          <span className="w-1 h-1 rounded-full bg-[#FF4D0A]" />
-          <span>EST. 2026</span>
-        </motion.div>
 
         {/* 1. Top Spacer matching fixed viewport navbar height & padding */}
         <div className="relative z-10 w-full h-[60px] sm:h-[84px] xl:h-[92px] pointer-events-none select-none" aria-hidden="true" />
@@ -61,19 +50,9 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
           
           {/* Hero Content Area: Editorial hierarchy (Mobile: center; Desktop: left column) */}
           <div className="w-full lg:w-[48%] xl:w-[46%] 2xl:w-[44%] max-w-[560px] xl:max-w-[640px] 2xl:max-w-[700px] flex flex-col items-center lg:items-start text-center lg:text-left z-20 flex-shrink-0 mx-auto lg:mx-0">
-            
-            {/* Eyebrow: BRANDING × WEB × AI with Animated Tracking & Opacity */}
-            <motion.div 
-              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8, letterSpacing: '0.34em' }}
-              animate={{ opacity: 1, y: 0, letterSpacing: '0.22em' }}
-              transition={{ duration: 0.5, delay: 0.05, ease: easeCurve }}
-              className="w-full text-[#FF8738] font-mono text-[11px] sm:text-[12px] lg:text-[13px] xl:text-[14px] font-medium tracking-[0.2em] sm:tracking-[0.22em] uppercase mb-2 sm:mb-2.5 select-none text-center lg:text-left"
-            >
-              BRANDING × WEB × AI
-            </motion.div>
 
-            {/* Main Headline: Lost online? / We'll point you north. (Cinematic Staggered Mask Reveal) */}
-            <h1 className="font-jaro text-[clamp(32px,8vw,48px)] sm:text-[54px] md:text-[60px] lg:text-[66px] xl:text-[76px] 2xl:text-[84px] leading-[0.96] sm:leading-[0.92] text-white tracking-normal mb-3.5 sm:mb-4 select-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)] w-full text-center lg:text-left">
+            {/* Main Headline: Lost online? / We'll point you north. (Single monochrome editorial color) */}
+            <h1 className="font-jaro text-[clamp(34px,8.5vw,50px)] sm:text-[56px] md:text-[62px] lg:text-[68px] xl:text-[78px] 2xl:text-[86px] leading-[0.95] sm:leading-[0.91] text-[#F5F1ED] tracking-normal mb-4 sm:mb-5 select-none w-full text-center lg:text-left">
               <span className="sr-only">Lost online? We'll point you north. — Creative-Tech Studio in Pune, India helping businesses build sharper brands, better websites, and smarter systems.</span>
               
               {/* Line 1: Lost online? (Clipping mask + word stagger) */}
@@ -82,60 +61,57 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
                   <motion.span 
                     initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: '95%' }}
                     animate={{ opacity: 1, y: '0%' }}
-                    transition={{ duration: 0.5, delay: 0.08, ease: easeCurve }}
-                    className="inline-block whitespace-nowrap text-white/95"
+                    transition={{ duration: 0.5, delay: 0.06, ease: easeCurve }}
+                    className="inline-block whitespace-nowrap text-[#F5F1ED]"
                   >
                     Lost
                   </motion.span>
                   <motion.span 
                     initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: '95%' }}
                     animate={{ opacity: 1, y: '0%' }}
-                    transition={{ duration: 0.5, delay: 0.12, ease: easeCurve }}
-                    className="inline-block whitespace-nowrap text-white/95"
+                    transition={{ duration: 0.5, delay: 0.10, ease: easeCurve }}
+                    className="inline-block whitespace-nowrap text-[#F5F1ED]"
                   >
                     online?
                   </motion.span>
                 </span>
               </span>
 
-              {/* Line 2: We'll point you north. (Clipping mask + word stagger + horizontal mask reveal on "north.") */}
+              {/* Line 2: We'll point you north. (Unified monochrome off-white) */}
               <span className="block overflow-hidden pt-0.5 sm:pt-1" aria-hidden="true">
                 <span className="inline-flex flex-wrap justify-center lg:justify-start items-baseline gap-x-[0.28em]">
                   <motion.span 
                     initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: '95%' }}
                     animate={{ opacity: 1, y: '0%' }}
-                    transition={{ duration: 0.5, delay: 0.16, ease: easeCurve }}
-                    className="inline-block whitespace-nowrap text-white"
+                    transition={{ duration: 0.5, delay: 0.14, ease: easeCurve }}
+                    className="inline-block whitespace-nowrap text-[#F5F1ED]"
                   >
                     We'll
                   </motion.span>
                   <motion.span 
                     initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: '95%' }}
                     animate={{ opacity: 1, y: '0%' }}
-                    transition={{ duration: 0.5, delay: 0.20, ease: easeCurve }}
-                    className="inline-block whitespace-nowrap text-white"
+                    transition={{ duration: 0.5, delay: 0.18, ease: easeCurve }}
+                    className="inline-block whitespace-nowrap text-[#F5F1ED]"
                   >
                     point
                   </motion.span>
                   <motion.span 
                     initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: '95%' }}
                     animate={{ opacity: 1, y: '0%' }}
-                    transition={{ duration: 0.5, delay: 0.24, ease: easeCurve }}
-                    className="inline-block whitespace-nowrap text-white"
+                    transition={{ duration: 0.5, delay: 0.22, ease: easeCurve }}
+                    className="inline-block whitespace-nowrap text-[#F5F1ED]"
                   >
                     you
                   </motion.span>
-                  {/* Selected word "north." introduced with a horizontal mask reveal + subtle pulse glow */}
-                  <span className="relative inline-block overflow-hidden align-baseline">
-                    <motion.span 
-                      initial={shouldReduceMotion ? { opacity: 1, clipPath: 'inset(0 0% 0 0)' } : { opacity: 0, clipPath: 'inset(0 100% 0 0)', x: -6 }}
-                      animate={{ opacity: 1, clipPath: 'inset(0 0% 0 0)', x: 0 }}
-                      transition={{ duration: 0.55, delay: 0.28, ease: easeCurve }}
-                      className="inline-block whitespace-nowrap text-[#FF4D0A] text-transparent bg-clip-text bg-gradient-to-r from-[#FF4D0A] via-[#FF7C00] to-[#FF9E2C] drop-shadow-[0_0_26px_rgba(255,77,10,0.5)]"
-                    >
-                      north.
-                    </motion.span>
-                  </span>
+                  <motion.span 
+                    initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: '95%' }}
+                    animate={{ opacity: 1, y: '0%' }}
+                    transition={{ duration: 0.5, delay: 0.26, ease: easeCurve }}
+                    className="inline-block whitespace-nowrap text-[#F5F1ED]"
+                  >
+                    north.
+                  </motion.span>
                 </span>
               </span>
             </h1>
@@ -144,53 +120,42 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
             <motion.p 
               initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.32, ease: easeCurve }}
-              className="font-mono text-[12.5px] sm:text-[14px] lg:text-[14.5px] xl:text-[15.5px] 2xl:text-[16.5px] font-normal text-white/80 max-w-[480px] xl:max-w-[540px] 2xl:max-w-[600px] leading-relaxed mb-5 sm:mb-6 xl:mb-7 text-center lg:text-left mx-auto lg:mx-0"
+              transition={{ duration: 0.5, delay: 0.30, ease: easeCurve }}
+              className="font-mono text-[12.5px] sm:text-[14px] lg:text-[14.5px] xl:text-[15.5px] 2xl:text-[16.5px] font-normal text-white/75 max-w-[460px] xl:max-w-[520px] 2xl:max-w-[580px] leading-relaxed mb-7 sm:mb-8 xl:mb-9 text-center lg:text-left mx-auto lg:mx-0"
             >
               Northup Studio is a creative-tech studio helping businesses get a sharper brand, a better site and smarter systems.
             </motion.p>
 
             {/* 
               CTA Buttons:
-              - Primary: Start a project (Dominant Northup orange gradient)
-              - Secondary: See our work (Thin elegant outline border, transparent background)
+              - Primary: Start a project (Crisp high-contrast off-white with dark text, no glow)
+              - Secondary: See our work (Minimal hairline border)
             */}
             <motion.div 
               initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.36, ease: easeCurve }}
-              className="flex flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 xl:gap-5 flex-wrap w-full max-w-[440px] sm:max-w-none"
+              transition={{ duration: 0.5, delay: 0.34, ease: easeCurve }}
+              className="flex flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 flex-wrap w-full max-w-[440px] sm:max-w-none"
             >
               {/* Primary CTA: Start a project */}
               <button 
                 type="button"
                 onClick={() => onOpenContact('Start a project')}
                 data-cursor="hover"
-                className="group inline-flex items-center justify-center gap-2 h-[42px] sm:h-[46px] xl:h-[50px] px-6 sm:px-8 xl:px-9 rounded-full bg-gradient-to-r from-[#ff4500] to-[#ff7c00] text-white font-keania text-[13px] sm:text-[14px] xl:text-[15px] tracking-wider hover:brightness-110 active:scale-95 transition-all duration-200 shadow-lg shadow-[#ff4500]/30 whitespace-nowrap cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2 h-[44px] sm:h-[48px] xl:h-[52px] px-6 sm:px-8 xl:px-9 rounded-full bg-[#F5F1ED] hover:bg-white text-[#0B0908] font-keania text-[13px] sm:text-[14px] xl:text-[15px] tracking-wider active:scale-[0.98] transition-colors duration-200 whitespace-nowrap cursor-pointer"
               >
-                <span className="inline-block group-hover:translate-x-0.5 transition-transform duration-200">Start a project</span>
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+                <span>Start a project</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
 
               {/* Secondary CTA: See our work */}
               <a 
                 href="#work"
                 data-cursor="hover"
-                className="group inline-flex items-center justify-center h-[42px] sm:h-[46px] xl:h-[50px] px-6 sm:px-8 xl:px-9 rounded-full bg-transparent text-white border border-white/20 hover:border-white/55 hover:bg-white/[0.06] font-keania text-[13px] sm:text-[14px] xl:text-[15px] tracking-wider active:scale-95 transition-all duration-200 shadow-sm whitespace-nowrap cursor-pointer"
+                className="group inline-flex items-center justify-center h-[44px] sm:h-[48px] xl:h-[52px] px-6 sm:px-8 xl:px-9 rounded-full bg-transparent text-white/85 hover:text-white border border-white/20 hover:border-white/45 font-keania text-[13px] sm:text-[14px] xl:text-[15px] tracking-wider active:scale-[0.98] transition-colors duration-200 whitespace-nowrap cursor-pointer"
               >
-                <span className="inline-block group-hover:tracking-widest transition-all duration-200">See our work</span>
+                <span>See our work</span>
               </a>
-            </motion.div>
-
-            {/* Trust Line: Built with care, shipped with clarity. */}
-            <motion.div 
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.40, ease: easeCurve }}
-              className="flex items-center justify-center lg:justify-start gap-2 pt-3 sm:pt-4 text-white/55 font-mono text-[11px] sm:text-[12px] xl:text-[13px] tracking-wide select-none"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D0A]/70 animate-pulse" />
-              <span>Built with care, shipped with clarity.</span>
             </motion.div>
 
           </div>
@@ -215,16 +180,14 @@ export default function Hero({ onOpenContact, onOpenAudit }) {
           <CompassCanvas />
         </motion.div>
 
-        {/* Location Marker: PUNE, INDIA (Lower corner editorial marker) */}
+        {/* Location Marker: PUNE, INDIA (Minimal lower corner label) */}
         <motion.div 
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.42, ease: easeCurve }}
-          className="absolute bottom-3.5 sm:bottom-5 lg:bottom-6 xl:bottom-8 left-5 sm:left-8 lg:left-12 xl:left-16 z-30 pointer-events-none select-none flex items-center gap-1.5 sm:gap-2 text-white/55 font-mono text-[10px] sm:text-[11px] tracking-[0.22em] uppercase"
+          transition={{ duration: 0.45, delay: 0.38, ease: easeCurve }}
+          className="absolute bottom-4 sm:bottom-6 xl:bottom-8 left-5 sm:left-8 lg:left-12 xl:left-16 z-30 pointer-events-none select-none text-white/45 font-mono text-[10px] sm:text-[11px] tracking-[0.2em] uppercase"
         >
-          <span className="text-[#FF4D0A] font-bold">↗</span>
-          <span>PUNE, INDIA</span>
-          <span className="hidden xl:inline text-white/30 text-[9px] font-mono tracking-normal ml-1">[ 18.5204° N, 73.8567° E ]</span>
+          PUNE, INDIA
         </motion.div>
 
         {/* Bottom edge padding */}

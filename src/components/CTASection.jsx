@@ -14,17 +14,6 @@ export default function CTASection({ onOpenContact }) {
 
       <div className="relative z-10 max-w-[1000px] xl:max-w-[1240px] 2xl:max-w-[1360px] mx-auto flex flex-col items-center">
         
-        {/* Label: {WE ARE SERIOUS} with Animated Tracking & Opacity */}
-        <motion.div 
-          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10, letterSpacing: '0.28em' }}
-          whileInView={{ opacity: 1, y: 0, letterSpacing: '0.18em' }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.65, ease: easeCurve }}
-          className="font-mono text-[14px] sm:text-[16px] lg:text-[18px] xl:text-[20px] text-black/80 font-bold uppercase mb-3 xl:mb-4 flex items-center gap-2"
-        >
-          <span>{'{WE ARE SERIOUS}'}</span>
-        </motion.div>
-
         {/* Headline: LET’S MAKE IT HAPPEN with Cinematic Staggered Line & Word Reveal */}
         <h2 className="font-hammer text-[46px] sm:text-[68px] lg:text-[88px] xl:text-[104px] 2xl:text-[118px] font-bold text-black uppercase tracking-tight leading-[0.95] mb-8 xl:mb-10 overflow-hidden">
           <span className="sr-only">LET’S MAKE IT HAPPEN</span>

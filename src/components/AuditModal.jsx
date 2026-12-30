@@ -224,9 +224,6 @@ export default function AuditModal({ isOpen, onClose }) {
             {/* Pinned Header (Always Accessible) */}
             <div className="relative z-10 px-6 sm:px-9 pt-6 pb-4 border-b border-white/[0.08] flex items-start justify-between flex-shrink-0 bg-[#14100E]/95 backdrop-blur-sm">
               <div className="pr-4">
-                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#FF8738] mb-1">
-                  {submitResult?.success ? 'AUDIT CONFIRMED' : 'Free Digital Audit'}
-                </div>
                 <h3
                   id="audit-modal-title"
                   className="font-hammer text-[24px] sm:text-[30px] font-bold text-[#F5F1ED] leading-[1.15] tracking-tight uppercase"
@@ -266,9 +263,6 @@ export default function AuditModal({ isOpen, onClose }) {
 
                   {/* Exact Required Heading & Description */}
                   <div className="space-y-2 max-w-md mx-auto text-center">
-                    <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF8738]">
-                      AUDIT REQUEST RECORDED
-                    </div>
                     <h3
                       className="font-hammer text-2xl sm:text-3xl text-[#F5F1ED] tracking-tight uppercase"
                     >

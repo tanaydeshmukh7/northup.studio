@@ -127,12 +127,6 @@ export default function ArulisResponsiveMarquee() {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-[720px]">
-            {/* Eyebrow */}
-            <div className="inline-flex items-center gap-2 font-mono text-[#0F3D2E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F3D2E]/5 border border-[#0F3D2E]/15">
-              <Smartphone className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>RESPONSIVE EXPERIENCE</span>
-            </div>
-
             {/* Headline */}
             <h2 className="font-playfair text-[34px] sm:text-[48px] lg:text-[58px] font-normal text-[#1A1D1A] tracking-tight leading-[1.06] mb-4">
               A seamless experience. <span className="italic text-[#0F3D2E]">On every screen.</span>

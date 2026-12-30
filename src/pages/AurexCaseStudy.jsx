@@ -242,16 +242,6 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-8 sm:mb-12 border-b border-white/10 pb-8 sm:pb-12">
           
           <div className="lg:col-span-8">
-            <motion.div
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-[12px] text-[#C6FF00] uppercase tracking-widest font-bold mb-3 px-3 py-1 bg-[#151715] border border-[#C6FF00]/30"
-            >
-              <Crosshair className="w-3.5 h-3.5 text-[#C6FF00]" />
-              <span>NORTHUP STUDIO / SELECTED WORK 03</span>
-            </motion.div>
-
             {/* Giant Brutalist Project Name */}
             <motion.h1 
               initial={(typeof window === "undefined" || shouldReduceMotion) ? { opacity: 1 } : { opacity: 0, y: 30 }}
@@ -467,10 +457,6 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
           
           {/* Section Header */}
           <RevealBlock className="mb-12 sm:mb-16">
-            <div className="flex items-center gap-3 font-mono text-[11px] text-[#C6FF00] tracking-[0.25em] uppercase font-bold mb-3">
-              <span className="px-2 py-0.5 bg-[#C6FF00] text-[#090A09]">02</span>
-              <span>02 / CREATIVE DIRECTION: BRUTALIST ATHLETIC EXPERIENCE</span>
-            </div>
             
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <h2 className="font-anton text-[42px] sm:text-[68px] lg:text-[88px] text-[#F2F2EC] uppercase leading-[0.92] tracking-[-0.02em]">
@@ -627,10 +613,6 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
         <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
           
           <RevealBlock className="mb-12 sm:mb-16">
-            <div className="flex items-center gap-3 font-mono text-[11px] text-[#C6FF00] tracking-[0.25em] uppercase font-bold mb-3">
-              <span className="px-2 py-0.5 bg-[#C6FF00] text-[#090A09]">03</span>
-              <span>03 / DESIGN &amp; DEVELOPMENT: TECHNICAL PRECISION</span>
-            </div>
             
             <h2 className="font-anton text-[42px] sm:text-[68px] lg:text-[88px] text-[#F2F2EC] uppercase leading-[0.92] tracking-[-0.02em]">
               “PRECISION IN EVERY PIXEL.”
@@ -755,10 +737,6 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
         <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 mb-12 sm:mb-16">
           
           <RevealBlock>
-            <div className="flex items-center gap-3 font-mono text-[11px] text-[#C6FF00] tracking-[0.25em] uppercase font-bold mb-3">
-              <span className="px-2 py-0.5 bg-[#C6FF00] text-[#090A09]">04</span>
-              <span>04 / EXPERIENCE &amp; FUNCTIONALITY: CROSS-DEVICE MARQUEE</span>
-            </div>
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div>
@@ -859,10 +837,6 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
         <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
           
           <RevealBlock className="mb-12 sm:mb-16">
-            <div className="flex items-center gap-3 font-mono text-[11px] text-[#C6FF00] tracking-[0.25em] uppercase font-bold mb-3">
-              <span className="px-2 py-0.5 bg-[#C6FF00] text-[#090A09]">05</span>
-              <span>05 / DELIVERED OUTCOME: MODULAR INTERFACE LAB</span>
-            </div>
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <h2 className="font-anton text-[42px] sm:text-[68px] lg:text-[88px] text-[#F2F2EC] uppercase leading-[0.92] tracking-[-0.02em]">
@@ -947,10 +921,6 @@ export default function AurexCaseStudy({ onNavigate, onOpenContact }) {
         <div className="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 text-center space-y-8 sm:space-y-12">
           
           <RevealBlock>
-            <div className="inline-flex items-center gap-2 font-mono text-[11px] text-[#C6FF00] tracking-[0.3em] uppercase font-bold mb-6 px-3.5 py-1 bg-[#151715] border border-[#C6FF00]/30">
-              <Zap className="w-3.5 h-3.5 text-[#C6FF00]" />
-              <span>06 / THE FINAL REP</span>
-            </div>
 
             {/* Giant Headline from Prompt */}
             <h2 className="font-anton text-[48px] sm:text-[80px] md:text-[110px] lg:text-[140px] xl:text-[170px] font-normal text-[#F2F2EC] uppercase tracking-[-0.03em] leading-[0.84] mb-6">

@@ -103,18 +103,6 @@ export default function FAQSection({ onOpenContact }) {
           transition={{ duration: 0.65, ease: easeCurve }}
           className="mb-8 sm:mb-12 xl:mb-16"
         >
-          {/* Eyebrow with Animated Tracking */}
-          <motion.div 
-            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10, letterSpacing: '0.28em' }}
-            whileInView={{ opacity: 1, y: 0, letterSpacing: '0.22em' }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.6, ease: easeCurve }}
-            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 xl:px-4 xl:py-2 rounded-full bg-black/[0.04] border border-black/[0.09] mb-4 sm:mb-5 font-mono text-[10px] sm:text-[11px] xl:text-[12px] font-semibold text-[#1F1D1A] uppercase"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF5500] animate-pulse" />
-            <span>COMMON QUESTIONS</span>
-          </motion.div>
-
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8 xl:gap-12">
             {/* Heading with Line-by-Line Masked Typography Reveal */}
             <h2 

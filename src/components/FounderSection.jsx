@@ -83,44 +83,10 @@ export default function FounderSection({ onOpenContact }) {
         </div>
       </div>
 
-      {/* Top Editorial Registration Bar */}
-      <motion.div
-        initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-        animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-        transition={{ duration: 0.6, ease: easeCurve }}
-        className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-6 sm:pb-8 mb-8 sm:mb-10 lg:mb-12 border-b border-white/[0.06]"
-      >
-        <div className="flex items-center gap-2.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D0A] shadow-[0_0_8px_rgba(255,77,10,0.85)]" />
-          <span className="font-mono text-[11px] sm:text-[12px] font-semibold tracking-[0.22em] text-[#FF8738] uppercase">
-            THE MIND BEHIND NORTHUP
-          </span>
-        </div>
-
-        <div className="hidden sm:flex items-center gap-4 font-mono text-[10px] tracking-[0.2em] text-white/35 uppercase">
-          <span>[ 01 // LEADERSHIP ]</span>
-          <span className="text-white/15">•</span>
-          <span>DESIGN &amp; ENGINEERING</span>
-        </div>
-      </motion.div>
-
       {/* Main Asymmetrical Two-Column Editorial Grid */}
       <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 lg:gap-12 xl:gap-16 items-center">
         {/* LEFT COLUMN: Typography, Philosophy, Expertise & CTA */}
         <div className="md:col-span-7 flex flex-col items-start">
-          {/* Founder Name & Role Eyebrow */}
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-            animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-            transition={{ duration: 0.6, delay: shouldReduceMotion ? 0 : 0.05, ease: easeCurve }}
-            className="flex items-center gap-3 mb-4 sm:mb-5"
-          >
-            <span className="w-6 h-px bg-[#FF4D0A]/80" />
-            <span className="font-mono text-[11px] sm:text-[12px] tracking-[0.18em] text-white/60 uppercase">
-              Tanay Deshmukh — Founder
-            </span>
-          </motion.div>
-
           {/* Main Heading with Masked Line-by-Line Reveal */}
           <h3 className="font-hammer text-[34px] sm:text-[44px] md:text-[38px] lg:text-[48px] xl:text-[58px] 2xl:text-[66px] leading-[1.02] tracking-tight text-[#F5F1ED] mb-6 sm:mb-7">
             <span className="sr-only">Creativity meets technical precision.</span>

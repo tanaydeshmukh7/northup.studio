@@ -258,17 +258,6 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
         
         <div className="max-w-[1100px] mb-8 sm:mb-12">
           
-          {/* Eyebrow badge */}
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 font-mono text-[#B87F83] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-4 px-3.5 py-1.5 rounded-full bg-[#B87F83]/10 border border-[#B87F83]/20"
-          >
-            <Cake className="w-3.5 h-3.5 text-[#B87F83]" />
-            <span>NORTHUP STUDIO / SELECTED WORK · ARTISAN CAKE STUDIO</span>
-          </motion.div>
-
           {/* Project Title */}
           <motion.h1 
             initial={(typeof window === "undefined" || shouldReduceMotion) ? { opacity: 1 } : { opacity: 0, y: 24 }}
@@ -613,10 +602,6 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
         <div className="p-8 sm:p-14 lg:p-16 rounded-[28px] sm:rounded-[36px] bg-[#EFE9DF] border border-[#252321]/10 shadow-sm">
           
           <div className="max-w-[800px] mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 font-mono text-[#B87F83] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#B87F83]/10 border border-[#B87F83]/20">
-              <Code2 className="w-3.5 h-3.5 text-[#B87F83]" />
-              <span>01 / DESIGN &amp; DEVELOPMENT: TECHNICAL FOUNDATION</span>
-            </div>
             <h2 className="font-playfair text-[32px] sm:text-[46px] lg:text-[52px] font-normal text-[#252321] tracking-tight leading-[1.06] mb-4">
               “Thoughtfully designed. Beautifully built.”
             </h2>
@@ -695,10 +680,6 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
         
         {/* Editorial Top Heading */}
         <div className="max-w-[880px] mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 font-mono text-[#B87F83] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#B87F83]/10 border border-[#B87F83]/20">
-            <Heart className="w-3.5 h-3.5 text-[#B87F83]" />
-            <span>02 / CREATIVE DIRECTION &amp; SENSORY ART DIRECTION</span>
-          </div>
           <h2 className="font-playfair text-[34px] sm:text-[50px] lg:text-[58px] font-normal text-[#252321] tracking-tight leading-[1.04] mb-6">
             “Where craftsmanship meets digital storytelling.”
           </h2>
@@ -829,10 +810,6 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
         <div className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 mb-12 sm:mb-16">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-[800px]">
-              <div className="inline-flex items-center gap-2 font-mono text-[#B87F83] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#B87F83]/10 border border-[#B87F83]/20">
-                <Smartphone className="w-3.5 h-3.5 text-[#B87F83]" />
-                <span>03 / EXPERIENCE &amp; FUNCTIONALITY: RESPONSIVE BREAKPOINTS</span>
-              </div>
               <h2 className="font-playfair text-[34px] sm:text-[48px] lg:text-[56px] font-normal text-[#252321] tracking-tight leading-[1.04] mb-4">
                 “Beautifully composed. On every screen.”
               </h2>
@@ -941,10 +918,6 @@ export default function MaisonCaseStudy({ onNavigate, onOpenContact }) {
         
         {/* Section Header */}
         <div className="max-w-[800px] mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 font-mono text-[#B87F83] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#B87F83]/10 border border-[#B87F83]/20">
-            <Palette className="w-3.5 h-3.5 text-[#B87F83]" />
-            <span>04 / DELIVERED OUTCOME: CURATED GALLERY &amp; COMMISSIONS</span>
-          </div>
           <h2 className="font-playfair text-[34px] sm:text-[48px] lg:text-[56px] font-normal text-[#252321] tracking-tight leading-[1.04] mb-4">
             “Every detail, made memorable.”
           </h2>

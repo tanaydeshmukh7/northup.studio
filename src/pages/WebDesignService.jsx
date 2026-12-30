@@ -213,11 +213,6 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
             <span className="text-[#FF8A3D] font-bold">WEB DESIGN &amp; DEVELOPMENT</span>
           </nav>
 
-          {/* Kicker Tag */}
-          <div className="inline-block px-3 py-1 rounded-md bg-[#FF4D0A]/10 border border-[#FF4D0A]/30 text-[#FF8A3D] font-mono text-[11px] uppercase tracking-widest font-bold mb-6">
-            [ CUSTOM WEBSITE DESIGN &amp; FRONTEND ENGINEERING ]
-          </div>
-
           {/* Single Main H1 */}
           <h1 className="font-anton text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight text-white leading-[0.98] max-w-5xl mb-6">
             CUSTOM WEB DESIGN &amp; HIGH-PERFORMANCE WEB DEVELOPMENT IN INDIA
@@ -297,9 +292,6 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
         <div className="max-w-[1500px] xl:max-w-[1680px] 2xl:max-w-[1760px] mx-auto">
           
           <div className="max-w-2xl mb-12 sm:mb-16">
-            <span className="font-mono text-xs font-bold text-[#FF8A3D] uppercase tracking-widest block mb-2">
-              ENGINEERING STANDARDS
-            </span>
             <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
               CORE WEB DESIGN &amp; DEVELOPMENT CAPABILITIES
             </h2>
@@ -353,9 +345,6 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
         <div className="max-w-[1500px] xl:max-w-[1680px] 2xl:max-w-[1760px] mx-auto">
           
           <div className="max-w-2xl mb-12 sm:mb-16">
-            <span className="font-mono text-xs font-bold text-[#FF8A3D] uppercase tracking-widest block mb-2">
-              DISCIPLINED EXECUTION
-            </span>
             <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
               STRUCTURED 4-PHASE WEB DESIGN AND DEVELOPMENT PROCESS
             </h2>
@@ -439,9 +428,6 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
           
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 gap-4">
             <div>
-              <span className="font-mono text-xs font-bold text-[#FF8A3D] uppercase tracking-widest block mb-2">
-                VERIFIED OUTCOMES
-              </span>
               <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
                 SELECTED WEB DESIGN AND DEVELOPMENT CASE STUDIES
               </h2>
@@ -518,9 +504,6 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
         <div className="max-w-4xl xl:max-w-5xl 2xl:max-w-6xl mx-auto">
           
           <div className="text-center mb-12 sm:mb-16">
-            <span className="font-mono text-xs font-bold text-[#FF8A3D] uppercase tracking-widest block mb-2">
-              TRANSPARENT ANSWERS
-            </span>
             <h2 className="font-anton text-3xl sm:text-5xl uppercase tracking-tight text-white leading-tight">
               FREQUENTLY ASKED QUESTIONS ABOUT WEB DESIGN &amp; DEVELOPMENT
             </h2>
@@ -568,11 +551,6 @@ export default function WebDesignService({ onNavigate, onOpenContact, onOpenAudi
       */}
       <section className="px-4 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-24 xl:py-32 relative overflow-hidden">
         <div className="max-w-5xl xl:max-w-6xl 2xl:max-w-7xl mx-auto text-center relative z-10">
-          
-          <span className="font-mono text-xs font-bold text-[#FF8A3D] uppercase tracking-widest block mb-3">
-            [ COMMENCE YOUR PROJECT ]
-          </span>
-
           <h2 className="font-anton text-4xl sm:text-6xl uppercase tracking-tight text-white leading-tight max-w-3xl mx-auto mb-6">
             READY TO ENGINEER A HIGH-IMPACT WEB FLAGSHIP?
           </h2>

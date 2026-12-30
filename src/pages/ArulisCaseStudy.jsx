@@ -366,10 +366,6 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
           {/* Strategic Narrative (lg:col-span-8) */}
           <div className="lg:col-span-8 space-y-8">
             <div>
-              <div className="inline-flex items-center gap-2 font-mono text-[#0F3D2E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F3D2E]/5 border border-[#0F3D2E]/15">
-                <Layers className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>[ 01 · PROJECT OVERVIEW & THE CHALLENGE ]</span>
-              </div>
               <h2 className="font-playfair text-[32px] sm:text-[46px] lg:text-[52px] font-normal text-[#1A1D1A] tracking-tight leading-[1.08] mb-6">
                 Bridging Architectural Serenity <span className="italic text-[#0F3D2E]">&amp; Digital Precision</span>
               </h2>
@@ -516,10 +512,6 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
         
         {/* Section Header */}
         <div className="max-w-[800px] mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 font-mono text-[#0F3D2E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F3D2E]/5 border border-[#0F3D2E]/15">
-            <Shield className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>[ 02 · CREATIVE DIRECTION & GEOMETRIC ANATOMY ]</span>
-          </div>
           <h2 className="font-playfair text-[32px] sm:text-[46px] lg:text-[54px] font-normal text-[#1A1D1A] tracking-tight leading-[1.08] mb-4">
             The Geometry of <span className="italic text-[#0F3D2E]">Protection</span>
           </h2>
@@ -818,9 +810,6 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
           />
 
           <div className="relative z-10 max-w-[820px]">
-            <div className="inline-block font-mono text-[#D4AF37] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-4 px-3 py-1 rounded-md bg-white/10 border border-[#D4AF37]/30">
-              [ 04 · THE DIGITAL TRANSLATION ]
-            </div>
 
             <h2 className="font-playfair text-[34px] sm:text-[48px] lg:text-[58px] font-normal tracking-tight leading-[1.05] mb-6">
               From Physical Sanctuary to <span className="italic text-[#D4AF37]">Digital Flagship</span>
@@ -859,10 +848,6 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
         
         {/* Section Header */}
         <div className="max-w-[800px] mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 font-mono text-[#0F3D2E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F3D2E]/5 border border-[#0F3D2E]/15">
-            <Monitor className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>[ 04 · DESIGN & DEVELOPMENT: DIGITAL SANCTUARY ]</span>
-          </div>
           <h2 className="font-playfair text-[32px] sm:text-[46px] lg:text-[54px] font-normal text-[#1A1D1A] tracking-tight leading-[1.08] mb-4">
             The Digital <span className="italic text-[#0F3D2E]">Sanctuary</span>
           </h2>
@@ -1038,10 +1023,6 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
             
             <div className="max-w-[700px]">
-              <div className="inline-flex items-center gap-2 font-mono text-[#0F3D2E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F3D2E]/5 border border-[#0F3D2E]/15">
-                <Globe className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>[ 06 · LIVE DEPLOYMENT ]</span>
-              </div>
 
               <h2 className="font-playfair text-[32px] sm:text-[44px] text-[#1A1D1A] tracking-tight leading-tight mb-4">
                 Experience the Digital Flagship
@@ -1115,10 +1096,6 @@ export default function ArulisCaseStudy({ onNavigate, onOpenContact }) {
         
         {/* Gallery Header */}
         <div className="max-w-[800px] mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 font-mono text-[#0F3D2E] text-[11px] sm:text-[12px] font-semibold tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F3D2E]/5 border border-[#0F3D2E]/15">
-            <Eye className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>[ 07 · CURATED PROJECT EXHIBITION ]</span>
-          </div>
           <h2 className="font-playfair text-[32px] sm:text-[46px] lg:text-[54px] font-normal text-[#1A1D1A] tracking-tight leading-[1.08] mb-4">
             A Cohesive <span className="italic text-[#0F3D2E]">Ecosystem</span>
           </h2>
