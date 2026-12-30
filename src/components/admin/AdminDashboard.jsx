@@ -3394,7 +3394,7 @@ export default function AdminDashboard({
                         </div>
                         <div className="pt-3 border-t border-[#303030] text-[10px] text-[#A6A09A] font-mono">
                           Northup Studio · Orchestrating Brand Growth<br />
-                          <span className="text-[#FF8A3D]">northupstudio.vercel.app</span>
+                          <span className="text-[#FF8A3D]">northupstudio.tech</span>
                         </div>
                       </div>
                     </div>

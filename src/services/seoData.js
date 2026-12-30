@@ -6,7 +6,7 @@
 export const BASE_PRODUCTION_URL =
   ((typeof process !== 'undefined' && process.env?.VITE_SITE_URL) ||
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SITE_URL) ||
-  'https://northupstudio.vercel.app').replace(/\/+$/, '')
+  'https://northupstudio.tech').replace(/\/+$/, '')
 
 export const SEO_PAGES = {
   '/': {
@@ -15,6 +15,9 @@ export const SEO_PAGES = {
     title: 'Northup Studio | Web Design Agency & Brand Identity Studio India',
     description:
       'Northup Studio is an independent creative web design, web development, and brand identity agency in India. We engineer bespoke websites, modern web apps, and strategic branding for businesses across India and worldwide.',
+    ogTitle: 'Northup Studio | Web Design Agency & Brand Identity Studio',
+    ogDescription:
+      'Independent creative web design, development, and brand identity agency based in Pune, India.',
     ogImage: `${BASE_PRODUCTION_URL}/og-image.png`,
     ogType: 'website',
     ogImageAlt: 'Northup Studio — Web Design & Brand Identity Agency India',
@@ -443,6 +446,7 @@ export function getPageJsonLd(routeKey) {
           '@id': `${BASE_PRODUCTION_URL}/#website`,
           url: `${BASE_PRODUCTION_URL}/`,
           name: 'Northup Studio',
+          alternateName: 'Northup Studio Pune',
           description:
             'Web design, custom development, and brand identity design agency in India.',
           publisher: {

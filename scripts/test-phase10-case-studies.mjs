@@ -74,13 +74,13 @@ for (const route of caseStudyRoutes) {
 console.log('\n--- 2. SITEMAP & ROBOTS.TXT VALIDATION ---')
 const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8')
 for (const route of caseStudyRoutes) {
-  assert(sitemap.includes(`<loc>https://northupstudio.vercel.app${route}</loc>`), `Sitemap must contain ${route}`)
+  assert(sitemap.includes(`<loc>https://northupstudio.tech${route}</loc>`), `Sitemap must contain ${route}`)
 }
 console.log('  ✓ All 5 case study URLs verified in sitemap.xml')
 
 const robots = fs.readFileSync(path.join(distDir, 'robots.txt'), 'utf8')
 assert(!robots.includes('Disallow: /work'), 'robots.txt must NOT disallow /work')
-assert(robots.includes('Sitemap: https://northupstudio.vercel.app/sitemap.xml'), 'robots.txt must include Sitemap')
+assert(robots.includes('Sitemap: https://northupstudio.tech/sitemap.xml'), 'robots.txt must include Sitemap')
 console.log('  ✓ robots.txt allows /work/ and includes sitemap directive')
 
 // 3. Playwright Headless Browser Verification

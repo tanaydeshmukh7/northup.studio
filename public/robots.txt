@@ -1,4 +1,4 @@
-# https://northupstudio.vercel.app/robots.txt
+# https://northupstudio.tech/robots.txt
 
 # Search Engine Crawlers
 User-agent: Googlebot
@@ -76,4 +76,4 @@ Disallow: /admin/
 Disallow: /api/
 
 # XML Sitemap
-Sitemap: https://northupstudio.vercel.app/sitemap.xml
+Sitemap: https://northupstudio.tech/sitemap.xml

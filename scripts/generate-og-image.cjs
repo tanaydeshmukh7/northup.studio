@@ -152,7 +152,7 @@ async function generateOGImage() {
 
   <div class="footer-bar">
     <div>NORTHUP STUDIO • SELECTED WORK & DIGITAL ARCHITECTURE</div>
-    <div class="domain">northupstudio.vercel.app ↗</div>
+    <div class="domain">northupstudio.tech ↗</div>
   </div>
 </body>
 </html>

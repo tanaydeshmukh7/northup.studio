@@ -140,7 +140,7 @@ export default async function handler(req, res) {
               </div>
               <div style="padding-top: 20px; border-top: 1px solid #303030; font-size: 11px; color: #A6A09A; font-family: monospace;">
                 Northup Studio · Orchestrating Brand Growth<br />
-                <a href="https://northupstudio.vercel.app/" style="color: #FF8A3D; text-decoration: underline;">northupstudio.vercel.app</a>
+                <a href="https://northupstudio.tech/" style="color: #FF8A3D; text-decoration: underline;">northupstudio.tech</a>
               </div>
             </td>
           </tr>

@@ -1,6 +1,6 @@
 # NORTHUP STUDIO
 
-**Live Site:** [northupstudio.vercel.app](https://northupstudio.vercel.app/)
+**Live Site:** [northupstudio.tech](https://northupstudio.tech/)
 
 NORTHUP STUDIO is an independent creative studio specializing in bespoke website design, web development, UI/UX architecture, and brand platforms.
 

@@ -73,11 +73,11 @@ async function prerender() {
     // Open Graph
     html = html.replace(
       /<meta\s+property=["']og:title["']\s+content=["'][^"']*["']\s*\/?>/i,
-      `<meta property="og:title" content="${page.title}" />`
+      `<meta property="og:title" content="${page.ogTitle || page.title}" />`
     )
     html = html.replace(
       /<meta\s+property=["']og:description["']\s+content=["'][^"']*["']\s*\/?>/i,
-      `<meta property="og:description" content="${page.description}" />`
+      `<meta property="og:description" content="${page.ogDescription || page.description}" />`
     )
     html = html.replace(
       /<meta\s+property=["']og:url["']\s+content=["'][^"']*["']\s*\/?>/i,

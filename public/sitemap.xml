@@ -7,102 +7,102 @@
         http://www.google.com/schemas/sitemap-image/1.1
         http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd">
   <url>
-    <loc>https://northupstudio.vercel.app/</loc>
+    <loc>https://northupstudio.tech/</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://northupstudio.vercel.app/og-image.png</image:loc>
+      <image:loc>https://northupstudio.tech/og-image.png</image:loc>
       <image:title>Northup Studio — Creative Web Design &amp; Development</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://northupstudio.vercel.app/services/web-design-development</loc>
+    <loc>https://northupstudio.tech/services/web-design-development</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://northupstudio.vercel.app/og-image.png</image:loc>
+      <image:loc>https://northupstudio.tech/og-image.png</image:loc>
       <image:title>Web Design &amp; Development Services — Northup Studio</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://northupstudio.vercel.app/services/brand-identity-design</loc>
+    <loc>https://northupstudio.tech/services/brand-identity-design</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://northupstudio.vercel.app/og-image.png</image:loc>
+      <image:loc>https://northupstudio.tech/og-image.png</image:loc>
       <image:title>Brand Identity Design &amp; Visual Systems — Northup Studio</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://northupstudio.vercel.app/services/creative-technology</loc>
+    <loc>https://northupstudio.tech/services/creative-technology</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://northupstudio.vercel.app/og-image.png</image:loc>
+      <image:loc>https://northupstudio.tech/og-image.png</image:loc>
       <image:title>Creative Technology &amp; Interactive Web Engineering — Northup Studio</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://northupstudio.vercel.app/services/digital-experiences</loc>
+    <loc>https://northupstudio.tech/services/digital-experiences</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://northupstudio.vercel.app/og-image.png</image:loc>
+      <image:loc>https://northupstudio.tech/og-image.png</image:loc>
       <image:title>Digital Experiences &amp; End-to-End Interface Design — Northup Studio</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://northupstudio.vercel.app/work/atelier-estates</loc>
+    <loc>https://northupstudio.tech/work/atelier-estates</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://northupstudio.vercel.app/assets/atelier.jpg</image:loc>
+      <image:loc>https://northupstudio.tech/assets/atelier.jpg</image:loc>
       <image:title>Atelier Estates — Luxury Real Estate Website Design &amp; Architectural Branding</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://northupstudio.vercel.app/work/arulis-dental-clinic</loc>
+    <loc>https://northupstudio.tech/work/arulis-dental-clinic</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://northupstudio.vercel.app/assets/aurelis.jpg</image:loc>
+      <image:loc>https://northupstudio.tech/assets/aurelis.jpg</image:loc>
       <image:title>Arulis Dental Clinic — Dental Clinic Branding &amp; Web Design</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://northupstudio.vercel.app/work/maison-de-sucre</loc>
+    <loc>https://northupstudio.tech/work/maison-de-sucre</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://northupstudio.vercel.app/assets/cake-studio.jpg</image:loc>
+      <image:loc>https://northupstudio.tech/assets/cake-studio.jpg</image:loc>
       <image:title>Maison de Sucre — Artisan Bakery &amp; Patisserie Website Design</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://northupstudio.vercel.app/work/aurex-performance-club</loc>
+    <loc>https://northupstudio.tech/work/aurex-performance-club</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://northupstudio.vercel.app/assets/aurex.jpg</image:loc>
+      <image:loc>https://northupstudio.tech/assets/aurex.jpg</image:loc>
       <image:title>AUREX Performance Club — Gym &amp; Athletic Fitness Website Design</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://northupstudio.vercel.app/work/drop-cult</loc>
+    <loc>https://northupstudio.tech/work/drop-cult</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://northupstudio.vercel.app/assets/drop-cult.jpg</image:loc>
+      <image:loc>https://northupstudio.tech/assets/drop-cult.jpg</image:loc>
       <image:title>Drop Cult — Streetwear Brand Website Design &amp; Digital Lookbook</image:title>
     </image:image>
   </url>

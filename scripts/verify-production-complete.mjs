@@ -1,7 +1,7 @@
 import assert from 'assert'
 import { chromium } from 'playwright'
 
-const prodBase = 'https://northupstudio.vercel.app'
+const prodBase = 'https://northupstudio.tech'
 
 const publicRoutes = [
   { path: '/', expectedH1: 'ORCHESTRATING BRAND GROWTH' },
@@ -15,7 +15,7 @@ const publicRoutes = [
 ]
 
 console.log('======================================================')
-console.log('FINAL LIVE PRODUCTION AUDIT: https://northupstudio.vercel.app')
+console.log('FINAL LIVE PRODUCTION AUDIT: https://northupstudio.tech')
 console.log('======================================================\n')
 
 // 1. HTTP Endpoint & Metadata Checks
@@ -37,8 +37,8 @@ for (const r of publicRoutes) {
   assert(ogMatch, `OG url tag exists on ${r.path}`)
   assert.strictEqual(ogMatch[1], expectedCanonical, `OG url matches ${expectedCanonical}`)
 
-  // Zero northupstudio.tech in canonicals or OG
-  assert(!html.includes('https://northupstudio.tech/'), `Zero northupstudio.tech in SEO on ${r.path}`)
+  // Zero northupstudio.vercel.app in canonicals or OG
+  assert(!html.includes('https://northupstudio.vercel.app/'), `Zero northupstudio.vercel.app in SEO on ${r.path}`)
 
   // Pre-rendered text present
   assert(html.length > 50000, `Static HTML is fully pre-rendered (${html.length} chars)`)

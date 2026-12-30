@@ -112,7 +112,7 @@ export function formatReceivedDate(dateString) {
  * Design: Dark charcoal canvas, warm white content card, restrained acid-green brand detail,
  * clear typography, real submitted data without invented values, and direct /admin dashboard CTA.
  */
-export function buildAdminNotificationEmail({ lead, siteUrl = 'https://northupstudio.vercel.app' }) {
+export function buildAdminNotificationEmail({ lead, siteUrl = 'https://northupstudio.tech' }) {
   const safeName = escapeHtml(lead.name || '')
   const safeEmail = escapeHtml(lead.email || '')
   const safeCompany = escapeHtml(lead.company || '')
@@ -337,8 +337,8 @@ export function buildAdminNotificationEmail({ lead, siteUrl = 'https://northupst
                 Thoughtful design. Digital experiences. Meaningful growth.
               </div>
               <div style="font-size: 12px; margin-bottom: 12px;">
-                <a href="https://northupstudio.vercel.app/" target="_blank" style="color: #B5AFA8; text-decoration: underline; text-underline-offset: 3px;">
-                  https://northupstudio.vercel.app/
+                <a href="https://northupstudio.tech/" target="_blank" style="color: #B5AFA8; text-decoration: underline; text-underline-offset: 3px;">
+                  https://northupstudio.tech/
                 </a>
               </div>
               <div style="font-size: 11px; line-height: 1.5; color: #66625D; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace;">
@@ -387,7 +387,7 @@ export function buildAdminNotificationEmail({ lead, siteUrl = 'https://northupst
   textLines.push('--------------------------------------------------')
   textLines.push('NORTHUP STUDIO')
   textLines.push('Thoughtful design. Digital experiences. Meaningful growth.')
-  textLines.push('https://northupstudio.vercel.app/')
+  textLines.push('https://northupstudio.tech/')
   textLines.push('Automated notification · Please do not forward confidential enquiry details')
 
   const text = textLines.join('\n')
@@ -456,7 +456,7 @@ export function buildClientAcknowledgementEmail({
                 Our team carefully reviews each submission to understand your digital objectives, design requirements, and technical scope. A member of our design direction team will follow up to coordinate next steps.
               </p>
               <p style="font-size: 14px; line-height: 1.7; color: #44403C; margin: 0 0 24px 0;">
-                In the meantime, feel free to explore our recent case studies and architectural digital monographs at <a href="https://northupstudio.vercel.app/#work" style="color: #111111; text-decoration: underline; text-underline-offset: 3px;">northupstudio.vercel.app</a>.
+                In the meantime, feel free to explore our recent case studies and architectural digital monographs at <a href="https://northupstudio.tech/#work" style="color: #111111; text-decoration: underline; text-underline-offset: 3px;">northupstudio.tech</a>.
               </p>
               <div style="margin-top: 32px; padding-top: 20px; border-top: 1px solid #E8E4DD; font-size: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace; color: #78736D;">
                 Northup Studio · Orchestrating Brand Growth<br />
@@ -468,7 +468,7 @@ export function buildClientAcknowledgementEmail({
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width: 580px; margin: 24px auto 0 auto; text-align: center;">
           <tr>
             <td style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; color: #66625D; text-align: center;">
-              NORTHUP STUDIO &middot; <a href="https://northupstudio.vercel.app/" style="color: #8A857F; text-decoration: underline;">https://northupstudio.vercel.app/</a>
+              NORTHUP STUDIO &middot; <a href="https://northupstudio.tech/" style="color: #8A857F; text-decoration: underline;">https://northupstudio.tech/</a>
             </td>
           </tr>
         </table>
@@ -487,7 +487,7 @@ Thank you for reaching out to Northup Studio. We have successfully received your
 Our team carefully reviews each submission to understand your digital objectives, design requirements, and technical scope. A member of our design direction team will follow up to coordinate next steps.
 
 In the meantime, feel free to explore our recent case studies and architectural digital monographs:
-https://northupstudio.vercel.app/#work
+https://northupstudio.tech/#work
 
 ---
 Northup Studio · Orchestrating Brand Growth
@@ -507,7 +507,7 @@ ${adminNotificationEmail}
  * 4. Includes direct link to Admin Dashboard in admin notification
  * 5. Uses RESEND_TO_EMAIL, CONTACT_NOTIFICATION_EMAIL, and RESEND_FROM_EMAIL
  */
-export async function sendLeadEmails({ lead, siteUrl = 'https://northupstudio.vercel.app' }) {
+export async function sendLeadEmails({ lead, siteUrl = 'https://northupstudio.tech' }) {
   const resendApiKey = process.env.RESEND_API_KEY
   const adminNotificationEmail =
     process.env.RESEND_TO_EMAIL ||
@@ -615,7 +615,7 @@ export async function sendLeadEmails({ lead, siteUrl = 'https://northupstudio.ve
  */
 export function buildAuditNotificationEmail({
   auditRequest,
-  siteUrl = 'https://northupstudio.vercel.app',
+  siteUrl = 'https://northupstudio.tech',
 }) {
   const safeName = escapeHtml(auditRequest.full_name || '')
   const safeEmail = escapeHtml(auditRequest.work_email || '')
@@ -912,7 +912,7 @@ export function buildAuditClientAcknowledgementEmail({
     '',
     'Best regards,',
     'Northup Studio',
-    'https://northupstudio.vercel.app/',
+    'https://northupstudio.tech/',
   ]
 
   return { html, text: textLines.join('\n') }
@@ -923,7 +923,7 @@ export function buildAuditClientAcknowledgementEmail({
  */
 export async function sendAuditEmails({
   auditRequest,
-  siteUrl = 'https://northupstudio.vercel.app',
+  siteUrl = 'https://northupstudio.tech',
 }) {
   const resendApiKey = process.env.RESEND_API_KEY
   const adminNotificationEmail =

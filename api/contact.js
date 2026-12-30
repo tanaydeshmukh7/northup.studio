@@ -249,7 +249,7 @@ export default async function handler(req, res) {
     }
 
     // 6. Automated Email Notifications via Resend (Safe & Non-blocking)
-    const siteUrl = process.env.VITE_SITE_URL || 'https://northupstudio.vercel.app'
+    const siteUrl = process.env.VITE_SITE_URL || 'https://northupstudio.tech'
     let emailStatus = { skipped: true }
     try {
       emailStatus = await sendLeadEmails({

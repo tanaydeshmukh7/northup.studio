@@ -88,7 +88,7 @@ async function runPhase4Tests() {
       project_description: 'Architectural portfolio digital monograph.',
     }
 
-    const emailRes = await sendLeadEmails({ lead: testLead, siteUrl: 'https://northupstudio.vercel.app' })
+    const emailRes = await sendLeadEmails({ lead: testLead, siteUrl: 'https://northupstudio.tech' })
     assert(emailRes.skipped === true, 'Skips email dispatch gracefully when RESEND_API_KEY is not configured')
     assert(emailRes.reason.includes('RESEND_API_KEY not configured'), 'Provides clear diagnostic reason without crashing')
 
@@ -111,7 +111,7 @@ async function runPhase4Tests() {
 
     const { html, text } = buildAdminNotificationEmail({
       lead: completeLead,
-      siteUrl: 'https://northupstudio.vercel.app',
+      siteUrl: 'https://northupstudio.tech',
     })
 
     // 1. Header requirements
@@ -148,7 +148,7 @@ async function runPhase4Tests() {
     }
     const { html: sparseHtml, text: sparseText } = buildAdminNotificationEmail({
       lead: sparseLead,
-      siteUrl: 'https://northupstudio.vercel.app',
+      siteUrl: 'https://northupstudio.tech',
     })
     assert(!sparseHtml.includes('ESTIMATED BUDGET'), 'Does not render ESTIMATED BUDGET when missing (no invented values)')
     assert(!sparseHtml.includes('DESIRED TIMELINE'), 'Does not render DESIRED TIMELINE when missing (no invented values)')
@@ -157,12 +157,12 @@ async function runPhase4Tests() {
 
     // 5. Primary action button
     assert(html.includes('View Lead in Dashboard &rarr;'), 'Prominent "View Lead in Dashboard" button is present')
-    assert(html.includes('https://northupstudio.vercel.app/admin'), 'Links directly to real /admin route')
+    assert(html.includes('https://northupstudio.tech/admin'), 'Links directly to real /admin route')
     assert(!html.includes('token='), 'Never exposes private tokens or secrets in dashboard URL')
 
     // 6. Footer requirements
     assert(html.includes('Thoughtful design. Digital experiences. Meaningful growth.'), 'Footer contains studio tagline')
-    assert(html.includes('https://northupstudio.vercel.app/'), 'Footer includes website link')
+    assert(html.includes('https://northupstudio.tech/'), 'Footer includes website link')
     assert(
       html.includes('Automated notification &middot; Please do not forward confidential enquiry details') ||
       html.includes('Automated notification · Please do not forward confidential enquiry details'),

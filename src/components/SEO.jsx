@@ -44,8 +44,8 @@ export default function SEO({ route = '/' }) {
     canonicalTag.setAttribute('href', page.canonical)
 
     // 4. Open Graph Metadata
-    setMetaTag('property', 'og:title', page.title)
-    setMetaTag('property', 'og:description', page.description)
+    setMetaTag('property', 'og:title', page.ogTitle || page.title)
+    setMetaTag('property', 'og:description', page.ogDescription || page.description)
     setMetaTag('property', 'og:url', page.canonical)
     setMetaTag('property', 'og:image', page.ogImage)
     setMetaTag('property', 'og:type', page.ogType || 'website')

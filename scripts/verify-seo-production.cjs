@@ -69,42 +69,42 @@ const ROUTES_TO_TEST = [
     path: '/',
     expectedTitle: 'Northup Studio | Creative Web Design & Development',
     expectedH1: 'ORCHESTRATING BRAND GROWTH',
-    expectedCanonical: 'https://northupstudio.vercel.app/',
+    expectedCanonical: 'https://northupstudio.tech/',
     expectedType: 'website',
   },
   {
     path: '/work/atelier-estates',
     expectedTitle: 'Atelier Estates — Luxury Architectural Digital Experience | Northup Studio',
     expectedH1: 'Atelier Estates',
-    expectedCanonical: 'https://northupstudio.vercel.app/work/atelier-estates',
+    expectedCanonical: 'https://northupstudio.tech/work/atelier-estates',
     expectedType: 'article',
   },
   {
     path: '/work/arulis-dental-clinic',
     expectedTitle: 'Aurelis Dental Clinic — Brand Identity & Web Platform | Northup Studio',
     expectedH1: 'Aurelis Dental Clinic',
-    expectedCanonical: 'https://northupstudio.vercel.app/work/arulis-dental-clinic',
+    expectedCanonical: 'https://northupstudio.tech/work/arulis-dental-clinic',
     expectedType: 'article',
   },
   {
     path: '/work/maison-de-sucre',
     expectedTitle: 'Maison de Sucre — Artisan Cake Studio Web Platform | Northup Studio',
     expectedH1: 'Maison de Sucre',
-    expectedCanonical: 'https://northupstudio.vercel.app/work/maison-de-sucre',
+    expectedCanonical: 'https://northupstudio.tech/work/maison-de-sucre',
     expectedType: 'article',
   },
   {
     path: '/work/aurex-performance-club',
     expectedTitle: 'AUREX Performance Club — Kinetic Fitness Digital Experience | Northup Studio',
     expectedH1: 'AUREX Performance Club',
-    expectedCanonical: 'https://northupstudio.vercel.app/work/aurex-performance-club',
+    expectedCanonical: 'https://northupstudio.tech/work/aurex-performance-club',
     expectedType: 'article',
   },
   {
     path: '/work/drop-cult',
     expectedTitle: 'Drop Cult — Streetwear Digital Storefront & Lookbook | Northup Studio',
     expectedH1: 'DROP CULT',
-    expectedCanonical: 'https://northupstudio.vercel.app/work/drop-cult',
+    expectedCanonical: 'https://northupstudio.tech/work/drop-cult',
     expectedType: 'article',
   },
 ];
@@ -123,7 +123,7 @@ async function runTests() {
   // Test robots.txt
   const robotsRes = await page.goto(`http://localhost:${PORT}/robots.txt`);
   const robotsText = await robotsRes.text();
-  if (robotsRes.status() === 200 && robotsText.includes('Sitemap: https://northupstudio.vercel.app/sitemap.xml')) {
+  if (robotsRes.status() === 200 && robotsText.includes('Sitemap: https://northupstudio.tech/sitemap.xml')) {
     console.log('✓ robots.txt exists, returns 200, and points to sitemap');
     passed++;
   } else {
